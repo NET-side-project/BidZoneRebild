@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -37,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
@@ -157,7 +159,8 @@ fun SignUpInternalPhase1(
                     value = phoneNumber,
                     onValueChange = { phoneNumber = it },
                     label = { Text("전화번호") },
-                    singleLine = true
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Phone)
                 )
                 Spacer(modifier = Modifier.heightIn(20.dp))
             }
@@ -169,7 +172,7 @@ fun SignUpInternalPhase1(
                     value = name,
                     onValueChange = { name = it },
                     label = { Text("이름") },
-                    singleLine = true
+                    singleLine = true,
                 )
                 Spacer(modifier = Modifier.heightIn(20.dp))
             }
