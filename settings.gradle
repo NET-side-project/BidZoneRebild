@@ -1,0 +1,38 @@
+pluginManagement {
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        // JitPack 오픈소스 레포지토리
+        maven { url "https://jitpack.io" }
+        // OSS Sonatype 스냅샷 레포지토리
+        maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
+        // 네이버 JFrog 레포지토리
+        maven {
+            url 'https://naver.jfrog.io/artifactory/maven/'
+        }
+        maven {
+            url repository_url
+            credentials {
+                username repository_username
+                password repository_password
+            }
+        }
+    }
+}
+
+rootProject.name = "Estrader-Frontend-Latest"
+include ':app'
