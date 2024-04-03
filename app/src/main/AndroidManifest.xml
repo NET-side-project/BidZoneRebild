@@ -32,5 +32,10 @@
         </activity>
 
         <activity android:name=".activity.ErrorActivity" />
+
+        <meta-data
+            android:name="com.naver.maps.map.CLIENT_ID"
+            android:value="g88nz45zm1" />
+        <!-- 기본 알림 아이콘 및 색상 설정 -->
     </application>
 </manifest>
