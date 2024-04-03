@@ -146,7 +146,11 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
                     verticalArrangement = Arrangement.Center
                 ) {
                     IconButton(onClick = { /*TODO*/ }, modifier = Modifier.sizeIn(96.dp)) {
-                        Icon(imageVector = Icons.Outlined.Map, contentDescription = null, modifier = Modifier.fillMaxSize())
+                        Icon(
+                            imageVector = Icons.Outlined.Map,
+                            contentDescription = null,
+                            modifier = Modifier.fillMaxSize()
+                        )
                     }
                     Text("지도 보기")
                 }
@@ -161,7 +165,11 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
                     verticalArrangement = Arrangement.Center
                 ) {
                     IconButton(onClick = { /*TODO*/ }, modifier = Modifier.sizeIn(96.dp)) {
-                        Icon(imageVector = Icons.Outlined.AutoMode, contentDescription = null, modifier = Modifier.fillMaxSize())
+                        Icon(
+                            imageVector = Icons.Outlined.AutoMode,
+                            contentDescription = null,
+                            modifier = Modifier.fillMaxSize()
+                        )
 
                     }
                     Text("진행 중 매물")
@@ -177,7 +185,11 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
                     verticalArrangement = Arrangement.Center
                 ) {
                     IconButton(onClick = { /*TODO*/ }, modifier = Modifier.sizeIn(96.dp)) {
-                        Icon(imageVector = Icons.Outlined.CheckCircleOutline, contentDescription = null, modifier = Modifier.fillMaxSize())
+                        Icon(
+                            imageVector = Icons.Outlined.CheckCircleOutline,
+                            contentDescription = null,
+                            modifier = Modifier.fillMaxSize()
+                        )
                     }
                     Text("완료 매물")
                 }
@@ -189,7 +201,7 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
                 color = Color.Black,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
-                    .padding(top = PADDING_ELEMENTS)
+                    .padding(top = PADDING_ELEMENTS * 2)
                     .fillMaxWidth(),
                 textAlign = TextAlign.Start,
             )
@@ -233,14 +245,15 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
                     .fillMaxWidth(),
                 textAlign = TextAlign.Start,
             )
+            Spacer(modifier = Modifier.heightIn(PADDING_ELEMENTS))
             val texts = listOf("매물 등록 방법", "입찰 전 분석 사항의 개관 방법", "매물 등록시 주의 사항", "문의 사항이 있는 경우")
 
             Column(
                 modifier = Modifier
                     .border(1.dp, Color.Black)
-                    .padding(30.dp)
                     .wrapContentHeight()
                     .fillMaxWidth()
+
             ) {
                 for (x in texts) {
                     Text(
@@ -250,7 +263,7 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
                         fontWeight = FontWeight.Light,
                         modifier = Modifier
                             .padding(start = 20.dp)
-                            .padding(vertical = 5.dp)
+                            .padding(vertical = 10.dp)
                             .fillMaxWidth(),
                     )
                     HorizontalDivider()
