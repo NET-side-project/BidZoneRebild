@@ -60,7 +60,8 @@ fun TitleScreenInternal(viewModel: EstraderViewModel = viewModel(), navigator: (
                 .padding(horizontal = 40.dp),
             shape = RoundedCornerShape(40.dp),
             onClick = {
-                navigator("signin")
+//                navigator("signin")
+                navigator("main")
             }) {
             Text(text = "로그인")
         }

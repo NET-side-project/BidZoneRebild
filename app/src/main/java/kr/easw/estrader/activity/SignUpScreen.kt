@@ -79,6 +79,7 @@ fun SignUpInternalPhase1(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
+        val isLoading by remember { mutableStateOf(false) }
         val information by remember { mutableStateOf("회원가입") }
         var phase by remember { mutableIntStateOf(0) }
         var name by remember { mutableStateOf("") }
@@ -126,37 +127,34 @@ fun SignUpInternalPhase1(
                                 if (passwordCheckVisible) "비밀번호 숨기기" else "비밀번호 보이기"
                             )
                         }
-                    }
-                )
+                    })
                 Spacer(modifier = Modifier.heightIn(20.dp))
             }
         }
 
         AnimatedVisibility(visible = phase >= 2, enter = expandIn()) {
             Column {
-                OutlinedTextField(
-                    value = id,
+                OutlinedTextField(value = id,
                     onValueChange = { id = it },
                     label = { Text("ID") },
                     singleLine = true,
                     trailingIcon = {
                         Button(
-                            onClick = { /*TODO*/ }, modifier = Modifier
+                            onClick = { /*TODO*/ },
+                            modifier = Modifier
                                 .padding(end = 10.dp)
                                 .padding(vertical = 5.dp)
                         ) {
                             Text(text = "Check")
                         }
-                    }
-                )
+                    })
                 Spacer(modifier = Modifier.heightIn(20.dp))
             }
         }
 
         AnimatedVisibility(visible = phase >= 1, enter = expandIn()) {
             Column {
-                OutlinedTextField(
-                    value = phoneNumber,
+                OutlinedTextField(value = phoneNumber,
                     onValueChange = { phoneNumber = it },
                     label = { Text("전화번호") },
                     singleLine = true,
@@ -220,12 +218,15 @@ fun SignUpInternalPhase1(
                     }
                 }
                 if (violations.isEmpty()) phase++
-            }) {
-            Text("다음")
-        }
+            }) { Text("다음") }
     }
 }
 
+fun onCheckViolations(
+
+) {
+
+}
 
 @Composable
 fun EstraderScreen.Companion.SignUpScreen(navigator: (String) -> Unit) =

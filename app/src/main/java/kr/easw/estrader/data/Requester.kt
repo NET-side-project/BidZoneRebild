@@ -13,12 +13,13 @@ import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.utils.EmptyContent.headers
 import io.ktor.http.isSuccess
+import kr.easw.estrader.common.Request
 import kr.easw.estrader.common.Response
 
 class Requester(val baseUrl: String, val client: HttpClient = HttpClient(CIO)) {
 
     suspend inline fun <reified T : Response> get(
-        path: String, body: Any, headers: Map<String, String> = emptyMap()
+        path: String, body: Request<T>, headers: Map<String, String> = emptyMap()
     ): Either<Int, T> {
         return client.get("$baseUrl/$path") {
             headers {
@@ -37,7 +38,7 @@ class Requester(val baseUrl: String, val client: HttpClient = HttpClient(CIO)) {
     }
 
     suspend inline fun <reified T : Response> post(
-        path: String, body: Any, headers: Map<String, String> = emptyMap()
+        path: String, body: Request<T>, headers: Map<String, String> = emptyMap()
     ): Either<Int, T> {
         return client.post("$baseUrl/$path") {
             headers {
