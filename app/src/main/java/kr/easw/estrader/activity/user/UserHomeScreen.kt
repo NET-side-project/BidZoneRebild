@@ -103,6 +103,7 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = PADDING_ELEMENTS)
+                    .padding(horizontal = 5.dp)
             )
             Text(
                 text = "최근 검색 > ",
@@ -236,7 +237,7 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
             modifier = columnModifier, horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "사용 방법",
+                text = "자주 묻는 질문",
                 fontSize = 25.sp,
                 color = Color.Black,
                 fontWeight = FontWeight.Bold,
