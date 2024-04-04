@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsKotlinAndroid)
+    id "org.jetbrains.kotlin.plugin.serialization" version "1.9.22"
+
 }
 
 
@@ -105,6 +107,8 @@ dependencies {
     implementation libs.ktor.serialization
     implementation libs.ktor.cio
     implementation libs.kotlinx.serialization.json
+    implementation("io.ktor:ktor-client-content-negotiation:$ktor_version")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:$ktor_version")
 
     // 서버사이드 커먼 DTO 라이브러리
     implementation(libs.common.dto)

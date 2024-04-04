@@ -48,7 +48,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import kr.easw.estrader.common.auth.RegisterRequest
+import kr.easw.estrader.common.requests.RegisterRequest
 import kr.easw.estrader.data.model.EstraderViewModel
 
 

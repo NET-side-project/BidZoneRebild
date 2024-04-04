@@ -45,9 +45,7 @@ class MainScreenActivity : AppCompatActivity() {
                 }
 
                 composable("signin") {
-                    EstraderScreen.SignUpScreen {
-
-                    }
+                    EstraderScreen.SignInScreen { navController.navigate(it) }
                 }
 
                 composable("main") {

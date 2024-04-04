@@ -1,11 +1,10 @@
 package kr.easw.estrader.data
 
 import arrow.core.Either
-import kr.easw.estrader.common.auth.CheckIdExistsRequest
-import kr.easw.estrader.common.auth.RegisterRequest
-import kr.easw.estrader.common.auth.RegisterResponse
-import kr.easw.estrader.common.generic.GenericStatusResponse
-import kr.easw.estrader.common.generic.GenericSuccessResponse
+import kr.easw.estrader.common.requests.CheckIdExistsRequest
+import kr.easw.estrader.common.requests.GenericStatusResponse
+import kr.easw.estrader.common.requests.GenericSuccessResponse
+import kr.easw.estrader.common.requests.RegisterRequest
 
 class Registrar(private val requester: Requester) {
     suspend fun register(registerRequest: RegisterRequest): Either<Int, GenericSuccessResponse> {
