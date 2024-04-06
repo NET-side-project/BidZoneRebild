@@ -1,6 +1,5 @@
 package kr.easw.estrader.activity.user
 
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,10 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -57,9 +54,7 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                     }
                 }
                 composable("profile") {
-                    EstraderScreen.UserProfileScreen {
-                        host.navigate(it)
-                    }
+
                 }
                 composable(
                     "itemDetail/{itemId}",

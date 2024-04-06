@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.material3.Button
@@ -100,7 +99,6 @@ fun UserPriceInputScreenInternal(
                                     if (pricing.length + digit.length < 15) {
                                         if (digit.toLong() == 0L && pricing.toLong() == 0L) return@clickable
                                         pricing += digit
-
                                     } else {
                                         Toast
                                             .makeText(

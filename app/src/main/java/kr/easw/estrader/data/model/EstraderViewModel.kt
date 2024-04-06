@@ -16,12 +16,9 @@ class EstraderViewModel : ViewModel() {
 
     val registrar = Registrar(requester)
 
-
     val cache = ItemCache()
 
-
     val session = MutableLiveData<SessionData?>()
-
 
     fun processLogin(username: String, password: String) {
         viewModelScope.launch(Dispatchers.IO) {
@@ -32,6 +29,7 @@ class EstraderViewModel : ViewModel() {
             }
         }
     }
+
 
 
 }

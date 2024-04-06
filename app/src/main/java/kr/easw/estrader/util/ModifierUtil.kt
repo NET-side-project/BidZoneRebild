@@ -65,6 +65,7 @@ fun Modifier.topBorder(strokeWidth: Dp, color: Color): Modifier {
 }
 
 enum class ButtonState { Pressed, Idle }
+
 fun Modifier.pressClickEffect(onClick: () -> Unit) = composed {
     var buttonState by remember { mutableStateOf(ButtonState.Idle) }
     val ty by animateFloatAsState(if (buttonState == ButtonState.Pressed) 20f else 0f, label = "")
