@@ -120,14 +120,14 @@ fun UserPriceInputScreenInternal(
                 }
             }
             Button(
-                onClick = {},
+                onClick = { navigator("await")},
                 modifier = Modifier
                     .padding(horizontal = 10.dp, vertical = 5.dp)
                     .padding(top = PADDING_ELEMENTS * 2)
                     .fillMaxWidth()
                     .wrapContentHeight()
             ) {
-                Text(text = "입찰 신청", fontSize = 20.sp, color = Color.White)
+                Text(text = "위임 신청", fontSize = 20.sp, color = Color.White)
             }
         }
 

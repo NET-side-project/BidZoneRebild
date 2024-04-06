@@ -1,7 +1,9 @@
 package kr.easw.estrader.activity.user
 
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,8 +22,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoMode
 import androidx.compose.material.icons.outlined.CheckCircleOutline
 import androidx.compose.material.icons.outlined.Map
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -33,7 +37,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -47,12 +53,14 @@ private val PADDING_ELEMENTS = 20.dp
 @Composable
 @Preview
 fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
+    val context = LocalContext.current
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .background(
-                Color(194, 194, 194)
+                Color.LightGray
             ), horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.Top
     ) {
         val columnModifier = Modifier
@@ -82,15 +90,26 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
                 color = Color.Black,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
-                    .padding(top = PADDING_ELEMENTS * 2)
+                    .padding(top = PADDING_ELEMENTS)
                     .fillMaxWidth(),
                 textAlign = TextAlign.Start,
             )
 
-            TextField(
-                value = searchMeta,
+            TextField(value = searchMeta,
                 onValueChange = { searchMeta = it },
                 label = { Text("아파트, 지역, 지하철역, 지역 검색") },
+                trailingIcon = {
+                    IconButton(onClick = {
+                        Toast.makeText(context, "검색버튼 아직 안했구연.", Toast.LENGTH_SHORT).show()
+
+                    }) {
+                        Icon(
+                            imageVector = Icons.Outlined.Search,
+                            contentDescription = "검색",
+                            modifier = Modifier.size(30.dp)
+                        )
+                    }
+                },
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = Color.White,
                     unfocusedContainerColor = Color.White,
@@ -110,7 +129,7 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
         }
         Spacer(
             modifier = Modifier
-                .heightIn(20.dp)
+                .heightIn(10.dp)
                 .fillMaxWidth()
         )
         Column(
@@ -132,14 +151,13 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
                     .fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Column(
-                    modifier = Modifier
-                        .widthIn(120.dp)
-                        .heightIn(120.dp)
-                        .padding(10.dp)
-                        .border(1.dp, color = Color.Gray, shape = RoundedCornerShape(2.dp))
-                        .pressClickEffect {  }
-                        ,
+                Column(modifier = Modifier
+                    .widthIn(120.dp)
+                    .heightIn(120.dp)
+                    .padding(10.dp)
+                    .border(1.dp, color = Color.Gray, shape = RoundedCornerShape(2.dp))
+                    .pressClickEffect { }
+                    .clickable { navigator("map") },
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
@@ -151,14 +169,13 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
                     Text("지도 보기", modifier = Modifier.padding(top = 5.dp))
                 }
 
-                Column(
-                    modifier = Modifier
-                        .widthIn(120.dp)
-                        .heightIn(120.dp)
-                        .padding(10.dp)
-                        .border(1.dp, color = Color.Gray, shape = RoundedCornerShape(2.dp))
-                        .pressClickEffect {  }
-                       ,
+                Column(modifier = Modifier
+                    .widthIn(120.dp)
+                    .heightIn(120.dp)
+                    .padding(10.dp)
+                    .border(1.dp, color = Color.Gray, shape = RoundedCornerShape(2.dp))
+                    .pressClickEffect { }
+                    .clickable { navigator("error") },
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
@@ -170,14 +187,13 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
                     Text("진행 중 매물", modifier = Modifier.padding(top = 5.dp))
                 }
 
-                Column(
-                    modifier = Modifier
-                        .widthIn(120.dp)
-                        .heightIn(120.dp)
-                        .padding(10.dp)
-                        .border(1.dp, color = Color.Gray, shape = RoundedCornerShape(2.dp))
-                        .pressClickEffect {  }
-                      ,
+                Column(modifier = Modifier
+                    .widthIn(120.dp)
+                    .heightIn(120.dp)
+                    .padding(10.dp)
+                    .border(1.dp, color = Color.Gray, shape = RoundedCornerShape(2.dp))
+                    .pressClickEffect { }
+                    .clickable { navigator("error") },
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
@@ -205,7 +221,7 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
                     .heightIn(100.dp)
                     .clip(RoundedCornerShape(2.dp))
                     .padding(top = PADDING_ELEMENTS)
-                    .background(Color.Gray),
+                    .background(Color.LightGray),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -214,8 +230,7 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
                     fontSize = 20.sp,
                     color = Color.Black,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier
-                        .fillMaxSize(),
+                    modifier = Modifier.fillMaxSize(),
                     textAlign = TextAlign.Center,
                 )
             }
@@ -223,7 +238,7 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
 
         Spacer(
             modifier = Modifier
-                .heightIn(20.dp)
+                .heightIn(10.dp)
                 .fillMaxWidth()
         )
         Column(
@@ -244,7 +259,7 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
 
             Column(
                 modifier = Modifier
-                    .border(1.dp, Color.Black)
+                    .shadow(1.dp, RoundedCornerShape(2.dp))
                     .wrapContentHeight()
                     .fillMaxWidth()
 

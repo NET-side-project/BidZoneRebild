@@ -10,6 +10,7 @@ import kr.easw.estrader.data.ItemCache
 import kr.easw.estrader.data.Registrar
 import kr.easw.estrader.data.Requester
 import kr.easw.estrader.data.SessionData
+import kr.easw.estrader.data.UserListCache
 
 class EstraderViewModel : ViewModel() {
     val requester = Requester("https://estrader.easw.trinarywolf.net/")
@@ -18,6 +19,7 @@ class EstraderViewModel : ViewModel() {
 
     val cache = ItemCache()
 
+    val listcache = UserListCache()
     val session = MutableLiveData<SessionData?>()
 
     fun processLogin(username: String, password: String) {
@@ -30,6 +32,9 @@ class EstraderViewModel : ViewModel() {
         }
     }
 
+    val isMessageReceived = MutableLiveData<Boolean>(false)
 
-
+    fun onMessageReceived() {
+        isMessageReceived.postValue(true)
+    }
 }
