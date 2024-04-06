@@ -7,43 +7,52 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.ItemData
 import kr.easw.estrader.data.model.EstraderViewModel
 
 private val PADDING_ELEMENTS = 20.dp
-
 @Composable
+@Preview
 fun ItemDetailScreenInternal(
-    itemId: String,
+    itemId: String = "",
     navigator: (String) -> Unit = {},
     viewModel: EstraderViewModel = viewModel()
 ) {
     val item = viewModel.cache.getItem(itemId)
+
     if (item != null) {
         val columnModifier = Modifier
+            .verticalScroll(rememberScrollState())
             .wrapContentHeight()
             .fillMaxWidth()
             .padding(20.dp)
-        Column {
+        Column (    modifier = columnModifier, horizontalAlignment = Alignment.CenterHorizontally
+        ){
             Text(
                 text = "BIDGAZA",
                 fontSize = 20.sp,
@@ -70,21 +79,28 @@ fun ItemDetailScreenInternal(
                     .border(1.dp, Color.Black),
             )
             Spacer(modifier = Modifier.padding(top = PADDING_ELEMENTS))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ){
             Text(
                 text = item.itemTitle,
                 fontSize = 20.sp,
-                color = Color.Black,
+                color = AppColors.defaultColor,
                 fontWeight = FontWeight.Bold,
-                modifier = Modifier
+                modifier = Modifier.width(150.dp)
                     .fillMaxWidth()
-                    .padding(horizontal = 40.dp)
-                    .border(1.dp, Color.Black, shape = RoundedCornerShape(3.dp)),
+
+                    .border(1.dp, AppColors.defaultColor, shape = RoundedCornerShape(3.dp))
+                ,
                 textAlign = TextAlign.Center
-            )
+            )}
             Spacer(modifier = Modifier.padding(top = PADDING_ELEMENTS))
             ItemDetailTable(item = item)
             Button(onClick = { navigator("suggestPrice/${itemId}") }, modifier = Modifier.padding(vertical = PADDING_ELEMENTS).fillMaxWidth().wrapContentHeight()) {
-                Text(text = "입찰 신청")
+                Text(text = "위임 신청")
             }
         }
     } else {

@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
 
 private val PADDING_ELEMENTS = 20.dp
@@ -47,7 +48,7 @@ fun UserListScreenInternal(
         Text(
             text = "BIDGAZA",
             fontSize = 20.sp,
-            color = Color.Blue,
+            color = AppColors.colorMain,
             fontWeight = FontWeight.ExtraBold,
             modifier = Modifier
                 .fillMaxWidth()
