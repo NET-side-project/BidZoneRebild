@@ -23,7 +23,7 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
 
     val session = MutableLiveData<Either<NetworkCommunicationState, SessionData>>()
 
-    fun processLogin(username: String, password: String) {
+    fun processLogin(username: String, password: String, onResult: (Either<NetworkCommunicationState, SessionData>) -> Unit) {
         FirebaseMessaging.getInstance().token.addOnSuccessListener {
             viewModel.runAtIo {
                 println("Posting login request")
@@ -32,13 +32,16 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
                     AndroidAuthRequest(username, password, Settings.Secure.ANDROID_ID, it)
                 ).onLeft {
                     session.postValue(it.wrapHttpStatus().left())
+                    onResult(it.wrapHttpStatus().left())
                 }.onRight {
                     session.postValue(SessionData(it.token, it.refreshToken).right())
+                    onResult(SessionData(it.token, it.refreshToken).right())
                 }
             }
         }.addOnFailureListener {
             it.printStackTrace()
             session.postValue(NetworkCommunicationState.UNKNOWN_ERROR.left())
+            onResult(NetworkCommunicationState.UNKNOWN_ERROR.left())
         }
     }
 
