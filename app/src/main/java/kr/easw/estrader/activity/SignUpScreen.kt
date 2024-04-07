@@ -98,6 +98,7 @@ fun SignUpInternalPhase1(
                     onValueChange = { password = it },
                     label = { Text("비밀번호") },
                     singleLine = true,
+                    enabled = !isLoading,
                     visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     trailingIcon = {
                         IconButton(onClick = { passwordVisible = !passwordVisible }) {
@@ -113,6 +114,7 @@ fun SignUpInternalPhase1(
                     onValueChange = { passwordCheck = it },
                     label = { Text("비밀번호 확인") },
                     singleLine = true,
+                    enabled = !isLoading,
                     visualTransformation = if (passwordCheckVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     trailingIcon = {
                         IconButton(onClick = { passwordCheckVisible = !passwordCheckVisible }) {
@@ -132,6 +134,7 @@ fun SignUpInternalPhase1(
                     onValueChange = { id = it },
                     label = { Text("ID") },
                     singleLine = true,
+                    enabled = !isLoading,
                     trailingIcon = {
                         Button(
                             onClick = { /*TODO*/ },
@@ -152,6 +155,7 @@ fun SignUpInternalPhase1(
                     onValueChange = { phoneNumber = it },
                     label = { Text("전화번호") },
                     singleLine = true,
+                    enabled = !isLoading,
                     keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Phone)
                 )
                 Spacer(modifier = Modifier.heightIn(20.dp))
@@ -165,6 +169,7 @@ fun SignUpInternalPhase1(
                     onValueChange = { name = it },
                     label = { Text("이름") },
                     singleLine = true,
+                    enabled = !isLoading
                 )
                 Spacer(modifier = Modifier.heightIn(20.dp))
             }
@@ -186,8 +191,7 @@ fun SignUpInternalPhase1(
             .fillMaxWidth()
             .wrapContentHeight()
             .padding(horizontal = 20.dp)
-            .border(1.dp, Color.Black)
-            ,
+            .border(1.dp, Color.Black),
             onClick = {
                 violations = emptyList()
                 if (phase >= 0) {
