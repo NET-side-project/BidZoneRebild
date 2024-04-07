@@ -2,7 +2,7 @@ buildscript {
     // ...
     dependencies {
         // ...
-        classpath 'com.google.gms:google-services:4.3.2'
+        classpath libs.google.services
     }
 }
 
@@ -127,3 +127,5 @@ dependencies {
     implementation libs.firebase.core
     implementation libs.firebase.messaging
 }
+
+apply plugin: 'com.google.gms.google-services'
