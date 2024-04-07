@@ -42,7 +42,7 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
         }
     }
 
-    suspend fun register(
+    fun register(
         registerRequest: RegisterRequest,
         onResult: (Either<NetworkCommunicationState, Boolean>) -> Unit
     ) {
