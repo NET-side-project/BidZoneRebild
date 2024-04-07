@@ -95,6 +95,7 @@ fun SignInScreenInternal(navigator: (String) -> Unit = {}, model: EstraderViewMo
                         value = id,
                         onValueChange = { id = it },
                         label = { Text("ID") },
+                        singleLine = true,
                         modifier = Modifier.fillMaxWidth()
                     )
                     Spacer(modifier = Modifier.height(16.dp))
