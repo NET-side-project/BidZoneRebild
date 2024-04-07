@@ -68,6 +68,8 @@ dependencies {
     implementation libs.androidx.navigation.fragment.ktx.v253
     implementation libs.kotlinx.coroutines.android
     implementation libs.play.services.location
+    implementation libs.androidx.datastore.preferences.core
+    implementation "androidx.datastore:datastore-preferences:1.0.0"
 
 
     // =======================================
@@ -76,6 +78,7 @@ dependencies {
 
     implementation platform(libs.androidx.compose.bom)
     implementation libs.androidx.navigation.compose
+    implementation libs.androidx.hilt.navigation.compose
     androidTestImplementation platform(libs.androidx.compose.bom)
 
     implementation libs.androidx.compose.material3
