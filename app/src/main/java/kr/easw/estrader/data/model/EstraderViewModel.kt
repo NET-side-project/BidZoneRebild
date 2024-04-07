@@ -1,8 +1,10 @@
 package kr.easw.estrader.data.model
 
+import android.provider.Settings
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.firebase.messaging.FirebaseMessaging
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kr.easw.estrader.common.requests.PlainAuthRequest
@@ -23,12 +25,25 @@ class EstraderViewModel : ViewModel() {
     val session = MutableLiveData<SessionData?>()
 
     fun processLogin(username: String, password: String) {
-        viewModelScope.launch(Dispatchers.IO) {
-            requester.post("/api/v1/auth/login", PlainAuthRequest(username, password)).onLeft {
-                session.postValue(null)
-            }.onRight {
-                session.postValue(SessionData(it.token, it.refreshToken))
+        println("processLogin")
+        FirebaseMessaging.getInstance().token.addOnSuccessListener {
+            println("Success: $it")
+            viewModelScope.launch(Dispatchers.IO) {
+                println("Posting login request")
+                requester.post(
+                    "/api/v1/auth/android/login",
+                    AndroidAuthRequest(username, password, Settings.Secure.ANDROID_ID, it)
+                ).onLeft {
+                    println("Error: $it")
+                    session.postValue(null)
+                }.onRight {
+                    println("Success login: $it")
+                    session.postValue(SessionData(it.token, it.refreshToken))
+                }
             }
+        }.addOnFailureListener {
+            it.printStackTrace()
+            session.postValue(null)
         }
     }
 
