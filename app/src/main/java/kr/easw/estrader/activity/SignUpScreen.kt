@@ -43,6 +43,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import kr.easw.estrader.common.requests.RegisterRequest
+import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
 
 
@@ -73,7 +74,7 @@ fun SignUpInternalPhase1(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        val isLoading by remember { mutableStateOf(false) }
+        var isLoading by remember { mutableStateOf(false) }
         val information by remember { mutableStateOf("회원가입") }
         var phase by remember { mutableIntStateOf(0) }
         var name by remember { mutableStateOf("") }
@@ -137,7 +138,20 @@ fun SignUpInternalPhase1(
                     enabled = !isLoading,
                     trailingIcon = {
                         Button(
-                            onClick = { /*TODO*/ },
+                            onClick = {
+                                isLoading = true
+                                model.authenticator.checkDuplication(id) { result ->
+                                    result.onLeft {
+                                        violations = listOf("오류로 인해 ID 검증에 실패하였습니다.")
+                                    }.onRight {
+                                        doesIdVerified = it
+                                        if (it) {
+                                            violations = listOf("이미 존재하는 ID입니다.")
+                                        }
+                                    }
+                                    isLoading = false
+                                }
+                            },
                             modifier = Modifier
                                 .padding(end = 10.dp)
                                 .padding(vertical = 5.dp)
@@ -151,7 +165,8 @@ fun SignUpInternalPhase1(
 
         AnimatedVisibility(visible = phase >= 1, enter = expandIn()) {
             Column {
-                OutlinedTextField(value = phoneNumber,
+                OutlinedTextField(
+                    value = phoneNumber,
                     onValueChange = { phoneNumber = it },
                     label = { Text("전화번호") },
                     singleLine = true,
@@ -210,9 +225,26 @@ fun SignUpInternalPhase1(
                         if (password != passwordCheck) {
                             violations += "비밀번호와 비밀번호 확인이 일치하지 않습니다."
                         } else {
-                            // If there's more phase..
-                            // phaseUpdater(2)
-
+                            isLoading = true
+                            model.authenticator.register(
+                                RegisterRequest(
+                                    id, password, name, phoneNumber
+                                )
+                            ) {
+                                it.onLeft {
+                                    violations = listOf("회원가입 중 오류가 발생하였습니다.")
+                                    isLoading = false
+                                }.onRight {
+                                    model.authenticator.processLogin(id, password) { loginResult ->
+                                        loginResult.onLeft {
+                                            violations = listOf("로그인 중 오류가 발생하였습니다.")
+                                            isLoading = false
+                                        }.onRight {
+                                            navigator("main")
+                                        }
+                                    }
+                                }
+                            }
                             return@Button
                         }
                     }

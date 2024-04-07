@@ -146,13 +146,16 @@ fun SignInScreenInternal(navigator: (String) -> Unit = {}, model: EstraderViewMo
                         onClick = {
                             Toast.makeText(context, "로그인중...", Toast.LENGTH_SHORT).show()
                             model.authenticator.session.observeOnce(owner) {
-                                if (it == null) {
+
+                            }
+                            model.authenticator.processLogin(id, pw) {
+                                it.onLeft {
                                     Toast.makeText(context, "로그인에 실패하였습니다.", Toast.LENGTH_SHORT).show()
-                                } else {
+                                }.onRight {
                                     Toast.makeText(context, "로그인에 성공하였습니다.", Toast.LENGTH_SHORT).show()
+                                    navigator("main")
                                 }
                             }
-                            model.authenticator.processLogin(id, pw)
                         },
                         modifier = Modifier
                             .fillMaxWidth()
