@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "435692492421",
+    "project_id": "estrader-b3864",
+    "storage_bucket": "estrader-b3864.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:435692492421:android:51cfa2c637f9b0a05fbbec",
+        "android_client_info": {
+          "package_name": "kr.easw.estrader"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDr5FPePqH9ks0MvL-QFY6hJnSeDeS9-24"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
