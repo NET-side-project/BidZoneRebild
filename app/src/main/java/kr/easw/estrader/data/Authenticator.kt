@@ -19,6 +19,28 @@ import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.util.wrapHttpStatus
 
 class Authenticator(private val requester: Requester, private val viewModelScope: CoroutineScope) {
+
+    val session = MutableLiveData<Either<NetworkCommunicationState, SessionData>>()
+
+    fun processLogin(username: String, password: String) {
+        FirebaseMessaging.getInstance().token.addOnSuccessListener {
+            viewModelScope.launch(Dispatchers.IO) {
+                println("Posting login request")
+                requester.post(
+                    "/api/v1/auth/android/login",
+                    AndroidAuthRequest(username, password, Settings.Secure.ANDROID_ID, it)
+                ).onLeft {
+                    session.postValue(it.wrapHttpStatus().left())
+                }.onRight {
+                    session.postValue(SessionData(it.token, it.refreshToken).right())
+                }
+            }
+        }.addOnFailureListener {
+            it.printStackTrace()
+            session.postValue(NetworkCommunicationState.UNKNOWN_ERROR.left())
+        }
+    }
+
     suspend fun register(registerRequest: RegisterRequest): Either<Int, GenericSuccessResponse> {
         return requester.post<GenericSuccessResponse>("/api/v1/auth/register", registerRequest)
     }
