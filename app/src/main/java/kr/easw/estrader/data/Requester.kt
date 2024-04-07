@@ -26,7 +26,7 @@ class Requester(val baseUrl: String, val client: HttpClient = HttpClient(CIO){
         path: String, body: Request<T>, headers: Map<String, String> = emptyMap()
     ): Either<Int, T> {
         return runCatching {
-            client.get("$baseUrl/$path") {
+            client.get(mixUrl(baseUrl, path)) {
                 contentType(ContentType.Application.Json)
                 headers {
                     headers.forEach { (key, value) ->
@@ -48,7 +48,7 @@ class Requester(val baseUrl: String, val client: HttpClient = HttpClient(CIO){
         path: String, body: Request<T>, headers: Map<String, String> = emptyMap()
     ): Either<Int, T> {
         return runCatching {
-            client.post("$baseUrl/$path") {
+            client.post(mixUrl(baseUrl, path)) {
                 contentType(ContentType.Application.Json)
                 headers {
                     headers.forEach { (key, value) ->
@@ -64,5 +64,12 @@ class Requester(val baseUrl: String, val client: HttpClient = HttpClient(CIO){
                 }
             }
         }.getOrElse { (-1).left() }
+    }
+
+    fun mixUrl(prefix: String, suffix: String) : String {
+        if(prefix.endsWith("/") && suffix.startsWith("/")) {
+            return prefix + suffix.substring(1)
+        }
+        return prefix + suffix
     }
 }
