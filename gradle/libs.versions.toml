@@ -2,11 +2,13 @@
 activityCompose = "1.8.2"
 agp = "8.3.1"
 coilCompose = "2.6.0"
-commonDto = "0.0.1-rev6"
+commonDto = "0.0.1-rev8"
 composeBom = "2024.04.00"
 constraintlayout = "2.1.4"
 converterGson = "2.9.0"
 coreKtxVersion = "1.12.0"
+firebaseMessaging = "23.4.1"
+firebaseCore = "21.1.1"
 jsonSimple = "1.1.1"
 kotlin = "1.9.22"
 appcompat = "1.6.1"
@@ -37,6 +39,8 @@ androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version
 coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coilCompose" }
 coil-gif = { module = "io.coil-kt:coil-gif", version.ref = "coilCompose" }
 common-dto = { module = "kr.easw:estrader-common", version.ref = "commonDto" }
+firebase-messaging = { module = "com.google.firebase:firebase-messaging", version.ref = "firebaseMessaging" }
+firebase-core = { module = "com.google.firebase:firebase-core", version.ref = "firebaseCore" }
 json-simple = { module = "com.googlecode.json-simple:json-simple", version.ref = "jsonSimple" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinxCoroutinesAndroid" }
 material-v1110 = { module = "com.google.android.material:material", version.ref = "materialVersion" }

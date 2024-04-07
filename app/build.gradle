@@ -1,8 +1,15 @@
+buildscript {
+    // ...
+    dependencies {
+        // ...
+        classpath 'com.google.gms:google-services:4.3.2'
+    }
+}
+
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsKotlinAndroid)
     id "org.jetbrains.kotlin.plugin.serialization" version "1.9.22"
-
 }
 
 
@@ -116,8 +123,7 @@ dependencies {
     // Coil 이미지 로딩 라이브러리
     implementation(libs.coil.compose)
     implementation(libs.coil.gif)
-    // Firebase BOM
-    implementation platform('com.google.firebase:firebase-bom:32.7.0')
-    // Firebase Messaging
-    implementation 'com.google.firebase:firebase-messaging'
+
+    implementation libs.firebase.core
+    implementation libs.firebase.messaging
 }
