@@ -26,7 +26,7 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
 
     fun processLogin(username: String, password: String) {
         FirebaseMessaging.getInstance().token.addOnSuccessListener {
-            viewModelScope.launch(Dispatchers.IO) {
+            viewModel.runAtIo {
                 println("Posting login request")
                 requester.post(
                     "/api/v1/auth/android/login",

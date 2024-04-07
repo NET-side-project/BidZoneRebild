@@ -22,12 +22,23 @@ import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 class EstraderViewModel : ViewModel() {
     val requester = Requester("https://estrader.easw.trinarywolf.net/")
 
-    val authenticator = Authenticator(requester, viewModelScope)
+    val authenticator = Authenticator(requester, this)
 
     val cache = ItemCache()
 
     val listcache = UserListCache()
 
 
+    fun runAtIo(block: suspend () -> Unit) {
+        viewModelScope.launch(Dispatchers.IO) {
+            block()
+        }
+    }
+
+    fun runAtMain(block: suspend () -> Unit) {
+        viewModelScope.launch(Dispatchers.Main) {
+            block()
+        }
+    }
 
 }
