@@ -142,7 +142,7 @@ fun SignUpInternalPhase1(
                                 isLoading = true
                                 model.authenticator.checkDuplication(id) { result ->
                                     result.onLeft {
-                                        violations = listOf("오류로 인해 ID 검증에 실패하였습니다.")
+                                        violations = listOf("오류로 인해 ID 검증에 실패하였습니다. (${it.name})")
                                     }.onRight {
                                         doesIdVerified = it
                                         if (it) {
