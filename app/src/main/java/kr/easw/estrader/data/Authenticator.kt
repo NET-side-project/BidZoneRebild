@@ -23,7 +23,6 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
 
     val session = MutableLiveData<Either<NetworkCommunicationState, SessionData>>()
 
-
     fun processLogin(username: String, password: String) {
         FirebaseMessaging.getInstance().token.addOnSuccessListener {
             viewModel.runAtIo {
@@ -43,12 +42,33 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
         }
     }
 
-    suspend fun register(registerRequest: RegisterRequest): Either<Int, GenericSuccessResponse> {
-        return requester.post<GenericSuccessResponse>("/api/v1/auth/register", registerRequest)
+    suspend fun register(
+        registerRequest: RegisterRequest,
+        onResult: (Either<NetworkCommunicationState, Boolean>) -> Unit
+    ) {
+        viewModel.runAtIo {
+            requester.get<GenericSuccessResponse>("/api/v1/auth/register", registerRequest)
+                .onLeft {
+                    onResult(it.wrapHttpStatus().left())
+                }.onRight {
+                    onResult(true.right())
+                }
+        }
     }
-
-    suspend fun checkDuplication(id: String): Either<Int, Boolean> {
-        return requester.get<GenericStatusResponse>("/api/v1/auth/exists", CheckIdExistsRequest(id))
-            .map { it.result }
+    fun checkDuplication(
+        id: String,
+        onResult: (Either<NetworkCommunicationState, Boolean>) -> Unit
+    ) {
+        viewModel.runAtIo {
+            requester.get<GenericStatusResponse>(
+                "/api/v1/auth/exists",
+                CheckIdExistsRequest(id)
+            )
+                .onLeft {
+                    onResult(it.wrapHttpStatus().left())
+                }.onRight {
+                    onResult(it.result.right())
+                }
+        }
     }
 }
