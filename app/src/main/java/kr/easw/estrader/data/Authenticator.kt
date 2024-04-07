@@ -16,11 +16,13 @@ import kr.easw.estrader.common.requests.GenericStatusResponse
 import kr.easw.estrader.common.requests.GenericSuccessResponse
 import kr.easw.estrader.common.requests.RegisterRequest
 import kr.easw.estrader.data.enumeration.NetworkCommunicationState
+import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.wrapHttpStatus
 
-class Authenticator(private val requester: Requester, private val viewModelScope: CoroutineScope) {
+class Authenticator(private val requester: Requester, private val viewModel: EstraderViewModel) {
 
     val session = MutableLiveData<Either<NetworkCommunicationState, SessionData>>()
+
 
     fun processLogin(username: String, password: String) {
         FirebaseMessaging.getInstance().token.addOnSuccessListener {
