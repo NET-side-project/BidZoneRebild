@@ -7,9 +7,12 @@ import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.engine.cio.CIO
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.headers
+import io.ktor.client.request.patch
 import io.ktor.client.request.post
+import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
@@ -49,6 +52,75 @@ class Requester(val baseUrl: String, val client: HttpClient = HttpClient(CIO){
     ): Either<Int, T> {
         return runCatching {
             client.post(mixUrl(baseUrl, path)) {
+                contentType(ContentType.Application.Json)
+                headers {
+                    headers.forEach { (key, value) ->
+                        append(key, value)
+                    }
+                }
+                setBody(body)
+            }.let {
+                if (!it.status.isSuccess()) {
+                    it.status.value.left()
+                } else {
+                    (it.body() as T).right()
+                }
+            }
+        }.getOrElse { (-1).left() }
+    }
+
+
+    suspend inline fun <reified T : Response> delete(
+        path: String, body: Request<T>, headers: Map<String, String> = emptyMap()
+    ): Either<Int, T> {
+        return runCatching {
+            client.delete(mixUrl(baseUrl, path)) {
+                contentType(ContentType.Application.Json)
+                headers {
+                    headers.forEach { (key, value) ->
+                        append(key, value)
+                    }
+                }
+                setBody(body)
+            }.let {
+                if (!it.status.isSuccess()) {
+                    it.status.value.left()
+                } else {
+                    (it.body() as T).right()
+                }
+            }
+        }.getOrElse { (-1).left() }
+    }
+
+
+    suspend inline fun <reified T : Response> put(
+        path: String, body: Request<T>, headers: Map<String, String> = emptyMap()
+    ): Either<Int, T> {
+        return runCatching {
+            client.put(mixUrl(baseUrl, path)) {
+                contentType(ContentType.Application.Json)
+                headers {
+                    headers.forEach { (key, value) ->
+                        append(key, value)
+                    }
+                }
+                setBody(body)
+            }.let {
+                if (!it.status.isSuccess()) {
+                    it.status.value.left()
+                } else {
+                    (it.body() as T).right()
+                }
+            }
+        }.getOrElse { (-1).left() }
+    }
+
+
+    suspend inline fun <reified T : Response> patch(
+        path: String, body: Request<T>, headers: Map<String, String> = emptyMap()
+    ): Either<Int, T> {
+        return runCatching {
+            client.patch(mixUrl(baseUrl, path)) {
                 contentType(ContentType.Application.Json)
                 headers {
                     headers.forEach { (key, value) ->
