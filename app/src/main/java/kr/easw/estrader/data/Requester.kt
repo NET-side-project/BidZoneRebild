@@ -15,6 +15,7 @@ import io.ktor.client.request.post
 import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
+import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 import io.ktor.serialization.kotlinx.json.json
@@ -27,7 +28,7 @@ class Requester(val baseUrl: String, val client: HttpClient = HttpClient(CIO){
 
     suspend inline fun <reified T : Response> get(
         path: String, body: Request<T>, headers: Map<String, String> = emptyMap()
-    ): Either<Int, T> {
+    ): Either<HttpStatusCode, T> {
         return runCatching {
             client.get(mixUrl(baseUrl, path)) {
                 contentType(ContentType.Application.Json)
@@ -39,17 +40,17 @@ class Requester(val baseUrl: String, val client: HttpClient = HttpClient(CIO){
                 setBody(body)
             }.let {
                 if (!it.status.isSuccess()) {
-                    it.status.value.left()
+                    it.status.left()
                 } else {
                     (it.body() as T).right()
                 }
             }
-        }.getOrElse { (-1).left() }
+        }.getOrElse { HttpStatusCode.ServiceUnavailable.left() }
     }
 
     suspend inline fun <reified T : Response> post(
         path: String, body: Request<T>, headers: Map<String, String> = emptyMap()
-    ): Either<Int, T> {
+    ): Either<HttpStatusCode, T> {
         return runCatching {
             client.post(mixUrl(baseUrl, path)) {
                 contentType(ContentType.Application.Json)
@@ -61,18 +62,18 @@ class Requester(val baseUrl: String, val client: HttpClient = HttpClient(CIO){
                 setBody(body)
             }.let {
                 if (!it.status.isSuccess()) {
-                    it.status.value.left()
+                    it.status.left()
                 } else {
                     (it.body() as T).right()
                 }
             }
-        }.getOrElse { (-1).left() }
+        }.getOrElse { HttpStatusCode.ServiceUnavailable.left() }
     }
 
 
     suspend inline fun <reified T : Response> delete(
         path: String, body: Request<T>, headers: Map<String, String> = emptyMap()
-    ): Either<Int, T> {
+    ): Either<HttpStatusCode, T> {
         return runCatching {
             client.delete(mixUrl(baseUrl, path)) {
                 contentType(ContentType.Application.Json)
@@ -84,18 +85,18 @@ class Requester(val baseUrl: String, val client: HttpClient = HttpClient(CIO){
                 setBody(body)
             }.let {
                 if (!it.status.isSuccess()) {
-                    it.status.value.left()
+                    it.status.left()
                 } else {
                     (it.body() as T).right()
                 }
             }
-        }.getOrElse { (-1).left() }
+        }.getOrElse { HttpStatusCode.ServiceUnavailable.left() }
     }
 
 
     suspend inline fun <reified T : Response> put(
         path: String, body: Request<T>, headers: Map<String, String> = emptyMap()
-    ): Either<Int, T> {
+    ): Either<HttpStatusCode, T> {
         return runCatching {
             client.put(mixUrl(baseUrl, path)) {
                 contentType(ContentType.Application.Json)
@@ -107,18 +108,18 @@ class Requester(val baseUrl: String, val client: HttpClient = HttpClient(CIO){
                 setBody(body)
             }.let {
                 if (!it.status.isSuccess()) {
-                    it.status.value.left()
+                    it.status.left()
                 } else {
                     (it.body() as T).right()
                 }
             }
-        }.getOrElse { (-1).left() }
+        }.getOrElse { HttpStatusCode.ServiceUnavailable.left() }
     }
 
 
     suspend inline fun <reified T : Response> patch(
         path: String, body: Request<T>, headers: Map<String, String> = emptyMap()
-    ): Either<Int, T> {
+    ): Either<HttpStatusCode, T> {
         return runCatching {
             client.patch(mixUrl(baseUrl, path)) {
                 contentType(ContentType.Application.Json)
@@ -130,12 +131,12 @@ class Requester(val baseUrl: String, val client: HttpClient = HttpClient(CIO){
                 setBody(body)
             }.let {
                 if (!it.status.isSuccess()) {
-                    it.status.value.left()
+                    it.status.left()
                 } else {
                     (it.body() as T).right()
                 }
             }
-        }.getOrElse { (-1).left() }
+        }.getOrElse { HttpStatusCode.ServiceUnavailable.left() }
     }
 
     fun mixUrl(prefix: String, suffix: String) : String {
