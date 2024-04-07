@@ -11,6 +11,7 @@ import androidx.navigation.compose.rememberNavController
 import coil.ImageLoader
 import coil.decode.GifDecoder
 import coil.decode.ImageDecoderDecoder
+import com.google.firebase.FirebaseApp
 import kr.easw.estrader.activity.user.MainPanel
 import kr.easw.estrader.util.HandlerWrapper
 
@@ -19,6 +20,7 @@ class MainScreenActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        FirebaseApp.initializeApp(this)
 
         setContent {
             val navController = rememberNavController()
