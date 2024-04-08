@@ -91,9 +91,9 @@ fun RealtorItemDetailScreenInternal(
                     fontSize = 20.sp,
                     color = AppColors.defaultColor,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier.width(150.dp)
+                    modifier = Modifier
+                        .width(150.dp)
                         .fillMaxWidth()
-
                         .border(1.dp, AppColors.defaultColor, shape = RoundedCornerShape(3.dp))
                     ,
                     textAlign = TextAlign.Center
@@ -101,7 +101,10 @@ fun RealtorItemDetailScreenInternal(
             }
             Spacer(modifier = Modifier.padding(top = PADDING_ELEMENTS))
             ItemDetailTable(item = item)
-            Button(onClick = { navigator("suggestPrice/${itemId}") }, modifier = Modifier.padding(vertical = PADDING_ELEMENTS).fillMaxWidth().wrapContentHeight()) {
+            Button(onClick = { navigator("suggestPrice/$itemId") }, modifier = Modifier
+                .padding(vertical = PADDING_ELEMENTS)
+                .fillMaxWidth()
+                .wrapContentHeight()) {
                 Text(text = "입찰 신청")
             }
         }
