@@ -6,6 +6,7 @@ import arrow.core.Either
 import arrow.core.left
 import arrow.core.right
 import io.ktor.http.HttpMethod
+import kr.easw.estrader.common.requests.CreateRecruitmentRequest
 import kr.easw.estrader.common.requests.EstateFetchRequest
 import kr.easw.estrader.common.requests.EstateFetchResponse
 import kr.easw.estrader.common.requests.EstateListFetchRequest
@@ -61,11 +62,31 @@ class ItemDataRequester(
                 EstateFetchRequest,
                 viewModel.authenticator
             ).onLeft {
-               viewModel.runAtUI {  unit(it.wrapHttpStatus().left()) }
+                viewModel.runAtUI { unit(it.wrapHttpStatus().left()) }
             }.onRight { response ->
                 viewModel.runAtUI { unit(response.estate.right()) }
             }
         }
     }
 
+    fun requestRecruitmentTo(
+        context: Context,
+        itemId: Long,
+        offeringPrice: Long,
+        unit: (Either<NetworkCommunicationState, Boolean>) -> Unit
+    ) {
+        viewModel.runAtIo {
+            viewModel.requester.request(
+                context,
+                HttpMethod.Post,
+                "/api/v1/user/create",
+                CreateRecruitmentRequest(itemId, offeringPrice),
+                viewModel.authenticator
+            ).onLeft {
+                viewModel.runAtUI { unit(it.wrapHttpStatus().left()) }
+            }.onRight { response ->
+                viewModel.runAtUI { unit(response.result.right()) }
+            }
+        }
+    }
 }
