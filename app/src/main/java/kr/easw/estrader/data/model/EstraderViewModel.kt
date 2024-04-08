@@ -24,7 +24,7 @@ class EstraderViewModel : ViewModel() {
 
     val authenticator = Authenticator(requester, this)
 
-    val cache = ItemDataRequester(this, requester)
+    val data = ItemDataRequester(this, requester)
 
     val listcache = UserListCache()
 
