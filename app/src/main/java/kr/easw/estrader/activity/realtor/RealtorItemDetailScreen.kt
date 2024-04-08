@@ -31,8 +31,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.common.requests.EstateListFetchResponse
 import kr.easw.estrader.data.AppColors
-import kr.easw.estrader.data.ItemData
 import kr.easw.estrader.data.model.EstraderViewModel
 
 
@@ -40,11 +40,11 @@ private val PADDING_ELEMENTS = 20.dp
 @Composable
 @Preview
 fun RealtorItemDetailScreenInternal(
-    itemId: String = "",
+    itemId: Long = 0L,
     navigator: (String) -> Unit = {},
     viewModel: EstraderViewModel = viewModel()
 ) {
-    val item = viewModel.cache.getItem(itemId)
+    val item = viewModel.data.cache.value!![itemId]
 
     if (item != null) {
         val columnModifier = Modifier
@@ -68,7 +68,7 @@ fun RealtorItemDetailScreenInternal(
             Spacer(modifier = Modifier.padding(top = PADDING_ELEMENTS * 2))
             Image(
                 painter = rememberAsyncImagePainter(
-                    model = item.imageUrl, placeholder = rememberVectorPainter(
+                    model = item.photo, placeholder = rememberVectorPainter(
                         image = Icons.Outlined.Image
                     )
                 ),
@@ -87,7 +87,7 @@ fun RealtorItemDetailScreenInternal(
                 verticalAlignment = Alignment.CenterVertically
             ){
                 Text(
-                    text = item.itemTitle,
+                    text = item.caseId,
                     fontSize = 20.sp,
                     color = AppColors.defaultColor,
                     fontWeight = FontWeight.Bold,
@@ -111,7 +111,7 @@ fun RealtorItemDetailScreenInternal(
 }
 
 @Composable
-fun ItemDetailTable(item: ItemData) {
+fun ItemDetailTable(item: EstateListFetchResponse.SimpleEstateData) {
     Column(
         modifier = Modifier
             .padding(horizontal = 20.dp)
@@ -127,7 +127,10 @@ fun ItemDetailTable(item: ItemData) {
                 .padding(top = PADDING_ELEMENTS),
             textAlign = TextAlign.Start
         )
-        for ((key, value) in item.metadata) {
+        for ((key, value) in mapOf(
+            "매물 번호" to item.caseId,
+            "매물 종류" to item.address
+        )) {
             Row(modifier = Modifier.padding(top = PADDING_ELEMENTS)) {
                 Text(
                     text = key,
@@ -156,5 +159,5 @@ fun ItemDetailTable(item: ItemData) {
 }
 
 @Composable
-fun EstraderScreen.Companion.RealtorItemDetailScreen(itemId: String, navigator: (String) -> Unit) =
+fun EstraderScreen.Companion.RealtorItemDetailScreen(itemId: Long, navigator: (String) -> Unit) =
     RealtorItemDetailScreenInternal(itemId, navigator)
