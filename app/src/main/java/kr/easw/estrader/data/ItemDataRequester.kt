@@ -1,0 +1,71 @@
+package kr.easw.estrader.data
+
+import android.content.Context
+import androidx.lifecycle.MutableLiveData
+import arrow.core.Either
+import arrow.core.left
+import arrow.core.right
+import io.ktor.http.HttpMethod
+import kr.easw.estrader.common.requests.EstateFetchRequest
+import kr.easw.estrader.common.requests.EstateFetchResponse
+import kr.easw.estrader.common.requests.EstateListFetchRequest
+import kr.easw.estrader.common.requests.EstateListFetchResponse
+import kr.easw.estrader.data.enumeration.NetworkCommunicationState
+import kr.easw.estrader.data.model.EstraderViewModel
+import kr.easw.estrader.util.wrapHttpStatus
+
+class ItemDataRequester(
+    private val viewModel: EstraderViewModel,
+    private val requester: Requester
+) {
+    val cache = MutableLiveData<Map<Long, EstateListFetchResponse.SimpleEstateData>>()
+
+    fun refreshCache(
+        context: Context,
+        onComplete: (Either<NetworkCommunicationState, ItemDataRequester>) -> Unit = {}
+    ) {
+        cache.value = emptyMap()
+        viewModel.runAtIo {
+            viewModel.authenticator.acquireAuthenticationData(context)
+            requester.request(
+                context,
+                HttpMethod.Get,
+                "/api/v1/estate/list",
+                EstateListFetchRequest,
+                viewModel.authenticator
+            ).onLeft {
+                onComplete(it.wrapHttpStatus().left())
+                viewModel.runAtUI {
+                    cache.postValue(emptyMap())
+                    onComplete(it.wrapHttpStatus().left())
+                }
+            }.onRight { response ->
+                viewModel.runAtUI {
+                    cache.postValue(response.list.associateBy { it.itemId })
+                    onComplete(this.right())
+                }
+            }
+        }
+    }
+
+    fun requestDataById(
+        context: Context,
+        itemId: Long,
+        unit: (Either<NetworkCommunicationState, EstateFetchResponse.DetailedEstateData>) -> Unit
+    ) {
+        viewModel.runAtIo {
+            viewModel.requester.request(
+                context,
+                HttpMethod.Get,
+                "/api/v1/estate/data/${itemId}",
+                EstateFetchRequest,
+                viewModel.authenticator
+            ).onLeft {
+               viewModel.runAtUI {  unit(it.wrapHttpStatus().left()) }
+            }.onRight { response ->
+                viewModel.runAtUI { unit(response.estate.right()) }
+            }
+        }
+    }
+
+}
