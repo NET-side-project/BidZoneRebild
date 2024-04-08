@@ -95,6 +95,12 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                         host.navigate(it)
                     }
                 }
+                composable("network_error") {
+                    // TODO
+                }
+                composable("title") {
+                    navigator("title")
+                }
             }
 
             Row(
