@@ -142,7 +142,7 @@ fun SignUpInternalPhase1(
                         Button(
                             onClick = {
                                 isLoading = true
-                                model.authenticator.checkDuplication(id) { result ->
+                                model.authenticator.checkDuplication(context, id) { result ->
                                     result.onLeft {
                                         violations = listOf("오류로 인해 ID 검증에 실패하였습니다. (${it.name})")
                                     }.onRight {
@@ -229,7 +229,7 @@ fun SignUpInternalPhase1(
                         } else {
                             isLoading = true
                             model.authenticator.register(
-                                RegisterRequest(
+                                context, RegisterRequest(
                                     id, password, name, phoneNumber
                                 )
                             ) {
@@ -237,7 +237,11 @@ fun SignUpInternalPhase1(
                                     violations = listOf("회원가입 중 오류가 발생하였습니다.")
                                     isLoading = false
                                 }.onRight {
-                                    model.authenticator.processLogin(context, id, password) { loginResult ->
+                                    model.authenticator.processLogin(
+                                        context,
+                                        id,
+                                        password
+                                    ) { loginResult ->
                                         loginResult.onLeft {
                                             violations = listOf("로그인 중 오류가 발생하였습니다.")
                                             isLoading = false
