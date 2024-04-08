@@ -32,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -66,6 +67,7 @@ fun SignUpInternalPhase1(
     phaseUpdater: (Int) -> Unit = {},
     navigator: (String) -> Unit = {}
 ) {
+    val context = LocalContext.current
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -235,7 +237,7 @@ fun SignUpInternalPhase1(
                                     violations = listOf("회원가입 중 오류가 발생하였습니다.")
                                     isLoading = false
                                 }.onRight {
-                                    model.authenticator.processLogin(id, password) { loginResult ->
+                                    model.authenticator.processLogin(context, id, password) { loginResult ->
                                         loginResult.onLeft {
                                             violations = listOf("로그인 중 오류가 발생하였습니다.")
                                             isLoading = false

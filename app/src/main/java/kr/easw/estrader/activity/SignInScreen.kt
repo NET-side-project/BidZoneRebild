@@ -146,10 +146,7 @@ fun SignInScreenInternal(navigator: (String) -> Unit = {}, model: EstraderViewMo
                     Button(
                         onClick = {
                             Toast.makeText(context, "로그인중...", Toast.LENGTH_SHORT).show()
-                            model.authenticator.session.observeOnce(owner) {
-
-                            }
-                            model.authenticator.processLogin(id, pw) {
+                            model.authenticator.processLogin(context, id, pw) {
                                 it.onLeft {
                                     Toast.makeText(context, "로그인에 실패하였습니다.", Toast.LENGTH_SHORT).show()
                                 }.onRight {
