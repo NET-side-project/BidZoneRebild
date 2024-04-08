@@ -9,6 +9,7 @@ import arrow.core.left
 import arrow.core.right
 import com.google.firebase.messaging.FirebaseMessaging
 import io.ktor.http.HttpMethod
+import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kr.easw.estrader.common.requests.AndroidAuthRequest
@@ -21,7 +22,8 @@ import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.data.model.dataStore
 import kr.easw.estrader.util.wrapHttpStatus
 
-class Authenticator(private val requester: Requester, private val viewModel: EstraderViewModel)  {
+class Authenticator(private val requester: Requester, private val viewModel: EstraderViewModel) :
+    ConnectionInterceptor {
 
     private val tokenKey = stringPreferencesKey("token")
 
@@ -37,11 +39,11 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
             viewModel.runAtIo {
                 println("Posting login request")
                 requester.request(
+                    context,
                     HttpMethod.Post,
                     "/api/v1/auth/android/login",
                     AndroidAuthRequest(userName, password, Settings.Secure.ANDROID_ID, it)
                 ).onLeft {
-                    println("Status: ${it}")
                     viewModel.runAtUI {
                         onResult(it.wrapHttpStatus().left())
                     }
@@ -60,12 +62,13 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
     }
 
     fun register(
+        context: Context,
         registerRequest: RegisterRequest,
         onResult: (Either<NetworkCommunicationState, Boolean>) -> Unit
     ) {
         viewModel.runAtIo {
             requester.request<GenericSuccessResponse>(
-                HttpMethod.Get,
+                context, HttpMethod.Get,
                 "/api/v1/auth/register",
                 registerRequest
             ).onLeft {
@@ -77,11 +80,11 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
     }
 
     fun checkDuplication(
-        id: String, onResult: (Either<NetworkCommunicationState, Boolean>) -> Unit
+        context: Context, id: String, onResult: (Either<NetworkCommunicationState, Boolean>) -> Unit
     ) {
         viewModel.runAtIo {
             requester.request<GenericStatusResponse>(
-                HttpMethod.Get, "/api/v1/auth/exists", CheckIdExistsRequest(id)
+                context, HttpMethod.Get, "/api/v1/auth/exists", CheckIdExistsRequest(id)
             ).onLeft {
                 viewModel.runAtUI { onResult(it.wrapHttpStatus().left()) }
             }.onRight {
@@ -101,5 +104,23 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
             it[tokenKey] = sessionData.token
             it[refreshTokenKey] = sessionData.refreshToken
         }
+    }
+
+    override suspend fun intercept(
+        context: Context,
+        body: Any,
+        header: MutableMap<String, String>
+    ) {
+        header["Authorization"] =
+            viewModel.authenticator.acquireAuthenticationData(context)?.token ?: ""
+        println("Intercepted; ${header["Authorization"]}")
+    }
+
+    override suspend fun handleFailure(
+        code: HttpStatusCode,
+        retryRequester: suspend () -> Either<HttpStatusCode, Any>
+    ): Either<HttpStatusCode, Any> {
+        println("Error: $code")
+        return code.left()
     }
 }
