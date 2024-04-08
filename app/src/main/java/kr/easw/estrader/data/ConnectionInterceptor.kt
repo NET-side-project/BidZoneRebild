@@ -1,10 +1,11 @@
 package kr.easw.estrader.data
 
+import android.content.Context
 import arrow.core.Either
 import io.ktor.http.HttpStatusCode
 
 interface ConnectionInterceptor {
-    fun intercept(header: MutableMap<String, String>, body: Any): Map<String, String>
+    suspend fun intercept(context: Context, body: Any, header: MutableMap<String, String>)
 
-    fun handleFailure(code: HttpStatusCode,  retryRequester: suspend () -> Either<HttpStatusCode, Any>) : Either<HttpStatusCode, Any>
+    suspend fun handleFailure(code: HttpStatusCode,  retryRequester: suspend () -> Either<HttpStatusCode, Any>) : Either<HttpStatusCode, Any>
 }
