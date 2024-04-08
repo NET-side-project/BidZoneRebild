@@ -1,24 +1,20 @@
 package kr.easw.estrader.data.model
 
-import android.provider.Settings
-import androidx.lifecycle.MutableLiveData
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import arrow.core.Either
-import arrow.core.left
-import arrow.core.right
-import com.google.firebase.messaging.FirebaseMessaging
-import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
-import kr.easw.estrader.common.requests.AndroidAuthRequest
-import kr.easw.estrader.data.ItemCache
 import kr.easw.estrader.data.Authenticator
+import kr.easw.estrader.data.ItemCache
 import kr.easw.estrader.data.Requester
-import kr.easw.estrader.data.SessionData
 import kr.easw.estrader.data.UserListCache
-import kr.easw.estrader.data.enumeration.NetworkCommunicationState
+
+val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
 class EstraderViewModel : ViewModel() {
     private val mainScope = MainScope()
@@ -28,7 +24,7 @@ class EstraderViewModel : ViewModel() {
 
     val authenticator = Authenticator(requester, this)
 
-    val cache = ItemCache()
+    val cache = ItemCache(this, requester)
 
     val listcache = UserListCache()
 
