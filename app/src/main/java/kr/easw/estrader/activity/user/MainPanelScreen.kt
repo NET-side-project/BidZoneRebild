@@ -71,9 +71,9 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                 }
                 composable(
                     "itemDetail/{itemId}",
-                    arguments = listOf(navArgument("itemId") { type = NavType.StringType })
+                    arguments = listOf(navArgument("itemId") { type = NavType.LongType })
                 ) {
-                    EstraderScreen.ItemDetailScreen(itemId = it.arguments!!.getString("itemId")!!) {
+                    EstraderScreen.ItemDetailScreen(itemId = it.arguments!!.getLong("itemId")) {
                         host.navigate(it)
                     }
                 }
