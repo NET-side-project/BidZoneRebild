@@ -42,9 +42,9 @@ fun RealtorMainPanelScreen(navigator: (String) -> Unit = {}) {
                 }
                 composable(
                     "realtoritemDetail/{itemId}",
-                    arguments = listOf(navArgument("itemId") { type = NavType.StringType })
+                    arguments = listOf(navArgument("itemId") { type = NavType.LongType })
                 ) {
-                    EstraderScreen.RealtorItemDetailScreen(itemId = it.arguments!!.getString("itemId")!!) {
+                    EstraderScreen.RealtorItemDetailScreen(itemId = it.arguments!!.getLong("itemId")) {
                         host.navigate(it)
                     }
                 }
