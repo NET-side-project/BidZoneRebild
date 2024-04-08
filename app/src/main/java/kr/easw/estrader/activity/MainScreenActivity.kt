@@ -1,29 +1,25 @@
 package kr.easw.estrader.activity
 
-import android.os.Build.VERSION.SDK_INT
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import coil.ImageLoader
-import coil.decode.GifDecoder
-import coil.decode.ImageDecoderDecoder
+import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
+import com.google.firebase.messaging.messaging
 import kotlinx.coroutines.delay
 import kr.easw.estrader.activity.user.MainPanel
 import kr.easw.estrader.data.model.EstraderViewModel
-import kr.easw.estrader.util.HandlerWrapper
 
 class MainScreenActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         FirebaseApp.initializeApp(this)
-
+        Firebase.messaging.subscribeToTopic("recruitment")
         setContent {
             val viewModel: EstraderViewModel = viewModel()
             val navController = rememberNavController()
