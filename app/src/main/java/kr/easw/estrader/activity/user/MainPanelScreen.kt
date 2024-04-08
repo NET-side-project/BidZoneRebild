@@ -79,9 +79,9 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                 }
                 composable(
                     "suggestPrice/{itemId}",
-                    arguments = listOf(navArgument("itemId") { type = NavType.StringType })
+                    arguments = listOf(navArgument("itemId") { type = NavType.LongType })
                 ) {
-                    EstraderScreen.UserPriceInputScreen {
+                    EstraderScreen.UserPriceInputScreen(itemId = it.arguments!!.getLong("itemId")) {
                         host.navigate(it)
                     }
                 }
