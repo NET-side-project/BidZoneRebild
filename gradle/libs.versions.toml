@@ -2,7 +2,7 @@
 activityCompose = "1.8.2"
 agp = "8.3.1"
 coilCompose = "2.6.0"
-commonDto = "0.0.1-rev12"
+commonDto = "0.0.1-rev13"
 composeBom = "2024.04.00"
 constraintlayout = "2.1.4"
 converterGson = "2.9.0"
