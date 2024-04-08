@@ -2,6 +2,7 @@ package kr.easw.estrader.activity.user
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -19,40 +20,53 @@ import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import arrow.core.Either
+import arrow.core.getOrElse
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.common.requests.EstateFetchResponse
 import kr.easw.estrader.data.AppColors
-import kr.easw.estrader.data.ItemData
+import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
 
 private val PADDING_ELEMENTS = 20.dp
+
 @Composable
-@Preview
 fun ItemDetailScreenInternal(
-    itemId: String = "",
+    itemId: Long = 0L,
     navigator: (String) -> Unit = {},
     viewModel: EstraderViewModel = viewModel()
 ) {
-    val item = viewModel.cache.getItem(itemId)
-
-    if (item != null) {
+    val context = LocalContext.current
+    var state by remember { mutableStateOf<Either<NetworkCommunicationState, EstateFetchResponse.DetailedEstateData>?>(null) }
+    if (state != null) {
+        val data = state!!.getOrElse {
+            navigator("error")
+            return
+        }
         val columnModifier = Modifier
             .verticalScroll(rememberScrollState())
             .wrapContentHeight()
             .fillMaxWidth()
             .padding(20.dp)
-        Column (    modifier = columnModifier, horizontalAlignment = Alignment.CenterHorizontally
-        ){
+        Column(
+            modifier = columnModifier, horizontalAlignment = Alignment.CenterHorizontally
+        ) {
             Text(
                 text = "BIDGAZA",
                 fontSize = 20.sp,
@@ -67,7 +81,7 @@ fun ItemDetailScreenInternal(
             Spacer(modifier = Modifier.padding(top = PADDING_ELEMENTS * 2))
             Image(
                 painter = rememberAsyncImagePainter(
-                    model = item.imageUrl, placeholder = rememberVectorPainter(
+                    model = "about:blank", placeholder = rememberVectorPainter(
                         image = Icons.Outlined.Image
                     )
                 ),
@@ -84,32 +98,59 @@ fun ItemDetailScreenInternal(
                     .fillMaxWidth()
                     .padding(horizontal = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
-            ){
-            Text(
-                text = item.itemTitle,
-                fontSize = 20.sp,
-                color = AppColors.defaultColor,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.width(150.dp)
-                    .fillMaxWidth()
+            ) {
+                Text(
+                    text = data.caseId,
+                    fontSize = 20.sp,
+                    color = AppColors.defaultColor,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .width(150.dp)
+                        .fillMaxWidth()
 
-                    .border(1.dp, AppColors.defaultColor, shape = RoundedCornerShape(3.dp))
-                ,
-                textAlign = TextAlign.Center
-            )}
+                        .border(1.dp, AppColors.defaultColor, shape = RoundedCornerShape(3.dp)),
+                    textAlign = TextAlign.Center
+                )
+            }
             Spacer(modifier = Modifier.padding(top = PADDING_ELEMENTS))
-            ItemDetailTable(item = item)
-            Button(onClick = { navigator("suggestPrice/${itemId}") }, modifier = Modifier.padding(vertical = PADDING_ELEMENTS).fillMaxWidth().wrapContentHeight()) {
+            ItemDetailTable(data)
+            Button(
+                onClick = { navigator("suggestPrice/${itemId}") }, modifier = Modifier
+                    .padding(vertical = PADDING_ELEMENTS)
+                    .fillMaxWidth()
+                    .wrapContentHeight()
+            ) {
                 Text(text = "위임 신청")
             }
         }
     } else {
-        navigator("error")
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = "불러오는 중...",
+                fontSize = 20.sp,
+                color = Color.Black,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = PADDING_ELEMENTS),
+                textAlign = TextAlign.Center
+            )
+        }
+    }
+    LaunchedEffect(Unit) {
+        viewModel.data.requestDataById(context, itemId) {
+            println("ItemDetailScreenInternal: $it")
+            state = it
+        }
     }
 }
 
 @Composable
-fun ItemDetailTable(item: ItemData) {
+fun ItemDetailTable(item: EstateFetchResponse.DetailedEstateData) {
     Column(
         modifier = Modifier
             .padding(horizontal = 20.dp)
@@ -125,7 +166,14 @@ fun ItemDetailTable(item: ItemData) {
                 .padding(top = PADDING_ELEMENTS),
             textAlign = TextAlign.Start
         )
-        for ((key, value) in item.metadata) {
+        val metadata = mapOf(
+            "사건 번호" to item.caseId,
+            "관할 법원" to item.court,
+            "주소" to item.address,
+            "가격" to item.pricing.toString(),
+            "비고" to item.description
+        )
+        for ((key, value) in metadata) {
             Row(modifier = Modifier.padding(top = PADDING_ELEMENTS)) {
                 Text(
                     text = key,
@@ -154,5 +202,5 @@ fun ItemDetailTable(item: ItemData) {
 }
 
 @Composable
-fun EstraderScreen.Companion.ItemDetailScreen(itemId: String, navigator: (String) -> Unit) =
+fun EstraderScreen.Companion.ItemDetailScreen(itemId: Long, navigator: (String) -> Unit) =
     ItemDetailScreenInternal(itemId, navigator)
