@@ -9,6 +9,7 @@ import io.ktor.client.engine.cio.CIO
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.get
 import io.ktor.client.request.headers
+import io.ktor.client.request.request
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.HttpMethod
@@ -25,17 +26,38 @@ class Requester(
     }
 ) {
 
-    suspend fun <T : Response> request(
+    // TODO - Fix not work after handling failure once
+    suspend inline fun <reified T : Response> request(
         target: HttpMethod,
         path: String,
         body: Request<T>,
         headers: Map<String, String> = emptyMap(),
         interceptor: ConnectionInterceptor? = null
+    ): Either<HttpStatusCode, T> {
+        val realHeader =
+            headers + (interceptor?.intercept(headers.toMutableMap(), body) ?: emptyMap())
+        val result = _requestInternal(target, path, body, realHeader).map { it as T }
+        if (result.isLeft() && interceptor != null) {
+            return interceptor.handleFailure(result.leftOrNull()!!) {
+                _requestInternal(
+                    target,
+                    path,
+                    body,
+                    headers + interceptor.intercept(headers.toMutableMap(), body)
+                )
+            }.map { it as T }
+        }
+        return result
+    }
+
+    suspend inline fun <reified T : Response> _requestInternal(
+        target: HttpMethod,
+        path: String,
+        body: Request<T>,
+        headers: Map<String, String> = emptyMap()
     ): Either<HttpStatusCode, Any> {
-        val lastHeader = headers.toMutableMap()
         return runCatching {
-            interceptor?.intercept(lastHeader, body)
-            client.get(mixUrl(baseUrl, path)) {
+            client.request(mixUrl(baseUrl, path)) {
                 method = target
                 contentType(ContentType.Application.Json)
                 headers {
@@ -46,26 +68,16 @@ class Requester(
                 setBody(body)
             }.let {
                 if (!it.status.isSuccess()) {
-                    interceptor?.handleFailure(it.status) {
-                        request(target, path, body, headers, interceptor)
-                    } ?: it.status.left()
+                    it.status.left()
                 } else {
-                    (it.body() as Any).right()
+                    (it.body() as T).right()
                 }
             }
-        }.getOrElse { HttpStatusCode.ServiceUnavailable.left() }
+        }.getOrElse {
+            it.printStackTrace()
+            HttpStatusCode.ServiceUnavailable.left()
+        }
     }
-
-    suspend inline fun <reified T : Response> castRequest(
-        target: HttpMethod,
-        path: String,
-        body: Request<T>,
-        interceptor: ConnectionInterceptor? = null,
-        headers: Map<String, String> = emptyMap()
-    ): Either<HttpStatusCode, T> {
-        return request(target, path, body, headers, interceptor).map { it as T }
-    }
-
 
     fun mixUrl(prefix: String, suffix: String): String {
         if (prefix.endsWith("/") && suffix.startsWith("/")) {
