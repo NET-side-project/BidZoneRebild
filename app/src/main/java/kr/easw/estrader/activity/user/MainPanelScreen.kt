@@ -91,7 +91,12 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                     }
                 }
                 composable("match") {
-                    EstraderScreen.UserMarchScreen {
+                    EstraderScreen.UserMatchScreen {
+                        host.navigate(it)
+                    }
+                }
+                composable("recruitmentResult/{recruitmentId}") {
+                    EstraderScreen.UserSelectScreen(recruitmentId = it.arguments!!.getLong("recruitmentId")) {
                         host.navigate(it)
                     }
                 }
