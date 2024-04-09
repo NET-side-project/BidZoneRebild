@@ -16,6 +16,7 @@ import kr.easw.estrader.common.requests.AndroidAuthRequest
 import kr.easw.estrader.common.requests.CheckIdExistsRequest
 import kr.easw.estrader.common.requests.GenericStatusResponse
 import kr.easw.estrader.common.requests.GenericSuccessResponse
+import kr.easw.estrader.common.requests.PlainAuthResponse
 import kr.easw.estrader.common.requests.RegisterRequest
 import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
@@ -33,7 +34,7 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
         context: Context,
         userName: String,
         password: String,
-        onResult: (Either<NetworkCommunicationState, SessionData>) -> Unit
+        onResult: (Either<NetworkCommunicationState, PlainAuthResponse>) -> Unit
     ) {
         FirebaseMessaging.getInstance().token.addOnSuccessListener {
             viewModel.runAtIo {
@@ -51,7 +52,7 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
                     val data = SessionData(it.token, it.refreshToken)
                     updateAuthenticationData(context, data)
                     viewModel.runAtUI {
-                        onResult(data.right())
+                        onResult(it.right())
                     }
                 }
             }
@@ -68,7 +69,7 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
     ) {
         viewModel.runAtIo {
             requester.request<GenericSuccessResponse>(
-                context, HttpMethod.Get,
+                context, HttpMethod.Post,
                 "/api/v1/auth/register",
                 registerRequest
             ).onLeft {
