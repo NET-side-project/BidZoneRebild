@@ -32,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -43,6 +44,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import kr.easw.estrader.common.requests.RegisterRequest
+import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
 
 
@@ -65,6 +67,7 @@ fun SignUpInternalPhase1(
     phaseUpdater: (Int) -> Unit = {},
     navigator: (String) -> Unit = {}
 ) {
+    val context = LocalContext.current
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -73,7 +76,7 @@ fun SignUpInternalPhase1(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        val isLoading by remember { mutableStateOf(false) }
+        var isLoading by remember { mutableStateOf(false) }
         val information by remember { mutableStateOf("회원가입") }
         var phase by remember { mutableIntStateOf(0) }
         var name by remember { mutableStateOf("") }
@@ -98,6 +101,7 @@ fun SignUpInternalPhase1(
                     onValueChange = { password = it },
                     label = { Text("비밀번호") },
                     singleLine = true,
+                    enabled = !isLoading,
                     visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     trailingIcon = {
                         IconButton(onClick = { passwordVisible = !passwordVisible }) {
@@ -113,6 +117,7 @@ fun SignUpInternalPhase1(
                     onValueChange = { passwordCheck = it },
                     label = { Text("비밀번호 확인") },
                     singleLine = true,
+                    enabled = !isLoading,
                     visualTransformation = if (passwordCheckVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     trailingIcon = {
                         IconButton(onClick = { passwordCheckVisible = !passwordCheckVisible }) {
@@ -132,9 +137,23 @@ fun SignUpInternalPhase1(
                     onValueChange = { id = it },
                     label = { Text("ID") },
                     singleLine = true,
+                    enabled = !isLoading,
                     trailingIcon = {
                         Button(
-                            onClick = { /*TODO*/ },
+                            onClick = {
+                                isLoading = true
+                                model.authenticator.checkDuplication(context, id) { result ->
+                                    result.onLeft {
+                                        violations = listOf("오류로 인해 ID 검증에 실패하였습니다. (${it.name})")
+                                    }.onRight {
+                                        doesIdVerified = it
+                                        if (it) {
+                                            violations = listOf("이미 존재하는 ID입니다.")
+                                        }
+                                    }
+                                    isLoading = false
+                                }
+                            },
                             modifier = Modifier
                                 .padding(end = 10.dp)
                                 .padding(vertical = 5.dp)
@@ -148,10 +167,12 @@ fun SignUpInternalPhase1(
 
         AnimatedVisibility(visible = phase >= 1, enter = expandIn()) {
             Column {
-                OutlinedTextField(value = phoneNumber,
+                OutlinedTextField(
+                    value = phoneNumber,
                     onValueChange = { phoneNumber = it },
                     label = { Text("전화번호") },
                     singleLine = true,
+                    enabled = !isLoading,
                     keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Phone)
                 )
                 Spacer(modifier = Modifier.heightIn(20.dp))
@@ -165,6 +186,7 @@ fun SignUpInternalPhase1(
                     onValueChange = { name = it },
                     label = { Text("이름") },
                     singleLine = true,
+                    enabled = !isLoading
                 )
                 Spacer(modifier = Modifier.heightIn(20.dp))
             }
@@ -186,8 +208,7 @@ fun SignUpInternalPhase1(
             .fillMaxWidth()
             .wrapContentHeight()
             .padding(horizontal = 20.dp)
-            .border(1.dp, Color.Black)
-            ,
+            .border(1.dp, Color.Black),
             onClick = {
                 violations = emptyList()
                 if (phase >= 0) {
@@ -206,9 +227,30 @@ fun SignUpInternalPhase1(
                         if (password != passwordCheck) {
                             violations += "비밀번호와 비밀번호 확인이 일치하지 않습니다."
                         } else {
-                            // If there's more phase..
-                            // phaseUpdater(2)
-
+                            isLoading = true
+                            model.authenticator.register(
+                                context, RegisterRequest(
+                                    id, password, name, phoneNumber
+                                )
+                            ) {
+                                it.onLeft {
+                                    violations = listOf("회원가입 중 오류가 발생하였습니다.")
+                                    isLoading = false
+                                }.onRight {
+                                    model.authenticator.processLogin(
+                                        context,
+                                        id,
+                                        password
+                                    ) { loginResult ->
+                                        loginResult.onLeft {
+                                            violations = listOf("로그인 중 오류가 발생하였습니다.")
+                                            isLoading = false
+                                        }.onRight {
+                                            navigator("main")
+                                        }
+                                    }
+                                }
+                            }
                             return@Button
                         }
                     }

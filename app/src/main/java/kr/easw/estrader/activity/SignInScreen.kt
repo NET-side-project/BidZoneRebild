@@ -47,6 +47,9 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.google.firebase.Firebase
+import com.google.firebase.messaging.messaging
+import kotlinx.coroutines.runBlocking
 import kr.easw.estrader.R
 import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.observeOnce
@@ -72,17 +75,14 @@ fun SignInScreenInternal(navigator: (String) -> Unit = {}, model: EstraderViewMo
                 .padding(30.dp)
         )
         Text(
-            text = "로그인",
-            color = Color.Black,
-            modifier = Modifier.wrapContentSize()
+            text = "로그인", color = Color.Black, modifier = Modifier.wrapContentSize()
         )
         Spacer(modifier = Modifier.height(32.dp))
         var id by remember { mutableStateOf("") }
         var pw by remember { mutableStateOf("") }
         var phase by remember { mutableIntStateOf(0) }
         var isLoading by remember { mutableStateOf(false) }
-        AnimatedVisibility(
-            visible = phase == 0,
+        AnimatedVisibility(visible = phase == 0,
             exit = fadeOut() + shrinkVertically() + slideOutHorizontally { -500 }) {
             Box {
                 Column(
@@ -95,6 +95,7 @@ fun SignInScreenInternal(navigator: (String) -> Unit = {}, model: EstraderViewMo
                         value = id,
                         onValueChange = { id = it },
                         label = { Text("ID") },
+                        singleLine = true,
                         modifier = Modifier.fillMaxWidth()
                     )
                     Spacer(modifier = Modifier.height(16.dp))
@@ -112,8 +113,7 @@ fun SignInScreenInternal(navigator: (String) -> Unit = {}, model: EstraderViewMo
                 }
             }
         }
-        AnimatedVisibility(
-            visible = phase == 1,
+        AnimatedVisibility(visible = phase == 1,
             enter = fadeIn() + expandVertically() + slideInVertically { 500 }) {
             Box {
                 Column(
@@ -145,14 +145,41 @@ fun SignInScreenInternal(navigator: (String) -> Unit = {}, model: EstraderViewMo
                     Button(
                         onClick = {
                             Toast.makeText(context, "로그인중...", Toast.LENGTH_SHORT).show()
-                            model.session.observeOnce(owner) {
-                                if (it == null) {
-                                    Toast.makeText(context, "로그인에 실패하였습니다.", Toast.LENGTH_SHORT).show()
-                                } else {
-                                    Toast.makeText(context, "로그인에 성공하였습니다.", Toast.LENGTH_SHORT).show()
+                            model.authenticator.processLogin(context, id, pw) {
+                                it.onLeft {
+                                    Toast.makeText(context, "로그인에 실패하였습니다.", Toast.LENGTH_SHORT)
+                                        .show()
+                                }.onRight {
+                                    if (it.isRealtor) {
+                                        runBlocking {
+                                            model.dealerData.eraseLastData(context)
+                                        }
+                                        println("Running as realtor")
+                                        Firebase.messaging.subscribeToTopic("recruitment")
+                                            .addOnFailureListener {
+                                                println("Failed to subscribe to recruitment")
+                                                it.printStackTrace()
+                                            }.addOnSuccessListener {
+                                                println("Subscribed to recruitment")
+                                            }
+                                        navigator("realtor_main")
+                                    } else {
+                                        println("Running as client")
+                                        Firebase.messaging.unsubscribeFromTopic("recruitment")
+                                            .addOnSuccessListener {
+                                                println("Unsubscribed from recruitment")
+                                            }
+                                            .addOnFailureListener {
+                                                println("Failed to unsubscribe from recruitment")
+                                                it.printStackTrace()
+                                            }
+                                        navigator("main")
+                                    }
+                                    Toast.makeText(context, "로그인에 성공하였습니다.", Toast.LENGTH_SHORT)
+                                        .show()
+
                                 }
                             }
-                            model.processLogin(id, pw)
                         },
                         modifier = Modifier
                             .fillMaxWidth()

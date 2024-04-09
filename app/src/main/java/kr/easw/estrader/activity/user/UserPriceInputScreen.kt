@@ -44,6 +44,7 @@ private val DIGITS = listOf(
 @Composable
 @Preview
 fun UserPriceInputScreenInternal(
+    itemId: Long = 0L,
     navigator: (String) -> Unit = {},
     model: EstraderViewModel = viewModel()
 ) {
@@ -120,7 +121,21 @@ fun UserPriceInputScreenInternal(
                 }
             }
             Button(
-                onClick = { navigator("await")},
+                onClick = {
+                    model.data.requestRecruitmentTo(context, itemId, pricing.toLong()) {
+                        it.onLeft {
+                            Toast.makeText(context, "입찰 신청에 실패했습니다.", Toast.LENGTH_SHORT).show()
+                        }.onRight {
+                            println("UserPriceInputScreenInternal: $it")
+                            if (it) {
+                                navigator("await")
+                            } else {
+                                Toast.makeText(context, "입찰 신청에 실패했습니다.", Toast.LENGTH_SHORT).show()
+                                navigator("home")
+                            }
+                        }
+                    }
+                },
                 modifier = Modifier
                     .padding(horizontal = 10.dp, vertical = 5.dp)
                     .padding(top = PADDING_ELEMENTS * 2)
@@ -136,5 +151,5 @@ fun UserPriceInputScreenInternal(
 }
 
 @Composable
-fun EstraderScreen.Companion.UserPriceInputScreen(navigator: (String) -> Unit = {}) =
-    UserPriceInputScreenInternal(navigator = navigator)
+fun EstraderScreen.Companion.UserPriceInputScreen(itemId: Long, navigator: (String) -> Unit = {}) =
+    UserPriceInputScreenInternal(itemId, navigator = navigator)

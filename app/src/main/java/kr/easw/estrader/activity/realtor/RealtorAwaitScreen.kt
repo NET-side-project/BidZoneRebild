@@ -22,37 +22,45 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
+import kotlinx.coroutines.flow.map
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.data.AppColors
+import kr.easw.estrader.data.DealerData
 import kr.easw.estrader.data.model.EstraderViewModel
+import kr.easw.estrader.data.model.dataStore
+import java.text.DecimalFormat
 
 
 private val PADDING_ELEMENTS = 20.dp
 
+private val format = DecimalFormat("#,###원")
 
 @Composable
 fun RealtorWaitScreenInternal(
     navigator: (String) -> Unit = {},
-    isMessageReceived: Boolean,
     viewModel: EstraderViewModel = viewModel()
-
 ) {
-    val cacheSnapshot = viewModel.cache
-    val target = cacheSnapshot.getItemKeys().firstOrNull()
-    val item = cacheSnapshot.getItem(target.toString())!!
-// fcm 수신하면 레이아웃 변경
-    if (isMessageReceived) {
+
+    val context = LocalContext.current
+    val dataReceived by viewModel.dealerData.acquireLastData(context).observeAsState()
+    val snapshot = dataReceived
+    println("Snapshot: $snapshot")
+    if (snapshot != null) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -69,13 +77,13 @@ fun RealtorWaitScreenInternal(
                         .fillMaxWidth()
                         .wrapContentHeight()
                         .clickable {
-                            navigator("itemDetail/${target}")
+                            navigator("realtorItemDetail/${snapshot.itemId}")
                         },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Image(
                         painter = rememberAsyncImagePainter(
-                            model = item.imageUrl, placeholder = rememberVectorPainter(
+                            model = snapshot.imageUrl, placeholder = rememberVectorPainter(
                                 image = Icons.Outlined.Image
                             )
                         ),
@@ -91,14 +99,14 @@ fun RealtorWaitScreenInternal(
                             .weight(1f)
                     ) {
                         Text(
-                            text = item.itemTitle,
+                            text = snapshot.caseId,
                             fontSize = 15.sp,
                             color = Color.Black,
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Start
                         )
                         Text(
-                            text = item.description,
+                            text = format.format(snapshot.offeringPrice),
                             fontSize = 15.sp,
                             color = Color.Black,
                             fontWeight = FontWeight.Light,
@@ -184,14 +192,11 @@ fun RealtorWaitScreenInternal(
 @Preview
 fun RealtorWaitScreenInternalPreview() {
     RealtorWaitScreenInternal(
-        navigator = {},
-        isMessageReceived = false
+        navigator = {}
     )
 }
 
 @Composable
 fun EstraderScreen.Companion.RealtorAwaitScreen(navigator: (String) -> Unit) {
-    val viewModel: EstraderViewModel = viewModel()
-    val isMessageReceived by viewModel.isMessageReceived.observeAsState(false)
-    RealtorWaitScreenInternal(navigator, isMessageReceived)
+    RealtorWaitScreenInternal(navigator)
 }

@@ -71,17 +71,17 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                 }
                 composable(
                     "itemDetail/{itemId}",
-                    arguments = listOf(navArgument("itemId") { type = NavType.StringType })
+                    arguments = listOf(navArgument("itemId") { type = NavType.LongType })
                 ) {
-                    EstraderScreen.ItemDetailScreen(itemId = it.arguments!!.getString("itemId")!!) {
+                    EstraderScreen.ItemDetailScreen(itemId = it.arguments!!.getLong("itemId")) {
                         host.navigate(it)
                     }
                 }
                 composable(
                     "suggestPrice/{itemId}",
-                    arguments = listOf(navArgument("itemId") { type = NavType.StringType })
+                    arguments = listOf(navArgument("itemId") { type = NavType.LongType })
                 ) {
-                    EstraderScreen.UserPriceInputScreen {
+                    EstraderScreen.UserPriceInputScreen(itemId = it.arguments!!.getLong("itemId")) {
                         host.navigate(it)
                     }
                 }
@@ -94,6 +94,12 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                     EstraderScreen.UserMarchScreen {
                         host.navigate(it)
                     }
+                }
+                composable("network_error") {
+                    // TODO
+                }
+                composable("title") {
+                    navigator("title")
                 }
             }
 
