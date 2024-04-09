@@ -27,7 +27,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.estrader.activity.EstraderScreen
-import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
 
 @Composable
@@ -41,17 +40,6 @@ fun UserSelectScreenInternal(
         .fillMaxWidth()
         .padding(20.dp)
     Column() {
-        Text(
-            text = "BIDGAZA",
-            fontSize = 20.sp,
-            color = AppColors.colorMain,
-            fontWeight = FontWeight.ExtraBold,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 20.dp)
-                .padding(start = 20.dp),
-            textAlign = TextAlign.Start
-        )
         Column(
             modifier =
             columnModifier

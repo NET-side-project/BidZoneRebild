@@ -1,5 +1,6 @@
 package kr.easw.estrader.activity.user
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,6 +34,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.activity.TitleText
+import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.util.topBorder
 
 @Composable
@@ -42,7 +45,11 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
     val currentRoute by host.currentBackStackEntryAsState()
     val currentDestination = currentRoute?.destination?.route
     Box {
-        Column(verticalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxSize()) {
+        Column(verticalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxSize()
+            .background(AppColors.white)
+        ) {
+            TitleText()
+
             NavHost(
                 navController = host,
                 startDestination = "home",

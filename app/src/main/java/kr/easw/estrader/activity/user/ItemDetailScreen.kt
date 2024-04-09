@@ -18,6 +18,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -32,6 +33,7 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -46,6 +48,7 @@ import kr.easw.estrader.data.model.EstraderViewModel
 
 private val PADDING_ELEMENTS = 20.dp
 
+@Preview
 @Composable
 fun ItemDetailScreenInternal(
     itemId: Long = 0L,
@@ -53,7 +56,11 @@ fun ItemDetailScreenInternal(
     viewModel: EstraderViewModel = viewModel()
 ) {
     val context = LocalContext.current
-    var state by remember { mutableStateOf<Either<NetworkCommunicationState, EstateFetchResponse.DetailedEstateData>?>(null) }
+    var state by remember {
+        mutableStateOf<Either<NetworkCommunicationState, EstateFetchResponse.DetailedEstateData>?>(
+            null
+        )
+    }
     if (state != null) {
         val data = state!!.getOrElse {
             navigator("error")
@@ -67,17 +74,6 @@ fun ItemDetailScreenInternal(
         Column(
             modifier = columnModifier, horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(
-                text = "BIDGAZA",
-                fontSize = 20.sp,
-                color = Color.Blue,
-                fontWeight = FontWeight.ExtraBold,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = PADDING_ELEMENTS)
-                    .padding(start = 20.dp),
-                textAlign = TextAlign.Start
-            )
             Spacer(modifier = Modifier.padding(top = PADDING_ELEMENTS * 2))
             Image(
                 painter = rememberAsyncImagePainter(
@@ -96,7 +92,7 @@ fun ItemDetailScreenInternal(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 10.dp),
+                    .padding(horizontal = 20.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
@@ -107,7 +103,6 @@ fun ItemDetailScreenInternal(
                     modifier = Modifier
                         .width(150.dp)
                         .fillMaxWidth()
-
                         .border(1.dp, AppColors.defaultColor, shape = RoundedCornerShape(3.dp)),
                     textAlign = TextAlign.Center
                 )
@@ -116,9 +111,12 @@ fun ItemDetailScreenInternal(
             ItemDetailTable(data)
             Button(
                 onClick = { navigator("suggestPrice/${itemId}") }, modifier = Modifier
-                    .padding(vertical = PADDING_ELEMENTS)
                     .fillMaxWidth()
                     .wrapContentHeight()
+                    .padding(20.dp)
+                ,
+                colors = ButtonDefaults.buttonColors(AppColors.colorMain),
+                shape = RoundedCornerShape(10.dp)
             ) {
                 Text(text = "위임 신청")
             }
