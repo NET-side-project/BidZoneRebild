@@ -52,6 +52,35 @@ class ItemDataRequester(
         }
     }
 
+    fun requestRecruitmentData(
+        context: Context,
+        recruitmentId: Long,
+        onComplete: (Either<NetworkCommunicationState, ItemDataRequester>) -> Unit = {}
+    ) {
+        estateData.value = emptyMap()
+        viewModel.runAtIo {
+            requester.request(
+                context,
+                HttpMethod.Get,
+                "/recruitments/data/${recruitmentId}",
+                RecruitmentDataRequest,
+                viewModel.authenticator
+            ).onLeft {
+                onComplete(it.wrapHttpStatus().left())
+                viewModel.runAtUI {
+                    estateData.postValue(emptyMap())
+                    onComplete(it.wrapHttpStatus().left())
+                }
+            }.onRight { response ->
+                viewModel.runAtUI {
+                    recruitmentData.postValue(response.detail)
+                    onComplete(this.right())
+                }
+            }
+        }
+    }
+
+
     fun requestDataById(
         context: Context,
         itemId: Long,
