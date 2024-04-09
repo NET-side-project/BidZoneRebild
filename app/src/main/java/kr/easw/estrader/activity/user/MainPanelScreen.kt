@@ -45,8 +45,10 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
     val currentRoute by host.currentBackStackEntryAsState()
     val currentDestination = currentRoute?.destination?.route
     Box {
-        Column(verticalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxSize()
-            .background(AppColors.white)
+        Column(
+            verticalArrangement = Arrangement.SpaceBetween, modifier = Modifier
+                .fillMaxSize()
+                .background(AppColors.white)
         ) {
             TitleText()
 
@@ -107,6 +109,11 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                 }
                 composable("title") {
                     navigator("title")
+                }
+                composable("usersel") {
+                    EstraderScreen.UserSelectScreen {
+                        host.navigate(it)
+                    }
                 }
             }
 
