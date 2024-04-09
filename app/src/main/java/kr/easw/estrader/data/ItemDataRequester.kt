@@ -11,6 +11,8 @@ import kr.easw.estrader.common.requests.EstateFetchRequest
 import kr.easw.estrader.common.requests.EstateFetchResponse
 import kr.easw.estrader.common.requests.EstateListFetchRequest
 import kr.easw.estrader.common.requests.EstateListFetchResponse
+import kr.easw.estrader.common.requests.RecruitmentDataRequest
+import kr.easw.estrader.common.requests.RecruitmentDataResponse
 import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.wrapHttpStatus
@@ -19,15 +21,16 @@ class ItemDataRequester(
     private val viewModel: EstraderViewModel,
     private val requester: Requester
 ) {
-    val cache = MutableLiveData<Map<Long, EstateListFetchResponse.SimpleEstateData>>()
+    val estateData = MutableLiveData<Map<Long, EstateListFetchResponse.SimpleEstateData>>()
 
-    fun refreshCache(
+    val recruitmentData = MutableLiveData<RecruitmentDataResponse.RecruitmentDetail>()
+
+    fun requestItemData(
         context: Context,
         onComplete: (Either<NetworkCommunicationState, ItemDataRequester>) -> Unit = {}
     ) {
-        cache.value = emptyMap()
+        estateData.value = emptyMap()
         viewModel.runAtIo {
-            viewModel.authenticator.acquireAuthenticationData(context)
             requester.request(
                 context,
                 HttpMethod.Get,
@@ -37,12 +40,12 @@ class ItemDataRequester(
             ).onLeft {
                 onComplete(it.wrapHttpStatus().left())
                 viewModel.runAtUI {
-                    cache.postValue(emptyMap())
+                    estateData.postValue(emptyMap())
                     onComplete(it.wrapHttpStatus().left())
                 }
             }.onRight { response ->
                 viewModel.runAtUI {
-                    cache.postValue(response.list.associateBy { it.itemId })
+                    estateData.postValue(response.list.associateBy { it.itemId })
                     onComplete(this.right())
                 }
             }

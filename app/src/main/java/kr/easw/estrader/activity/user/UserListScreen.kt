@@ -118,7 +118,7 @@ fun UserListScreenInternal(
                 .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.Top
         ) {
-            val cacheSnapshot by viewModel.data.cache.observeAsState(emptyMap())
+            val cacheSnapshot by viewModel.data.estateData.observeAsState(emptyMap())
             for ((key, item) in cacheSnapshot) {
                 Row(
                     modifier = Modifier
@@ -170,7 +170,7 @@ fun UserListScreenInternal(
     }
     LaunchedEffect(Unit) {
         isLoading = true
-        viewModel.data.refreshCache(context) { result ->
+        viewModel.data.requestItemData(context) { result ->
             result.onLeft {
                 when (it) {
                     NetworkCommunicationState.NETWORK_FAILURE -> {
