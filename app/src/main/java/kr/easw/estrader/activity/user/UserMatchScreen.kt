@@ -83,7 +83,16 @@ fun UserMatchScreenInternal(
 
         }
     }
+    val context = LocalContext.current
+    val lifeCycle = LocalLifecycleOwner.current
 
+    LaunchedEffect(Unit) {
+        model.recruitmentData.acquireLastData(context).observeOnce(lifeCycle) {
+            model.runAtUI {
+                navigator("recruitmentResult/${it!!.id}")
+            }
+        }
+    }
 }
 
 
