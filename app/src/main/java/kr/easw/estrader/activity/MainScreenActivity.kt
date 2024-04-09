@@ -8,9 +8,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
-import com.google.firebase.messaging.messaging
 import kotlinx.coroutines.delay
 import kr.easw.estrader.activity.realtor.RealtorMainPanel
 import kr.easw.estrader.activity.user.MainPanel
@@ -30,7 +28,7 @@ class MainScreenActivity : AppCompatActivity() {
                         viewModel.runAtUI {
                             delay(3000)
                             println("Navigating Main")
-                            navController.navigate("title")
+                            navController.navigate("signin")
                         }
                     }
                 }
@@ -59,6 +57,4 @@ class MainScreenActivity : AppCompatActivity() {
             }
         }
     }
-
-
 }
