@@ -12,6 +12,7 @@ import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
 import com.google.firebase.messaging.messaging
 import kotlinx.coroutines.delay
+import kr.easw.estrader.activity.realtor.RealtorMainPanel
 import kr.easw.estrader.activity.user.MainPanel
 import kr.easw.estrader.data.model.EstraderViewModel
 
@@ -45,6 +46,12 @@ class MainScreenActivity : AppCompatActivity() {
 
                 composable("main") {
                     EstraderScreen.MainPanel { navController.navigate(it) }
+                }
+
+                composable("realtor_main") {
+                    EstraderScreen.RealtorMainPanel {
+                        navController.navigate(it)
+                    }
                 }
 
                 composable("signup") {
