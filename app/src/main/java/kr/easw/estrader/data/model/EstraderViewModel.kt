@@ -10,6 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import kr.easw.estrader.data.Authenticator
+import kr.easw.estrader.data.DealerData
 import kr.easw.estrader.data.ItemDataRequester
 import kr.easw.estrader.data.Requester
 import kr.easw.estrader.data.UserListCache
@@ -25,6 +26,8 @@ class EstraderViewModel : ViewModel() {
     val authenticator = Authenticator(requester, this)
 
     val data = ItemDataRequester(this, requester)
+
+    val dealerData = DealerData()
 
     val listcache = UserListCache()
 
