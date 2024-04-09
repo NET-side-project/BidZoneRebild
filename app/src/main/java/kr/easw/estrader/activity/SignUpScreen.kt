@@ -4,7 +4,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandIn
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -14,11 +13,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -44,7 +45,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import kr.easw.estrader.common.requests.RegisterRequest
-import kr.easw.estrader.data.enumeration.NetworkCommunicationState
+import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
 
 
@@ -155,8 +156,10 @@ fun SignUpInternalPhase1(
                                 }
                             },
                             modifier = Modifier
-                                .padding(end = 10.dp)
-                                .padding(vertical = 5.dp)
+                                .fillMaxWidth()
+                                .wrapContentHeight(),
+                            colors = ButtonDefaults.buttonColors(AppColors.colorMain),
+                            shape = RoundedCornerShape(10.dp)
                         ) {
                             Text(text = "Check")
                         }
@@ -204,11 +207,12 @@ fun SignUpInternalPhase1(
             }
         }
 
-        Button(modifier = Modifier
+        Button( modifier = Modifier
             .fillMaxWidth()
-            .wrapContentHeight()
-            .padding(horizontal = 20.dp)
-            .border(1.dp, Color.Black),
+            .padding(horizontal = 40.dp)
+            .wrapContentHeight(),
+            colors = ButtonDefaults.buttonColors(AppColors.colorMain),
+            shape = RoundedCornerShape(10.dp),
             onClick = {
                 violations = emptyList()
                 if (phase >= 0) {
