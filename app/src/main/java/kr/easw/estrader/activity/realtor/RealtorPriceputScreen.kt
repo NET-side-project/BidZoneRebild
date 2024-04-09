@@ -121,7 +121,7 @@ fun RealtorPriceInputScreenInternal(
                 }
             }
             Button(
-                onClick = { navigator("await")},
+                onClick = { navigator("realtorPdf")},
                 modifier = Modifier
                     .padding(horizontal = 10.dp, vertical = 5.dp)
                     .padding(top = PADDING_ELEMENTS * 2)
@@ -131,8 +131,6 @@ fun RealtorPriceInputScreenInternal(
                 Text(text = "위임 신청", fontSize = 20.sp, color = Color.White)
             }
         }
-
-
     }
 }
 

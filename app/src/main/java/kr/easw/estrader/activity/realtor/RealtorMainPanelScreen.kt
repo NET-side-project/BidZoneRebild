@@ -25,23 +25,23 @@ fun RealtorMainPanelScreen(navigator: (String) -> Unit = {}) {
         Column(verticalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxSize()) {
             NavHost(
                 navController = host,
-                startDestination = "realtorawait",
+                startDestination = "realtorAwait",
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
             ) {
-                composable("realtorawait") {
+                composable("realtorAwait") {
                     EstraderScreen.RealtorAwaitScreen {
                         host.navigate(it)
                     }
                 }
-                composable("realtorpdf") {
+                composable("realtorPdf") {
                     EstraderScreen.RealtorPdfScreen {
                         host.navigate(it)
                     }
                 }
                 composable(
-                    "realtoritemDetail/{itemId}",
+                    "realtorItemDetail/{itemId}",
                     arguments = listOf(navArgument("itemId") { type = NavType.LongType })
                 ) {
                     EstraderScreen.RealtorItemDetailScreen(itemId = it.arguments!!.getLong("itemId")) {
@@ -49,7 +49,7 @@ fun RealtorMainPanelScreen(navigator: (String) -> Unit = {}) {
                     }
                 }
                 composable(
-                    "realtorsuggestPrice/{itemId}",
+                    "realtorSuggestPrice/{itemId}",
                     arguments = listOf(navArgument("itemId") { type = NavType.StringType })
                 ) {
                     EstraderScreen.RealtorPriceInputScreen {
@@ -61,5 +61,10 @@ fun RealtorMainPanelScreen(navigator: (String) -> Unit = {}) {
 
 
     }
+}
+
+@Composable
+fun EstraderScreen.Companion.RealtorMainPanel(navigator: (String) -> Unit) {
+    RealtorMainPanelScreen(navigator)
 }
 
