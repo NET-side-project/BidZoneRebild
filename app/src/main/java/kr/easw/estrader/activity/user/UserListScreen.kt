@@ -37,7 +37,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.estrader.activity.EstraderScreen
-import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
 
@@ -59,21 +58,8 @@ fun UserListScreenInternal(
         .padding(20.dp)
 
     Column {
-        Text(
-            text = "BIDGAZA",
-            fontSize = 20.sp,
-            color = AppColors.colorMain,
-            fontWeight = FontWeight.ExtraBold,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = PADDING_ELEMENTS)
-                .padding(start = 20.dp),
-            textAlign = TextAlign.Start
-        )
-
         Row(
             modifier = Modifier
-                .fillMaxWidth()
                 .wrapContentHeight()
                 .padding(top = PADDING_ELEMENTS)
                 .background(Color(84, 147, 255))
@@ -81,33 +67,16 @@ fun UserListScreenInternal(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "물건 사진",
+                text = "최근 등록 매물",
                 fontSize = 15.sp,
                 color = Color.White,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
+                    .fillMaxWidth()
                     .padding(horizontal = 20.dp),
-                textAlign = TextAlign.Start
-            )
-            Text(
-                text = "물건 정보",
-                fontSize = 15.sp,
-                color = Color.White,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier
-                    .padding(horizontal = 20.dp),
-                textAlign = TextAlign.Start
+                textAlign = TextAlign.Center
             )
 
-            Text(
-                text = "입찰 기간",
-                fontSize = 15.sp,
-                color = Color.White,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier
-                    .padding(horizontal = 20.dp),
-                textAlign = TextAlign.Start
-            )
         }
 
         Column(
