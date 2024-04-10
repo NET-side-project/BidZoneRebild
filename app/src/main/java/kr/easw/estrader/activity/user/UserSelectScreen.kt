@@ -15,12 +15,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -29,14 +31,22 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
 
 @Composable
 @Preview
 fun UserSelectScreenInternal(
+    recruitmentId: Long = 0L,
     navigator: (String) -> Unit = {},
     viewModel: EstraderViewModel = viewModel()
 ) {
+    val context = LocalContext.current
+    LaunchedEffect(Unit) {
+        viewModel.runAtIo {
+            viewModel.data.requestRecruitmentData(context, recruitmentId)
+        }
+    }
     Column(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier
@@ -73,9 +83,13 @@ fun UserSelectScreenInternal(
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
         ) {
-            val cacheSnapshot = viewModel.listcache
-            for (target in cacheSnapshot.getUserListKeys()) {
-                val user = cacheSnapshot.getUserList(target)!!
+            val items by viewModel.data.recruitmentData.observeAsState()
+            val cacheSnapshot = items
+            if(cacheSnapshot == null) {
+                // TODO : 로딩 중 화면 추가하기
+                return
+            }
+            for (target in cacheSnapshot.member) {
                 Row(
                     modifier = Modifier
                         .padding(horizontal = 25.dp)
@@ -88,7 +102,7 @@ fun UserSelectScreenInternal(
                 ) {
                     Image(
                         painter = rememberAsyncImagePainter(
-                            model = user.imageUrl, placeholder = rememberVectorPainter(
+                            model = "about:blank", placeholder = rememberVectorPainter(
                                 image = Icons.Outlined.Image
                             )
                         ),
@@ -104,14 +118,14 @@ fun UserSelectScreenInternal(
                             .weight(1f)
                     ) {
                         Text(
-                            text = user.itemTitle,
+                            text = target.userId,
                             fontSize = 15.sp,
                             color = Color.Black,
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Start
                         )
                         Text(
-                            text = user.description,
+                            text = target.userId,
                             fontSize = 15.sp,
                             color = Color.Black,
                             fontWeight = FontWeight.Light,
@@ -126,5 +140,7 @@ fun UserSelectScreenInternal(
 }
 
 @Composable
-fun EstraderScreen.Companion.UserSelectScreen(navigator: (String) -> Unit) =
-    UserSelectScreenInternal(navigator)
+fun EstraderScreen.Companion.UserSelectScreen(
+    recruitmentId: Long,
+    navigator: (String) -> Unit
+) = UserSelectScreenInternal(recruitmentId, navigator)

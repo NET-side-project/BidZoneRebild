@@ -15,22 +15,29 @@ import androidx.compose.material.icons.outlined.AccountBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.data.AppColors
+import kr.easw.estrader.data.model.EstraderViewModel
+import kr.easw.estrader.util.observeOnce
 
 private val PADDING_ELEMENTS = 20.dp
 
 @Composable
 @Preview
-fun UserMarchScreenInternal(
-    navigator: (String) -> Unit = {}
+fun UserMatchScreenInternal(
+    navigator: (String) -> Unit = {},
+    model: EstraderViewModel = viewModel()
 ) {
     Box(
         modifier = Modifier
@@ -76,9 +83,19 @@ fun UserMarchScreenInternal(
 
         }
     }
+    val context = LocalContext.current
+    val lifeCycle = LocalLifecycleOwner.current
+
+    LaunchedEffect(Unit) {
+        model.recruitmentData.acquireLastData(context).observeOnce(lifeCycle) {
+            model.runAtUI {
+                navigator("recruitmentResult/${it!!.id}")
+            }
+        }
+    }
 }
 
 
 @Composable
-fun EstraderScreen.Companion.UserMarchScreen(navigator: (String) -> Unit) =
-    UserMarchScreenInternal(navigator)
+fun EstraderScreen.Companion.UserMatchScreen(navigator: (String) -> Unit) =
+    UserMatchScreenInternal(navigator)

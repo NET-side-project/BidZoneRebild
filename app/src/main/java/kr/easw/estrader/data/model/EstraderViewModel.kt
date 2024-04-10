@@ -12,8 +12,8 @@ import kotlinx.coroutines.launch
 import kr.easw.estrader.data.Authenticator
 import kr.easw.estrader.data.DealerData
 import kr.easw.estrader.data.ItemDataRequester
+import kr.easw.estrader.data.RecruitmentStorage
 import kr.easw.estrader.data.Requester
-import kr.easw.estrader.data.UserListCache
 
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
@@ -29,7 +29,8 @@ class EstraderViewModel : ViewModel() {
 
     val dealerData = DealerData()
 
-    val listcache = UserListCache()
+    val recruitmentData = RecruitmentStorage()
+
 
 
     fun runAtIo(block: suspend () -> Unit) {
