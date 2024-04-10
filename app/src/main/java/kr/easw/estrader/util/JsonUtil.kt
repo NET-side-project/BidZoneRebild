@@ -1,5 +1,3 @@
 package kr.easw.estrader.util
 
-class JsonUtil {
-
-}
+class JsonUtil

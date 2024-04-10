@@ -8,7 +8,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -110,7 +109,8 @@ private fun ManualRegionSelectionComponent() {
 @Composable
 private fun IconNavigationComponent(navigator: (String) -> Unit) {
     Column(
-        modifier = Modifier.defaultColumn(background = Color.White), horizontalAlignment = Alignment.CenterHorizontally
+        modifier = Modifier.defaultColumn(background = Color.White),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
             text = "대리 위임 시작",
@@ -188,7 +188,8 @@ private fun IconNavigationComponent(navigator: (String) -> Unit) {
 @Composable
 private fun FrequentlyAskedQuestionsComponent() {
     Column(
-        modifier = Modifier.defaultColumn(background = Color.White), horizontalAlignment = Alignment.CenterHorizontally
+        modifier = Modifier.defaultColumn(background = Color.White),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
             text = "자주 묻는 질문",
@@ -229,7 +230,8 @@ private fun FrequentlyAskedQuestionsComponent() {
 @Composable
 private fun ItemSearchComponent(context: Context, navigator: (String) -> Unit = {}) {
     Column(
-        modifier = Modifier.defaultColumn(background = Color.White), horizontalAlignment = Alignment.CenterHorizontally
+        modifier = Modifier.defaultColumn(background = Color.White),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         var searchMeta by remember { mutableStateOf("") }
         Text(
@@ -243,7 +245,8 @@ private fun ItemSearchComponent(context: Context, navigator: (String) -> Unit = 
             textAlign = TextAlign.Start,
         )
 
-        TextField(value = searchMeta,
+        TextField(
+            value = searchMeta,
             onValueChange = { searchMeta = it },
             label = { Text("아파트, 지역, 지하철역, 지역 검색") },
             trailingIcon = {

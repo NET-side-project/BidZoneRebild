@@ -31,7 +31,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.estrader.activity.EstraderScreen
-import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
 
 @Composable

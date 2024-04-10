@@ -1,4 +1,5 @@
 package kr.easw.estrader.data
+
 import androidx.compose.ui.graphics.Color
 
 object AppColors {

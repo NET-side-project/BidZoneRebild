@@ -23,9 +23,11 @@ import kr.easw.estrader.common.requests.Response
 
 class Requester(
     val baseUrl: String, val client: HttpClient = HttpClient(CIO) {
-        install(ContentNegotiation) { json(Json {
-            ignoreUnknownKeys = true
-        }) }
+        install(ContentNegotiation) {
+            json(Json {
+                ignoreUnknownKeys = true
+            })
+        }
     }
 ) {
 

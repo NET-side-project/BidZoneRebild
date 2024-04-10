@@ -113,8 +113,7 @@ fun ItemDetailScreenInternal(
                 onClick = { navigator("suggestPrice/${itemId}") }, modifier = Modifier
                     .fillMaxWidth()
                     .wrapContentHeight()
-                    .padding(20.dp)
-                ,
+                    .padding(20.dp),
                 colors = ButtonDefaults.buttonColors(AppColors.colorMain),
                 shape = RoundedCornerShape(10.dp)
             ) {

@@ -65,9 +65,14 @@ fun RealtorItemDetailScreenInternal(
 }
 
 @Composable
-private fun RealtorItemDetail(itemId: Long, item: EstateFetchResponse.DetailedEstateData, navigator: (String) -> Unit) {
+private fun RealtorItemDetail(
+    itemId: Long,
+    item: EstateFetchResponse.DetailedEstateData,
+    navigator: (String) -> Unit
+) {
     Column(
-        modifier = Modifier.containerScrollable(), horizontalAlignment = Alignment.CenterHorizontally
+        modifier = Modifier.containerScrollable(),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
             text = "BIDGAZA",

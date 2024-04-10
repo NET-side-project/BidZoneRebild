@@ -121,7 +121,7 @@ fun RealtorPriceInputScreenInternal(
                 }
             }
             Button(
-                onClick = { navigator("realtorPdf")},
+                onClick = { navigator("realtorPdf") },
                 modifier = Modifier
                     .padding(horizontal = 10.dp, vertical = 5.dp)
                     .padding(top = PADDING_ELEMENTS * 2)

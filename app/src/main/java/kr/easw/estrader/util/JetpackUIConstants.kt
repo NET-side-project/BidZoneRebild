@@ -16,7 +16,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
- val REGULAR_ELEMENT_PADDING = 20.dp
+val REGULAR_ELEMENT_PADDING = 20.dp
 
 
 @Composable
@@ -50,17 +50,21 @@ fun Modifier.containerScrollable(background: Color): Modifier {
 fun VerticalSpacer(
     size: Dp = Dp.Unspecified,
 ) {
-    Spacer(modifier = Modifier
-        .heightIn(min = size)
-        .fillMaxWidth())
+    Spacer(
+        modifier = Modifier
+            .heightIn(min = size)
+            .fillMaxWidth()
+    )
 }
 
 @Composable
 fun HorizontalSpacer(
     size: Dp = Dp.Unspecified
 ) {
-    Spacer(modifier = Modifier
-        .widthIn(min = size)
-        .fillMaxHeight())
+    Spacer(
+        modifier = Modifier
+            .widthIn(min = size)
+            .fillMaxHeight()
+    )
 }
 

@@ -2,18 +2,15 @@ package kr.easw.estrader.data
 
 import android.content.Context
 import androidx.lifecycle.MutableLiveData
-import arrow.core.Either
 import arrow.core.left
 import arrow.core.right
 import io.ktor.http.HttpMethod
 import kr.easw.estrader.common.requests.CreateRecruitmentRequest
 import kr.easw.estrader.common.requests.EstateFetchRequest
-import kr.easw.estrader.common.requests.EstateFetchResponse
 import kr.easw.estrader.common.requests.EstateListFetchRequest
 import kr.easw.estrader.common.requests.EstateListFetchResponse
 import kr.easw.estrader.common.requests.RecruitmentDataRequest
 import kr.easw.estrader.common.requests.RecruitmentDataResponse
-import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.DetailedEstateResponse
 import kr.easw.estrader.util.WrappedNetworkResult

@@ -80,8 +80,7 @@ fun UserPriceInputScreenInternal(
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = PADDING_ELEMENTS)
-                ,
+                    .padding(top = PADDING_ELEMENTS),
                 textAlign = TextAlign.Center
             )
             Text(
@@ -152,8 +151,7 @@ fun UserPriceInputScreenInternal(
                 modifier = Modifier
                     .fillMaxWidth()
                     .wrapContentHeight()
-                    .padding(20.dp)
-                ,
+                    .padding(20.dp),
                 colors = ButtonDefaults.buttonColors(AppColors.colorMain),
                 shape = RoundedCornerShape(10.dp)
             ) {
@@ -164,6 +162,7 @@ fun UserPriceInputScreenInternal(
 
     }
 }
+
 @Composable
 fun convertNumberToKorean(number: Long): String {
     val units = arrayOf("", "만", "억", "조", "경")

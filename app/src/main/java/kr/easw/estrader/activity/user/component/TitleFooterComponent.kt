@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountBox
 import androidx.compose.material.icons.outlined.Cottage
-import androidx.compose.material.icons.outlined.List
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -26,7 +25,10 @@ import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.util.topBorder
 
 @Composable
-fun TitleFooterComponentInternal(destinationProvider: () -> String = {""}, navigator: (String) -> Unit = {}) {
+fun TitleFooterComponentInternal(
+    destinationProvider: () -> String = { "" },
+    navigator: (String) -> Unit = {}
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -42,7 +44,7 @@ fun TitleFooterComponentInternal(destinationProvider: () -> String = {""}, navig
         )
 
         NavigationIconButton(
-            icon = Icons.Outlined.List,
+            icon = Icons.AutoMirrored.Outlined.List,
             label = "리스트",
             isSelected = destinationProvider() == "list",
             onClick = { navigator("list") }
@@ -94,6 +96,9 @@ fun NavigationIconButton(
 
 
 @Composable
-fun EstraderScreen.Component.Companion.TitleFooterComponent(destinationProvider: () -> String, navigator: (String) -> Unit) {
+fun EstraderScreen.Component.Companion.TitleFooterComponent(
+    destinationProvider: () -> String,
+    navigator: (String) -> Unit
+) {
     TitleFooterComponentInternal(destinationProvider, navigator)
 }

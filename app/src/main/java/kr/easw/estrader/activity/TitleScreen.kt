@@ -29,7 +29,10 @@ import kr.easw.estrader.data.model.EstraderViewModel
 
 @Composable
 @Preview
-fun TitleScreenInternal(viewModel: EstraderViewModel = viewModel(), navigator: (String) -> Unit = {}) {
+fun TitleScreenInternal(
+    viewModel: EstraderViewModel = viewModel(),
+    navigator: (String) -> Unit = {}
+) {
     Column(
         modifier = Modifier
             .background(Color(255, 255, 255))
@@ -84,4 +87,5 @@ fun TitleScreenInternal(viewModel: EstraderViewModel = viewModel(), navigator: (
 }
 
 @Composable
-fun EstraderScreen.Companion.TitleScreen(navigator: (String) -> Unit) = TitleScreenInternal(navigator = navigator)
+fun EstraderScreen.Companion.TitleScreen(navigator: (String) -> Unit) =
+    TitleScreenInternal(navigator = navigator)

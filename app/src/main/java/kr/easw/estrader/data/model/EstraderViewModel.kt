@@ -32,7 +32,6 @@ class EstraderViewModel : ViewModel() {
     val recruitmentData = RecruitmentStorage()
 
 
-
     fun runAtIo(block: suspend () -> Unit) {
         viewModelScope.launch(Dispatchers.IO) {
             block()
