@@ -152,7 +152,7 @@ private fun IconNavigationComponent(navigator: (String) -> Unit) {
                 .padding(10.dp)
                 .border(1.dp, color = Color.Gray, shape = RoundedCornerShape(2.dp))
                 .pressClickEffect { }
-                .clickable { navigator("error") },
+                .clickable { navigator("list") },
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
