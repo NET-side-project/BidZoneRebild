@@ -2,20 +2,21 @@ package kr.easw.estrader.data
 
 import android.content.Context
 import androidx.lifecycle.MutableLiveData
-import arrow.core.Either
 import arrow.core.left
 import arrow.core.right
 import io.ktor.http.HttpMethod
 import kr.easw.estrader.common.requests.CreateRecruitmentRequest
 import kr.easw.estrader.common.requests.EstateFetchRequest
-import kr.easw.estrader.common.requests.EstateFetchResponse
 import kr.easw.estrader.common.requests.EstateListFetchRequest
 import kr.easw.estrader.common.requests.EstateListFetchResponse
 import kr.easw.estrader.common.requests.RecruitmentDataRequest
 import kr.easw.estrader.common.requests.RecruitmentDataResponse
-import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
+import kr.easw.estrader.util.DetailedEstateResponse
+import kr.easw.estrader.util.WrappedNetworkResult
+import kr.easw.estrader.util.WrappedRequesterResponse
 import kr.easw.estrader.util.wrapHttpStatus
+
 
 class ItemDataRequester(
     private val viewModel: EstraderViewModel,
@@ -27,7 +28,7 @@ class ItemDataRequester(
 
     fun requestItemData(
         context: Context,
-        onComplete: (Either<NetworkCommunicationState, ItemDataRequester>) -> Unit = {}
+        onComplete: (WrappedRequesterResponse) -> Unit = {}
     ) {
         estateData.value = emptyMap()
         viewModel.runAtIo {
@@ -55,7 +56,7 @@ class ItemDataRequester(
     fun requestRecruitmentData(
         context: Context,
         recruitmentId: Long,
-        onComplete: (Either<NetworkCommunicationState, ItemDataRequester>) -> Unit = {}
+        onComplete: (WrappedRequesterResponse) -> Unit = {}
     ) {
         estateData.value = emptyMap()
         viewModel.runAtIo {
@@ -84,7 +85,7 @@ class ItemDataRequester(
     fun requestDataById(
         context: Context,
         itemId: Long,
-        unit: (Either<NetworkCommunicationState, EstateFetchResponse.DetailedEstateData>) -> Unit
+        unit: (DetailedEstateResponse) -> Unit
     ) {
         viewModel.runAtIo {
             viewModel.requester.request(
@@ -105,7 +106,7 @@ class ItemDataRequester(
         context: Context,
         itemId: Long,
         offeringPrice: Long,
-        unit: (Either<NetworkCommunicationState, Boolean>) -> Unit
+        unit: (WrappedNetworkResult<Boolean>) -> Unit
     ) {
         viewModel.runAtIo {
             viewModel.requester.request(

@@ -14,6 +14,7 @@ private val KEY_ID = longPreferencesKey("recruitment_id")
 private val KEY_CASE_ID = stringPreferencesKey("recruitment_case_id")
 private val KEY_APPLICANT_NAME = stringPreferencesKey("recruitment_applicant_name")
 private val KEY_OFFERING_PRICE = longPreferencesKey("recruitment_offering_price")
+
 class RecruitmentStorage {
 
     suspend fun update(context: Context, data: RecruitmentData) {

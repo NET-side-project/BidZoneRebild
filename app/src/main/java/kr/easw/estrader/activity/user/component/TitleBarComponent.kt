@@ -1,4 +1,4 @@
-package kr.easw.estrader.activity
+package kr.easw.estrader.activity.user.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,10 +12,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.data.AppColors
 
 @Composable
-fun TitleText(
+fun TitleBarComponentInternal(
     modifier: Modifier = Modifier,
     textAlign: TextAlign = TextAlign.Start,
     color: Color = AppColors.colorMain,
@@ -34,4 +35,9 @@ fun TitleText(
         textAlign = textAlign
 
     )
+}
+
+@Composable
+fun EstraderScreen.Component.Companion.TitleBarComponent() {
+    TitleBarComponentInternal()
 }

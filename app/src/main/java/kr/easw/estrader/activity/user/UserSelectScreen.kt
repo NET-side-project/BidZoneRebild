@@ -31,7 +31,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.estrader.activity.EstraderScreen
-import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
 
 @Composable
@@ -85,10 +84,8 @@ fun UserSelectScreenInternal(
         ) {
             val items by viewModel.data.recruitmentData.observeAsState()
             val cacheSnapshot = items
-            if(cacheSnapshot == null) {
-                // TODO : 로딩 중 화면 추가하기
+                ?: // TODO : 로딩 중 화면 추가하기
                 return
-            }
             for (target in cacheSnapshot.member) {
                 Row(
                     modifier = Modifier

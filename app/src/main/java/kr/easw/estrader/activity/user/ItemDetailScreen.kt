@@ -45,8 +45,7 @@ import kr.easw.estrader.common.requests.EstateFetchResponse
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
-
-private val PADDING_ELEMENTS = 20.dp
+import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
 
 @Preview
 @Composable
@@ -74,7 +73,7 @@ fun ItemDetailScreenInternal(
         Column(
             modifier = columnModifier, horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.padding(top = PADDING_ELEMENTS * 2))
+            Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING * 2))
             Image(
                 painter = rememberAsyncImagePainter(
                     model = "about:blank", placeholder = rememberVectorPainter(
@@ -88,7 +87,7 @@ fun ItemDetailScreenInternal(
                     .wrapContentHeight()
                     .border(1.dp, Color.Black),
             )
-            Spacer(modifier = Modifier.padding(top = PADDING_ELEMENTS))
+            Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -107,14 +106,13 @@ fun ItemDetailScreenInternal(
                     textAlign = TextAlign.Center
                 )
             }
-            Spacer(modifier = Modifier.padding(top = PADDING_ELEMENTS))
+            Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
             ItemDetailTable(data)
             Button(
                 onClick = { navigator("suggestPrice/${itemId}") }, modifier = Modifier
                     .fillMaxWidth()
                     .wrapContentHeight()
-                    .padding(20.dp)
-                ,
+                    .padding(20.dp),
                 colors = ButtonDefaults.buttonColors(AppColors.colorMain),
                 shape = RoundedCornerShape(10.dp)
             ) {
@@ -134,7 +132,7 @@ fun ItemDetailScreenInternal(
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = PADDING_ELEMENTS),
+                    .padding(top = REGULAR_ELEMENT_PADDING),
                 textAlign = TextAlign.Center
             )
         }
@@ -161,7 +159,7 @@ fun ItemDetailTable(item: EstateFetchResponse.DetailedEstateData) {
             fontWeight = FontWeight.Bold,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = PADDING_ELEMENTS),
+                .padding(top = REGULAR_ELEMENT_PADDING),
             textAlign = TextAlign.Start
         )
         val metadata = mapOf(
@@ -172,7 +170,7 @@ fun ItemDetailTable(item: EstateFetchResponse.DetailedEstateData) {
             "비고" to item.description
         )
         for ((key, value) in metadata) {
-            Row(modifier = Modifier.padding(top = PADDING_ELEMENTS)) {
+            Row(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING)) {
                 Text(
                     text = key,
                     fontSize = 15.sp,

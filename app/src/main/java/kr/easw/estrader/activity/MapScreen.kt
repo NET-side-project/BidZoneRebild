@@ -67,7 +67,7 @@ fun MapScreenInternal() {
                 .fillMaxSize()
         )
     }
-    
+
     Box(modifier = Modifier.fillMaxSize()) {
         Column {
             Row(

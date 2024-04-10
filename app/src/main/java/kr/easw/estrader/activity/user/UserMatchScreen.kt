@@ -1,11 +1,9 @@
 package kr.easw.estrader.activity.user
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -29,9 +27,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
+import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
+import kr.easw.estrader.util.defaultColumn
 import kr.easw.estrader.util.observeOnce
-
-private val PADDING_ELEMENTS = 20.dp
 
 @Composable
 @Preview
@@ -39,11 +37,24 @@ fun UserMatchScreenInternal(
     navigator: (String) -> Unit = {},
     model: EstraderViewModel = viewModel()
 ) {
+
+    val context = LocalContext.current
+    val lifeCycle = LocalLifecycleOwner.current
+
+    LaunchedEffect(Unit) {
+        model.recruitmentData.acquireLastData(context).observeOnce(lifeCycle) {
+            model.runAtUI {
+                navigator("recruitmentResult/${it!!.id}")
+            }
+        }
+    }
+    UserMatchScreenLayout()
+}
+
+@Composable
+private fun UserMatchScreenLayout() {
     Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .fillMaxWidth()
-            .background(AppColors.colorMain),
+        modifier = Modifier.defaultColumn(0, AppColors.colorMain),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -64,8 +75,8 @@ fun UserMatchScreenInternal(
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = PADDING_ELEMENTS)
-                    .padding(top = PADDING_ELEMENTS * 10),
+                    .padding(start = REGULAR_ELEMENT_PADDING)
+                    .padding(top = REGULAR_ELEMENT_PADDING * 10),
                 textAlign = TextAlign.Start,
 
                 )
@@ -77,20 +88,10 @@ fun UserMatchScreenInternal(
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = PADDING_ELEMENTS),
+                    .padding(start = REGULAR_ELEMENT_PADDING),
                 textAlign = TextAlign.Start
             )
 
-        }
-    }
-    val context = LocalContext.current
-    val lifeCycle = LocalLifecycleOwner.current
-
-    LaunchedEffect(Unit) {
-        model.recruitmentData.acquireLastData(context).observeOnce(lifeCycle) {
-            model.runAtUI {
-                navigator("recruitmentResult/${it!!.id}")
-            }
         }
     }
 }

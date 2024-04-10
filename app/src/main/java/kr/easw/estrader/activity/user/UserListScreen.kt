@@ -8,12 +8,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material3.Text
@@ -37,10 +36,12 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.common.requests.EstateListFetchResponse
 import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
-
-private val PADDING_ELEMENTS = 20.dp
+import kr.easw.estrader.util.PRICE_FORMAT
+import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
+import kr.easw.estrader.util.containerScrollable
 
 @Composable
 @Preview
@@ -52,91 +53,6 @@ fun UserListScreenInternal(
     val context = LocalContext.current
     var isLoading by remember { mutableStateOf(true) }
 
-    val columnModifier = Modifier
-        .wrapContentHeight()
-        .fillMaxWidth()
-        .padding(20.dp)
-
-    Column {
-        Row(
-            modifier = Modifier
-                .wrapContentHeight()
-                .padding(top = PADDING_ELEMENTS)
-                .background(Color(84, 147, 255))
-                .padding(horizontal = 15.dp, vertical = 10.dp),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(
-                text = "최근 등록 매물",
-                fontSize = 15.sp,
-                color = Color.White,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp),
-                textAlign = TextAlign.Center
-            )
-
-        }
-
-        Column(
-            modifier =
-            columnModifier
-                .fillMaxWidth()
-                .wrapContentHeight()
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.Top
-        ) {
-            val cacheSnapshot by viewModel.data.estateData.observeAsState(emptyMap())
-            for ((key, item) in cacheSnapshot) {
-                Row(
-                    modifier = Modifier
-                        .padding(horizontal = 25.dp)
-                        .fillMaxWidth()
-                        .wrapContentHeight()
-                        .clickable {
-                            navigator("itemDetail/${key}")
-                        },
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Image(
-                        painter = rememberAsyncImagePainter(
-                            model = item.photo, placeholder = rememberVectorPainter(
-                                image = Icons.Outlined.Image
-                            )
-                        ),
-                        contentDescription = null,
-                        modifier = Modifier
-                            .padding(10.dp)
-                            .size(128.dp)
-                            .border(1.dp, Color.DarkGray),
-                    )
-                    Column(
-                        verticalArrangement = Arrangement.Center,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f)
-                    ) {
-                        Text(
-                            text = item.caseId,
-                            fontSize = 15.sp,
-                            color = Color.Black,
-                            fontWeight = FontWeight.Bold,
-                            textAlign = TextAlign.Start
-                        )
-                        Text(
-                            text = item.address,
-                            fontSize = 15.sp,
-                            color = Color.Black,
-                            fontWeight = FontWeight.Light,
-                            textAlign = TextAlign.Start
-                        )
-                    }
-
-                }
-            }
-        }
-    }
     LaunchedEffect(Unit) {
         isLoading = true
         viewModel.data.requestItemData(context) { result ->
@@ -161,8 +77,113 @@ fun UserListScreenInternal(
 
             }
             isLoading = false
-
         }
+    }
+
+    Column {
+        UserListScreenHeader()
+        UserListScreenContent(viewModel, navigator)
+    }
+}
+
+@Composable
+private fun UserListScreenHeader() {
+    Row(
+        modifier = Modifier
+            .wrapContentHeight()
+            .padding(top = REGULAR_ELEMENT_PADDING)
+            .background(Color(84, 147, 255))
+            .padding(horizontal = 15.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(
+            text = "최근 등록 매물",
+            fontSize = 15.sp,
+            color = Color.White,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp),
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+@Composable
+private fun UserListScreenContent(viewModel: EstraderViewModel, navigator: (String) -> Unit) {
+    Column(
+        modifier = Modifier.containerScrollable(),
+        horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.Top
+    ) {
+        val cacheSnapshot by viewModel.data.estateData.observeAsState(emptyMap())
+        for ((key, item) in cacheSnapshot) {
+            UserListScreenItemRow(key, item, navigator)
+        }
+    }
+}
+
+@Composable
+private fun UserListScreenItemRow(
+    key: Long,
+    item: EstateListFetchResponse.SimpleEstateData,
+    navigator: (String) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .padding(horizontal = 25.dp)
+            .fillMaxWidth()
+            .wrapContentHeight()
+            .clickable {
+                navigator("itemDetail/${key}")
+            },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Image(
+            painter = rememberAsyncImagePainter(
+                model = item.photo, placeholder = rememberVectorPainter(
+                    image = Icons.Outlined.Image
+                )
+            ),
+            contentDescription = null,
+            modifier = Modifier
+                .padding(10.dp)
+                .size(128.dp)
+                .border(1.dp, Color.DarkGray),
+        )
+        UserListScreenItemRowDescription(item)
+    }
+}
+
+@Composable
+private fun RowScope.UserListScreenItemRowDescription(item: EstateListFetchResponse.SimpleEstateData) {
+    Column(
+        verticalArrangement = Arrangement.Center,
+        modifier = Modifier
+            .fillMaxWidth()
+            .weight(1f)
+            .padding(start = 20.dp)
+    ) {
+        Text(
+            text = item.address,
+            fontSize = 15.sp,
+            color = Color.Black,
+            fontWeight = FontWeight.Light,
+            textAlign = TextAlign.Start
+        )
+        Text(
+            text = item.court,
+            fontSize = 15.sp,
+            color = Color.Black,
+            fontWeight = FontWeight.Light,
+            textAlign = TextAlign.Start
+        )
+        Text(
+            text = PRICE_FORMAT.format(item.pricing),
+            fontSize = 15.sp,
+            color = Color.Black,
+            fontWeight = FontWeight.Light,
+            textAlign = TextAlign.Start
+        )
     }
 }
 

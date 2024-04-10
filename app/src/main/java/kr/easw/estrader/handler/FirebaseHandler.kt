@@ -4,10 +4,8 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.runBlocking
 import kr.easw.estrader.R
 import kr.easw.estrader.data.DealerData
@@ -46,6 +44,12 @@ class FirebaseHandler : FirebaseMessagingService() {
                                 message.data["offering_price"]!!.toLong()
                             )
                         )
+                    }
+                }
+
+                "join" -> {
+                    runBlocking {
+
                     }
                 }
             }

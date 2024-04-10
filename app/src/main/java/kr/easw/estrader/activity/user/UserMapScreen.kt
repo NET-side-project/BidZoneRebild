@@ -154,4 +154,5 @@ fun UserMapScreenInternal(navigator: (String) -> Unit = {}) {
 
 
 @Composable
-fun EstraderScreen.Companion.UserMapScreen(navigator: (String) -> Unit) = UserMapScreenInternal(navigator)
+fun EstraderScreen.Companion.UserMapScreen(navigator: (String) -> Unit) =
+    UserMapScreenInternal(navigator)

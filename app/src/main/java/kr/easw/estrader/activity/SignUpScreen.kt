@@ -207,7 +207,7 @@ fun SignUpInternalPhase1(
             }
         }
 
-        Button( modifier = Modifier
+        Button(modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 40.dp)
             .wrapContentHeight(),
