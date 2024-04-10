@@ -48,6 +48,11 @@ class FirebaseHandler : FirebaseMessagingService() {
                         )
                     }
                 }
+                "join" -> {
+                    runBlocking {
+
+                    }
+                }
             }
         }
     }

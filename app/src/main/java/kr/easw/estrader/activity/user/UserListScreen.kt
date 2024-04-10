@@ -161,7 +161,6 @@ fun UserListScreenInternal(
 
             }
             isLoading = false
-
         }
     }
 }

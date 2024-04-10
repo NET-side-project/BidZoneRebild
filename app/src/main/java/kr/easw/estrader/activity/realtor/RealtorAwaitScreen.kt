@@ -55,137 +55,146 @@ fun RealtorWaitScreenInternal(
     navigator: (String) -> Unit = {},
     viewModel: EstraderViewModel = viewModel()
 ) {
-
     val context = LocalContext.current
     val dataReceived by viewModel.dealerData.acquireLastData(context).observeAsState()
     val snapshot = dataReceived
-    println("Snapshot: $snapshot")
     if (snapshot != null) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(AppColors.colorMain),
-            contentAlignment = Alignment.Center
-        ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                Row(
-                    modifier = Modifier
-                        .padding(horizontal = 25.dp)
-                        .fillMaxWidth()
-                        .wrapContentHeight()
-                        .clickable {
-                            navigator("realtorItemDetail/${snapshot.itemId}")
-                        },
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Image(
-                        painter = rememberAsyncImagePainter(
-                            model = snapshot.imageUrl, placeholder = rememberVectorPainter(
-                                image = Icons.Outlined.Image
-                            )
-                        ),
-                        contentDescription = null,
-                        modifier = Modifier
-                            .padding(10.dp)
-                            .size(128.dp),
-                    )
-                    Column(
-                        verticalArrangement = Arrangement.Center,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f)
-                    ) {
-                        Text(
-                            text = snapshot.caseId,
-                            fontSize = 15.sp,
-                            color = Color.Black,
-                            fontWeight = FontWeight.Bold,
-                            textAlign = TextAlign.Start
-                        )
-                        Text(
-                            text = format.format(snapshot.offeringPrice),
-                            fontSize = 15.sp,
-                            color = Color.Black,
-                            fontWeight = FontWeight.Light,
-                            textAlign = TextAlign.Start
-                        )
-                    }
-
-                }
-
-                Text(
-                    text = "대리위임\n신청이 왔습니다.",
-                    fontSize = 30.sp,
-                    color = AppColors.white,
-                    fontWeight = FontWeight.ExtraBold,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = PADDING_ELEMENTS)
-                        .padding(top = PADDING_ELEMENTS * 10),
-                    textAlign = TextAlign.Start
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-                Text(
-                    text = "잠시만 기다려 주십시오",
-                    fontSize = 15.sp,
-                    color = AppColors.white,
-                    fontWeight = FontWeight.ExtraBold,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = PADDING_ELEMENTS),
-                    textAlign = TextAlign.Start
-                )
-            }
-        }
-
+        RealtorWaitScreenWithContents(snapshot, navigator)
     } else {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(AppColors.colorMain),
-            contentAlignment = Alignment.Center
-        ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.AccountBox,
-                    contentDescription = "label",
-                    modifier = Modifier.size(128.dp),
-                    tint = AppColors.white
-                )
+        RealtorWaitScreenPlaceholder()
+    }
+}
 
-                Text(
-                    text = "대리위임\n대기 중 입니다.",
-                    fontSize = 30.sp,
-                    color = AppColors.white,
-                    fontWeight = FontWeight.ExtraBold,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = PADDING_ELEMENTS)
-                        .padding(top = PADDING_ELEMENTS * 10),
-                    textAlign = TextAlign.Start
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-                Text(
-                    text = "잠시만 기다려 주십시오",
-                    fontSize = 15.sp,
-                    color = AppColors.white,
-                    fontWeight = FontWeight.ExtraBold,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = PADDING_ELEMENTS),
-                    textAlign = TextAlign.Start
-                )
-            }
+@Composable
+private fun RealtorWaitScreenPlaceholder() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(AppColors.colorMain),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.AccountBox,
+                contentDescription = "label",
+                modifier = Modifier.size(128.dp),
+                tint = AppColors.white
+            )
+
+            Text(
+                text = "대리위임\n대기 중 입니다.",
+                fontSize = 30.sp,
+                color = AppColors.white,
+                fontWeight = FontWeight.ExtraBold,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = PADDING_ELEMENTS)
+                    .padding(top = PADDING_ELEMENTS * 10),
+                textAlign = TextAlign.Start
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                text = "잠시만 기다려 주십시오",
+                fontSize = 15.sp,
+                color = AppColors.white,
+                fontWeight = FontWeight.ExtraBold,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = PADDING_ELEMENTS),
+                textAlign = TextAlign.Start
+            )
         }
     }
 }
 
+@Composable
+private fun RealtorWaitScreenWithContents(
+    snapshot: DealerData.EstateData,
+    navigator: (String) -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(AppColors.colorMain),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Row(
+                modifier = Modifier
+                    .padding(horizontal = 25.dp)
+                    .fillMaxWidth()
+                    .wrapContentHeight()
+                    .clickable {
+                        navigator("realtorItemDetail/${snapshot.itemId}")
+                    },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Image(
+                    painter = rememberAsyncImagePainter(
+                        model = snapshot.imageUrl, placeholder = rememberVectorPainter(
+                            image = Icons.Outlined.Image
+                        )
+                    ),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .padding(10.dp)
+                        .size(128.dp),
+                )
+                Column(
+                    verticalArrangement = Arrangement.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                ) {
+                    Text(
+                        text = snapshot.caseId,
+                        fontSize = 15.sp,
+                        color = Color.Black,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Start
+                    )
+                    Text(
+                        text = format.format(snapshot.offeringPrice),
+                        fontSize = 15.sp,
+                        color = Color.Black,
+                        fontWeight = FontWeight.Light,
+                        textAlign = TextAlign.Start
+                    )
+                }
+
+            }
+
+            Text(
+                text = "대리위임\n신청이 왔습니다.",
+                fontSize = 30.sp,
+                color = AppColors.white,
+                fontWeight = FontWeight.ExtraBold,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = PADDING_ELEMENTS)
+                    .padding(top = PADDING_ELEMENTS * 10),
+                textAlign = TextAlign.Start
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                text = "잠시만 기다려 주십시오",
+                fontSize = 15.sp,
+                color = AppColors.white,
+                fontWeight = FontWeight.ExtraBold,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = PADDING_ELEMENTS),
+                textAlign = TextAlign.Start
+            )
+        }
+    }
+}
 
 //미리보기
 @Composable

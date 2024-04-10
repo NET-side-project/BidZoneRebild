@@ -29,6 +29,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
+import kr.easw.estrader.util.defaultColumn
 import kr.easw.estrader.util.observeOnce
 
 private val PADDING_ELEMENTS = 20.dp
@@ -39,11 +40,24 @@ fun UserMatchScreenInternal(
     navigator: (String) -> Unit = {},
     model: EstraderViewModel = viewModel()
 ) {
+
+    val context = LocalContext.current
+    val lifeCycle = LocalLifecycleOwner.current
+
+    LaunchedEffect(Unit) {
+        model.recruitmentData.acquireLastData(context).observeOnce(lifeCycle) {
+            model.runAtUI {
+                navigator("recruitmentResult/${it!!.id}")
+            }
+        }
+    }
+    UserMatchScreenLayout()
+}
+
+@Composable
+private fun UserMatchScreenLayout() {
     Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .fillMaxWidth()
-            .background(AppColors.colorMain),
+        modifier = Modifier.defaultColumn(0, AppColors.colorMain),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -81,16 +95,6 @@ fun UserMatchScreenInternal(
                 textAlign = TextAlign.Start
             )
 
-        }
-    }
-    val context = LocalContext.current
-    val lifeCycle = LocalLifecycleOwner.current
-
-    LaunchedEffect(Unit) {
-        model.recruitmentData.acquireLastData(context).observeOnce(lifeCycle) {
-            model.runAtUI {
-                navigator("recruitmentResult/${it!!.id}")
-            }
         }
     }
 }

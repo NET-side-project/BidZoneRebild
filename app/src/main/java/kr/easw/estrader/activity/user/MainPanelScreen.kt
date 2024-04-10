@@ -34,7 +34,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import kr.easw.estrader.activity.EstraderScreen
-import kr.easw.estrader.activity.TitleText
+import kr.easw.estrader.activity.user.component.TitleBarComponent
+import kr.easw.estrader.activity.user.component.TitleFooterComponent
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.util.topBorder
 
@@ -43,14 +44,13 @@ import kr.easw.estrader.util.topBorder
 fun MainPanelInternal(navigator: (String) -> Unit = {}) {
     val host = rememberNavController()
     val currentRoute by host.currentBackStackEntryAsState()
-    val currentDestination = currentRoute?.destination?.route
     Box {
         Column(
             verticalArrangement = Arrangement.SpaceBetween, modifier = Modifier
                 .fillMaxSize()
                 .background(AppColors.white)
         ) {
-            TitleText()
+            EstraderScreen.Component.TitleBarComponent()
 
             NavHost(
                 navController = host,
@@ -115,49 +115,18 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                 composable("title") {
                     navigator("title")
                 }
-                composable("usersel") {
-                    EstraderScreen.UserSelectScreen {
+                composable(
+                    "userSelect/{recruitmentId}",
+                    arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
+                ) {
+                    EstraderScreen.UserSelectScreen(it.arguments!!.getLong("recruitmentId")) {
                         host.navigate(it)
                     }
                 }
             }
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(40.dp)
-                    .topBorder(1.dp, Color.Gray),
-                horizontalArrangement = Arrangement.Center
-            ) {
-                NavigationIconButton(
-                    icon = Icons.Outlined.Cottage,
-                    label = "홈",
-                    isSelected = currentDestination == "home",
-                    onClick = { host.navigate("home") }
-                )
-
-                NavigationIconButton(
-                    icon = Icons.Outlined.List,
-                    label = "리스트",
-                    isSelected = currentDestination == "list",
-                    onClick = { host.navigate("list") }
-                )
-
-                NavigationIconButton(
-                    icon = Icons.Outlined.Map,
-                    label = "지도",
-                    isSelected = currentDestination == "map",
-                    onClick = { host.navigate("map") }
-                )
-
-                NavigationIconButton(
-                    icon = Icons.Outlined.AccountBox,
-                    label = "내정보",
-                    isSelected = currentDestination == "profile",
-                    onClick = { host.navigate("profile") }
-                )
+            EstraderScreen.Component.TitleFooterComponent(destinationProvider = { currentRoute!!.destination.route!! }) {
+                host.navigate(it)
             }
-
 
         }
 

@@ -85,10 +85,8 @@ fun UserSelectScreenInternal(
         ) {
             val items by viewModel.data.recruitmentData.observeAsState()
             val cacheSnapshot = items
-            if(cacheSnapshot == null) {
-                // TODO : 로딩 중 화면 추가하기
+                ?: // TODO : 로딩 중 화면 추가하기
                 return
-            }
             for (target in cacheSnapshot.member) {
                 Row(
                     modifier = Modifier

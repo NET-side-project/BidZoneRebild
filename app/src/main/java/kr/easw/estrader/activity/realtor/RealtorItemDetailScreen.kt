@@ -49,14 +49,23 @@ import kr.easw.estrader.data.model.EstraderViewModel
 
 private val PADDING_ELEMENTS = 20.dp
 
+
 @Composable
 fun RealtorItemDetailScreenInternal(
-    itemId: Long = 0L,
-    navigator: (String) -> Unit = {},
-    viewModel: EstraderViewModel = viewModel()
+    itemId: Long = 0L, navigator: (String) -> Unit = {}, viewModel: EstraderViewModel = viewModel()
 ) {
     val context = LocalContext.current
-    var state by remember { mutableStateOf<Either<NetworkCommunicationState, EstateFetchResponse.DetailedEstateData>?>(null) }
+    var state by remember {
+        mutableStateOf<Either<NetworkCommunicationState, EstateFetchResponse.DetailedEstateData>?>(
+            null
+        )
+    }
+    LaunchedEffect(Unit) {
+        viewModel.data.requestDataById(context, itemId) {
+            println("ItemDetailScreenInternal: $it")
+            state = it
+        }
+    }
     if (state != null) {
         val data = state!!.getOrElse {
             navigator("error")
@@ -117,10 +126,13 @@ fun RealtorItemDetailScreenInternal(
             }
             Spacer(modifier = Modifier.padding(top = PADDING_ELEMENTS))
             RealtorItemDetailTable(data)
-            Button(onClick = { navigator("realtorSuggestPrice/$itemId") }, modifier = Modifier
-                .padding(vertical = PADDING_ELEMENTS)
-                .fillMaxWidth()
-                .wrapContentHeight()) {
+            Button(
+                onClick = { navigator("realtorSuggestPrice/$itemId") },
+                modifier = Modifier
+                    .padding(vertical = PADDING_ELEMENTS)
+                    .fillMaxWidth()
+                    .wrapContentHeight()
+            ) {
                 Text(text = "입찰 신청")
             }
         }
@@ -140,12 +152,6 @@ fun RealtorItemDetailScreenInternal(
                     .padding(top = PADDING_ELEMENTS),
                 textAlign = TextAlign.Center
             )
-        }
-    }
-    LaunchedEffect(Unit) {
-        viewModel.data.requestDataById(context, itemId) {
-            println("ItemDetailScreenInternal: $it")
-            state = it
         }
     }
 }
@@ -192,8 +198,7 @@ fun RealtorItemDetailTable(item: EstateFetchResponse.DetailedEstateData) {
                     fontSize = 15.sp,
                     color = Color.Black,
                     fontWeight = FontWeight.Light,
-                    modifier = Modifier
-                        .wrapContentSize(),
+                    modifier = Modifier.wrapContentSize(),
                     textAlign = TextAlign.Start
                 )
             }
