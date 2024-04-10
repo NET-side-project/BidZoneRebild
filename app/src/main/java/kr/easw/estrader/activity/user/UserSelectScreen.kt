@@ -15,6 +15,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -35,20 +37,42 @@ fun UserSelectScreenInternal(
     navigator: (String) -> Unit = {},
     viewModel: EstraderViewModel = viewModel()
 ) {
-    val columnModifier = Modifier
-        .wrapContentHeight()
-        .fillMaxWidth()
-        .padding(20.dp)
-    Column() {
+    Column(modifier = Modifier.fillMaxWidth()) {
         Column(
-            modifier =
-            columnModifier
+            modifier = Modifier
                 .fillMaxWidth()
-                .wrapContentHeight()
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.Top
-        ) {
+                .padding(25.dp)
 
+        ) {
+            Text(
+                text = "사건번호: ",
+                fontSize = 32.sp,
+                color = Color.Black,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+            )
+            Text(
+                text = "관할 법원: ",
+                fontSize = 32.sp,
+                color = Color.Black,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Start
+            )
+            Text(
+                text = "유저가 입력한 가격: ",
+                fontSize = 32.sp,
+                color = Color.Black,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Start
+            )
+        }
+
+
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+        ) {
             val cacheSnapshot = viewModel.listcache
             for (target in cacheSnapshot.getUserListKeys()) {
                 val user = cacheSnapshot.getUserList(target)!!
@@ -99,7 +123,6 @@ fun UserSelectScreenInternal(
             }
         }
     }
-
 }
 
 @Composable
