@@ -41,92 +41,106 @@ fun UserSelectScreenInternal(
     navigator: (String) -> Unit = {},
     viewModel: EstraderViewModel = viewModel()
 ) {
-    val columnModifier = Modifier
-        .wrapContentHeight()
-        .fillMaxWidth()
-        .padding(20.dp)
     val context = LocalContext.current
-    Column() {
-        Text(
-            text = "BIDGAZA",
-            fontSize = 20.sp,
-            color = AppColors.colorMain,
-            fontWeight = FontWeight.ExtraBold,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 20.dp)
-                .padding(start = 20.dp),
-            textAlign = TextAlign.Start
-        )
-        Column(
-            modifier =
-            columnModifier
-                .fillMaxWidth()
-                .wrapContentHeight()
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.Top
-        ) {
-            val items by viewModel.data.recruitmentData.observeAsState()
-            val cacheSnapshot = items
-            if (cacheSnapshot != null) {
-                for (target in cacheSnapshot.member) {
-                    Row(
-                        modifier = Modifier
-                            .padding(horizontal = 25.dp)
-                            .fillMaxWidth()
-                            .wrapContentHeight()
-                            .clickable {
-                                navigator("itemDetail/${target}")
-                            },
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Image(
-                            painter = rememberAsyncImagePainter(
-                                model = "about:blank", placeholder = rememberVectorPainter(
-                                    image = Icons.Outlined.Image
-                                )
-                            ),
-                            contentDescription = null,
-                            modifier = Modifier
-                                .padding(10.dp)
-                                .size(128.dp),
-                        )
-                        Column(
-                            verticalArrangement = Arrangement.Center,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .weight(1f)
-                        ) {
-                            Text(
-                                text = target.userId,
-                                fontSize = 15.sp,
-                                color = Color.Black,
-                                fontWeight = FontWeight.Bold,
-                                textAlign = TextAlign.Start
-                            )
-                            Text(
-                                text = target.userId,
-                                fontSize = 15.sp,
-                                color = Color.Black,
-                                fontWeight = FontWeight.Light,
-                                textAlign = TextAlign.Start
-                            )
-                        }
-
-                    }
-                }
-            }
-
-        }
-    }
     LaunchedEffect(Unit) {
         viewModel.runAtIo {
             viewModel.data.requestRecruitmentData(context, recruitmentId)
         }
     }
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(25.dp)
 
+        ) {
+            Text(
+                text = "사건번호: ",
+                fontSize = 32.sp,
+                color = Color.Black,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+            )
+            Text(
+                text = "관할 법원: ",
+                fontSize = 32.sp,
+                color = Color.Black,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Start
+            )
+            Text(
+                text = "유저가 입력한 가격: ",
+                fontSize = 32.sp,
+                color = Color.Black,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Start
+            )
+        }
+
+
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+        ) {
+            val items by viewModel.data.recruitmentData.observeAsState()
+            val cacheSnapshot = items
+            if(cacheSnapshot == null) {
+                // TODO : 로딩 중 화면 추가하기
+                return
+            }
+            for (target in cacheSnapshot.member) {
+                Row(
+                    modifier = Modifier
+                        .padding(horizontal = 25.dp)
+                        .fillMaxWidth()
+                        .wrapContentHeight()
+                        .clickable {
+                            navigator("itemDetail/${target}")
+                        },
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Image(
+                        painter = rememberAsyncImagePainter(
+                            model = "about:blank", placeholder = rememberVectorPainter(
+                                image = Icons.Outlined.Image
+                            )
+                        ),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .padding(10.dp)
+                            .size(128.dp),
+                    )
+                    Column(
+                        verticalArrangement = Arrangement.Center,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f)
+                    ) {
+                        Text(
+                            text = target.userId,
+                            fontSize = 15.sp,
+                            color = Color.Black,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Start
+                        )
+                        Text(
+                            text = target.userId,
+                            fontSize = 15.sp,
+                            color = Color.Black,
+                            fontWeight = FontWeight.Light,
+                            textAlign = TextAlign.Start
+                        )
+                    }
+
+                }
+            }
+        }
+    }
 }
 
 @Composable
-fun EstraderScreen.Companion.UserSelectScreen(recruitmentId: Long, navigator: (String) -> Unit) =
-    UserSelectScreenInternal(recruitmentId, navigator)
+fun EstraderScreen.Companion.UserSelectScreen(
+    recruitmentId: Long,
+    navigator: (String) -> Unit
+) = UserSelectScreenInternal(recruitmentId, navigator)

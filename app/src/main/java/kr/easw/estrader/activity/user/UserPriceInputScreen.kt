@@ -11,7 +11,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -29,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
 import java.text.DecimalFormat
 
@@ -48,6 +51,7 @@ fun UserPriceInputScreenInternal(
     navigator: (String) -> Unit = {},
     model: EstraderViewModel = viewModel()
 ) {
+
     val context = LocalContext.current
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -65,8 +69,7 @@ fun UserPriceInputScreenInternal(
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = PADDING_ELEMENTS * 3)
-                    .padding(start = 20.dp),
+                    .padding(top = PADDING_ELEMENTS * 3),
                 textAlign = TextAlign.Center
             )
 
@@ -78,7 +81,17 @@ fun UserPriceInputScreenInternal(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = PADDING_ELEMENTS)
-                    .padding(start = 20.dp),
+                ,
+                textAlign = TextAlign.Center
+            )
+            Text(
+                text = convertNumberToKorean(pricing.toLong()),
+                fontSize = 10.sp,
+                color = AppColors.defaultColor,
+                fontWeight = FontWeight.ExtraBold,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = PADDING_ELEMENTS),
                 textAlign = TextAlign.Center
             )
             LazyVerticalGrid(
@@ -137,10 +150,12 @@ fun UserPriceInputScreenInternal(
                     }
                 },
                 modifier = Modifier
-                    .padding(horizontal = 10.dp, vertical = 5.dp)
-                    .padding(top = PADDING_ELEMENTS * 2)
                     .fillMaxWidth()
                     .wrapContentHeight()
+                    .padding(20.dp)
+                ,
+                colors = ButtonDefaults.buttonColors(AppColors.colorMain),
+                shape = RoundedCornerShape(10.dp)
             ) {
                 Text(text = "위임 신청", fontSize = 20.sp, color = Color.White)
             }
@@ -148,6 +163,38 @@ fun UserPriceInputScreenInternal(
 
 
     }
+}
+@Composable
+fun convertNumberToKorean(number: Long): String {
+    val units = arrayOf("", "만", "억", "조", "경")
+    val nums = arrayOf("", "일", "이", "삼", "사", "오", "육", "칠", "팔", "구")
+    val positions = arrayOf("", "십", "백", "천")
+
+    if (number == 0L) return "0원"
+
+    var remaining = number
+    var won = ""
+    var index = 0
+
+    while (remaining > 0) {
+        val part = remaining % 10000
+        var partString = ""
+        var temp = part
+
+        for (i in 0..3) {
+            val digit = temp % 10
+            if (digit > 0) {
+                partString = nums[digit.toInt()] + positions[i] + partString
+            }
+            temp /= 10
+        }
+        if (part > 0) {
+            won = partString + units[index] + won
+        }
+        remaining /= 10000
+        index++
+    }
+    return won + "원"
 }
 
 @Composable

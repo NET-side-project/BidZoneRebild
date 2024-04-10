@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountBox
@@ -33,6 +35,7 @@ fun UserAwaitScreenInternal(
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .fillMaxWidth()
             .background(AppColors.colorMain),
         contentAlignment = Alignment.Center
     ) {
@@ -46,13 +49,16 @@ fun UserAwaitScreenInternal(
                 modifier = Modifier.size(128.dp),
                 tint = AppColors.white
             )
-
             Text(
                 text = "대리인을 찾는 중\n입니다. ",
                 fontSize = 30.sp,
                 color = AppColors.white,
                 fontWeight = FontWeight.ExtraBold,
-                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = PADDING_ELEMENTS)
+                    .padding(top = PADDING_ELEMENTS * 10),
+                textAlign = TextAlign.Start,
 
                 )
             Spacer(modifier = Modifier.height(16.dp))
@@ -60,7 +66,11 @@ fun UserAwaitScreenInternal(
                 text = "잠시만 기다려 주십시오",
                 fontSize = 15.sp,
                 color = AppColors.white,
-                textAlign = TextAlign.Center,
+                fontWeight = FontWeight.ExtraBold,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = PADDING_ELEMENTS),
+                textAlign = TextAlign.Start
             )
 
         }

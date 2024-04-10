@@ -46,6 +46,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.util.pressClickEffect
 
 private val PADDING_ELEMENTS = 20.dp
@@ -60,7 +61,7 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .background(
-                Color.LightGray
+                AppColors.lineColor
             ), horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.Top
     ) {
         val columnModifier = Modifier
@@ -74,16 +75,6 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
             var searchMeta by remember {
                 mutableStateOf("")
             }
-            Text(
-                text = "BIDGAZA",
-                fontSize = 20.sp,
-                color = Color.Blue,
-                fontWeight = FontWeight.ExtraBold,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = PADDING_ELEMENTS),
-                textAlign = TextAlign.Start
-            )
             Text(
                 text = "부동산 경매 물건 검색",
                 fontSize = 25.sp,
