@@ -5,16 +5,11 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material3.Button
@@ -32,22 +27,18 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import arrow.core.Either
-import arrow.core.getOrElse
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.activity.realtor.component.RealtorItemDetailTable
 import kr.easw.estrader.common.requests.EstateFetchResponse
-import kr.easw.estrader.common.requests.EstateListFetchResponse
 import kr.easw.estrader.data.AppColors
-import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
-
-
-private val PADDING_ELEMENTS = 20.dp
+import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
+import kr.easw.estrader.util.VerticalSpacer
+import kr.easw.estrader.util.containerScrollable
 
 
 @Composable
@@ -55,155 +46,104 @@ fun RealtorItemDetailScreenInternal(
     itemId: Long = 0L, navigator: (String) -> Unit = {}, viewModel: EstraderViewModel = viewModel()
 ) {
     val context = LocalContext.current
-    var state by remember {
-        mutableStateOf<Either<NetworkCommunicationState, EstateFetchResponse.DetailedEstateData>?>(
-            null
-        )
-    }
+    var state by remember { mutableStateOf<EstateFetchResponse.DetailedEstateData?>(null) }
     LaunchedEffect(Unit) {
-        viewModel.data.requestDataById(context, itemId) {
-            println("ItemDetailScreenInternal: $it")
-            state = it
+        viewModel.data.requestDataById(context, itemId) { response ->
+            response.onLeft {
+                navigator("error")
+            }.onRight {
+                state = it
+            }
         }
     }
-    if (state != null) {
-        val data = state!!.getOrElse {
-            navigator("error")
-            return
-        }
-        val columnModifier = Modifier
-            .verticalScroll(rememberScrollState())
-            .wrapContentHeight()
-            .fillMaxWidth()
-            .padding(20.dp)
-        Column(
-            modifier = columnModifier, horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(
-                text = "BIDGAZA",
-                fontSize = 20.sp,
-                color = Color.Blue,
-                fontWeight = FontWeight.ExtraBold,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = PADDING_ELEMENTS)
-                    .padding(start = 20.dp),
-                textAlign = TextAlign.Start
-            )
-            Spacer(modifier = Modifier.padding(top = PADDING_ELEMENTS * 2))
-            Image(
-                painter = rememberAsyncImagePainter(
-                    model = "about:blank", placeholder = rememberVectorPainter(
-                        image = Icons.Outlined.Image
-                    )
-                ),
-                contentDescription = null,
-                modifier = Modifier
-                    .padding(10.dp)
-                    .fillMaxWidth()
-                    .wrapContentHeight()
-                    .border(1.dp, Color.Black),
-            )
-            Spacer(modifier = Modifier.padding(top = PADDING_ELEMENTS))
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = data.caseId,
-                    fontSize = 20.sp,
-                    color = AppColors.defaultColor,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier
-                        .width(150.dp)
-                        .fillMaxWidth()
-
-                        .border(1.dp, AppColors.defaultColor, shape = RoundedCornerShape(3.dp)),
-                    textAlign = TextAlign.Center
-                )
-            }
-            Spacer(modifier = Modifier.padding(top = PADDING_ELEMENTS))
-            RealtorItemDetailTable(data)
-            Button(
-                onClick = { navigator("realtorSuggestPrice/$itemId") },
-                modifier = Modifier
-                    .padding(vertical = PADDING_ELEMENTS)
-                    .fillMaxWidth()
-                    .wrapContentHeight()
-            ) {
-                Text(text = "입찰 신청")
-            }
-        }
+    val snapshot = state
+    if (snapshot != null) {
+        RealtorItemDetail(itemId, snapshot, navigator)
     } else {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
+        RealtorItemDetailLoading()
+    }
+}
+
+@Composable
+private fun RealtorItemDetail(itemId: Long, item: EstateFetchResponse.DetailedEstateData, navigator: (String) -> Unit) {
+    Column(
+        modifier = Modifier.containerScrollable(), horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = "BIDGAZA",
+            fontSize = 20.sp,
+            color = Color.Blue,
+            fontWeight = FontWeight.ExtraBold,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = REGULAR_ELEMENT_PADDING)
+                .padding(start = 20.dp),
+            textAlign = TextAlign.Start
+        )
+        VerticalSpacer(REGULAR_ELEMENT_PADDING * 2)
+        Image(
+            painter = rememberAsyncImagePainter(
+                model = "about:blank", placeholder = rememberVectorPainter(
+                    image = Icons.Outlined.Image
+                )
+            ),
+            contentDescription = null,
+            modifier = Modifier
+                .padding(10.dp)
+                .fillMaxWidth()
+                .wrapContentHeight()
+                .border(1.dp, Color.Black),
+        )
+        VerticalSpacer(REGULAR_ELEMENT_PADDING)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "불러오는 중...",
+                text = item.caseId,
                 fontSize = 20.sp,
-                color = Color.Black,
+                color = AppColors.defaultColor,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
+                    .width(150.dp)
                     .fillMaxWidth()
-                    .padding(top = PADDING_ELEMENTS),
+                    .border(1.dp, AppColors.defaultColor, shape = RoundedCornerShape(3.dp)),
                 textAlign = TextAlign.Center
             )
+        }
+        VerticalSpacer(REGULAR_ELEMENT_PADDING)
+        EstraderScreen.Component.RealtorItemDetailTable(item)
+        Button(
+            onClick = { navigator("realtorSuggestPrice/$itemId") },
+            modifier = Modifier
+                .padding(vertical = REGULAR_ELEMENT_PADDING)
+                .fillMaxWidth()
+                .wrapContentHeight()
+        ) {
+            Text(text = "입찰 신청")
         }
     }
 }
 
 @Composable
-fun RealtorItemDetailTable(item: EstateFetchResponse.DetailedEstateData) {
+private fun RealtorItemDetailLoading() {
     Column(
-        modifier = Modifier
-            .padding(horizontal = 20.dp)
-            .fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "매물 정보",
+            text = "불러오는 중...",
             fontSize = 20.sp,
             color = Color.Black,
             fontWeight = FontWeight.Bold,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = PADDING_ELEMENTS),
-            textAlign = TextAlign.Start
+                .padding(top = REGULAR_ELEMENT_PADDING),
+            textAlign = TextAlign.Center
         )
-        val metadata = mapOf(
-            "사건 번호" to item.caseId,
-            "관할 법원" to item.court,
-            "주소" to item.address,
-            "가격" to item.pricing.toString(),
-            "비고" to item.description
-        )
-        for ((key, value) in metadata) {
-            Row(modifier = Modifier.padding(top = PADDING_ELEMENTS)) {
-                Text(
-                    text = key,
-                    fontSize = 15.sp,
-                    color = Color.Black,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier
-                        .wrapContentHeight()
-                        .widthIn(150.dp),
-                    textAlign = TextAlign.Start
-                )
-
-                Text(
-                    text = value,
-                    fontSize = 15.sp,
-                    color = Color.Black,
-                    fontWeight = FontWeight.Light,
-                    modifier = Modifier.wrapContentSize(),
-                    textAlign = TextAlign.Start
-                )
-            }
-        }
-
     }
 }
 

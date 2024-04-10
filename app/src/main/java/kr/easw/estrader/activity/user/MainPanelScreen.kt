@@ -134,32 +134,4 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
 }
 
 @Composable
-fun NavigationIconButton(
-    icon: ImageVector,
-    label: String,
-    isSelected: Boolean,
-    onClick: () -> Unit
-) {
-    TextButton(
-        onClick = onClick,
-        modifier = Modifier
-            .padding(horizontal = 15.dp)
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(
-                imageVector = icon,
-                contentDescription = label,
-                modifier = Modifier.size(20.dp),
-                tint = if (isSelected) Color(49, 108, 228) else Color(170, 170, 170)
-            )
-            Text(
-                label,
-                fontSize = 15.sp,
-                color = if (isSelected) Color(49, 108, 228) else Color(170, 170, 170)
-            )
-        }
-    }
-}
-
-@Composable
 fun EstraderScreen.Companion.MainPanel(navigator: (String) -> Unit) = MainPanelInternal(navigator)
