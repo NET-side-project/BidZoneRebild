@@ -1,6 +1,7 @@
 package kr.easw.estrader.activity.realtor
 
 import android.widget.Toast
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,8 +10,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,11 +32,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.activity.user.convertNumberToKorean
+import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
+import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
 import java.text.DecimalFormat
 
 
-private val PADDING_ELEMENTS = 20.dp
 private val DIGIT_MAPPER = DecimalFormat("#,###원")
 private val DIGITS = listOf(
     "1", "2", "3",
@@ -65,7 +70,7 @@ fun RealtorPriceInputScreenInternal(
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = PADDING_ELEMENTS * 3)
+                    .padding(top = REGULAR_ELEMENT_PADDING * 3)
                     .padding(start = 20.dp),
                 textAlign = TextAlign.Center
             )
@@ -77,15 +82,37 @@ fun RealtorPriceInputScreenInternal(
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = PADDING_ELEMENTS)
-                    .padding(start = 20.dp),
+                    .padding(top = REGULAR_ELEMENT_PADDING)
+                    .padding(bottom = 30.dp),
                 textAlign = TextAlign.Center
             )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .wrapContentSize(Alignment.Center)
+                    .border(
+                        width = 1.dp,
+                        color = AppColors.colorSub,
+                        shape = RoundedCornerShape(20.dp)
+                    ),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(
+                    text = convertNumberToKorean(pricing.toLong()),
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    modifier = Modifier
+                        .padding(start = 10.dp)
+                        .padding(end = 10.dp),
+                    textAlign = TextAlign.Center
+                )
+            }
+
             LazyVerticalGrid(
                 columns = GridCells.Fixed(3),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = PADDING_ELEMENTS)
+                    .padding(top = REGULAR_ELEMENT_PADDING + 30.dp)
                     .wrapContentHeight()
             ) {
                 items(DIGITS.size) { index ->
@@ -94,7 +121,7 @@ fun RealtorPriceInputScreenInternal(
                         fontWeight = FontWeight.ExtraBold,
                         textAlign = TextAlign.Center,
                         modifier = Modifier
-                            .heightIn(PADDING_ELEMENTS * 3)
+                            .heightIn(REGULAR_ELEMENT_PADDING * 3)
                             .clickable {
                                 if (digit != null) {
                                     if (pricing.length + digit.length < 15) {
@@ -124,7 +151,7 @@ fun RealtorPriceInputScreenInternal(
                 onClick = { navigator("realtorPdf") },
                 modifier = Modifier
                     .padding(horizontal = 10.dp, vertical = 5.dp)
-                    .padding(top = PADDING_ELEMENTS * 2)
+                    .padding(top = REGULAR_ELEMENT_PADDING * 2)
                     .fillMaxWidth()
                     .wrapContentHeight()
             ) {

@@ -1,6 +1,7 @@
 package kr.easw.estrader.activity.user
 
 import android.widget.Toast
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -80,19 +82,32 @@ fun UserPriceInputScreenInternal(
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = PADDING_ELEMENTS),
+                    .padding(top = PADDING_ELEMENTS)
+                    .padding(bottom = 30.dp),
                 textAlign = TextAlign.Center
             )
-            Text(
-                text = convertNumberToKorean(pricing.toLong()),
-                fontSize = 10.sp,
-                color = AppColors.defaultColor,
-                fontWeight = FontWeight.ExtraBold,
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = PADDING_ELEMENTS),
-                textAlign = TextAlign.Center
-            )
+                    .wrapContentSize(Alignment.Center)
+                    .border(
+                        width = 1.dp,
+                        color = AppColors.colorSub,
+                        shape = RoundedCornerShape(20.dp)
+                    ),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(
+                    text = convertNumberToKorean(pricing.toLong()),
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    modifier = Modifier
+                        .padding(start = 10.dp)
+                        .padding(end = 10.dp),
+                    textAlign = TextAlign.Center
+                )
+            }
+
             LazyVerticalGrid(
                 columns = GridCells.Fixed(3),
                 modifier = Modifier

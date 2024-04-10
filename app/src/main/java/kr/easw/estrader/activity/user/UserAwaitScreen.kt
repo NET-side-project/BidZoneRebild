@@ -41,7 +41,8 @@ fun UserAwaitScreenInternal(
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = Arrangement.Center,
+            modifier = Modifier.padding(top = 100.dp)
         ) {
             Icon(
                 imageVector = Icons.Outlined.AccountBox,

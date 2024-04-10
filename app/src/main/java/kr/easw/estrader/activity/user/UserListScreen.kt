@@ -39,6 +39,7 @@ import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.common.requests.EstateListFetchResponse
 import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
+import kr.easw.estrader.util.PRICE_FORMAT
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
 import kr.easw.estrader.util.containerScrollable
 
@@ -160,16 +161,24 @@ private fun RowScope.UserListScreenItemRowDescription(item: EstateListFetchRespo
         modifier = Modifier
             .fillMaxWidth()
             .weight(1f)
+            .padding(start = 20.dp)
     ) {
         Text(
-            text = item.caseId,
+            text = item.address,
             fontSize = 15.sp,
             color = Color.Black,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.Light,
             textAlign = TextAlign.Start
         )
         Text(
-            text = item.address,
+            text = item.court,
+            fontSize = 15.sp,
+            color = Color.Black,
+            fontWeight = FontWeight.Light,
+            textAlign = TextAlign.Start
+        )
+        Text(
+            text = PRICE_FORMAT.format(item.pricing),
             fontSize = 15.sp,
             color = Color.Black,
             fontWeight = FontWeight.Light,

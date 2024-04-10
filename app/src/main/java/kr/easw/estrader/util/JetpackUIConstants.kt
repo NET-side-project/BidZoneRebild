@@ -15,9 +15,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import java.text.DecimalFormat
 
 val REGULAR_ELEMENT_PADDING = 20.dp
 
+
+val PRICE_FORMAT = DecimalFormat("#,###원")
 
 @Composable
 fun Modifier.defaultColumn(paddingMultiplier: Int = 1): Modifier {
