@@ -39,5 +39,5 @@ fun TitleBarComponentInternal(
 
 @Composable
 fun EstraderScreen.Component.Companion.TitleBarComponent() {
-    println("TitleBarComponent")
+    TitleBarComponentInternal()
 }
