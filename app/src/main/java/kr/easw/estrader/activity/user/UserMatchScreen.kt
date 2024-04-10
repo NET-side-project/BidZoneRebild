@@ -27,10 +27,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
+import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
 import kr.easw.estrader.util.defaultColumn
 import kr.easw.estrader.util.observeOnce
-
-private val PADDING_ELEMENTS = 20.dp
 
 @Composable
 @Preview
@@ -76,8 +75,8 @@ private fun UserMatchScreenLayout() {
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = PADDING_ELEMENTS)
-                    .padding(top = PADDING_ELEMENTS * 10),
+                    .padding(start = REGULAR_ELEMENT_PADDING)
+                    .padding(top = REGULAR_ELEMENT_PADDING * 10),
                 textAlign = TextAlign.Start,
 
                 )
@@ -89,7 +88,7 @@ private fun UserMatchScreenLayout() {
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = PADDING_ELEMENTS),
+                    .padding(start = REGULAR_ELEMENT_PADDING),
                 textAlign = TextAlign.Start
             )
 

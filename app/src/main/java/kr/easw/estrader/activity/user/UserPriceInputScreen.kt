@@ -35,9 +35,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
+import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
 import java.text.DecimalFormat
 
-private val PADDING_ELEMENTS = 20.dp
 private val DIGIT_MAPPER = DecimalFormat("#,###원")
 private val DIGITS = listOf(
     "1", "2", "3",
@@ -71,7 +71,7 @@ fun UserPriceInputScreenInternal(
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = PADDING_ELEMENTS * 3),
+                    .padding(top = REGULAR_ELEMENT_PADDING * 3),
                 textAlign = TextAlign.Center
             )
 
@@ -82,7 +82,7 @@ fun UserPriceInputScreenInternal(
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = PADDING_ELEMENTS)
+                    .padding(top = REGULAR_ELEMENT_PADDING)
                     .padding(bottom = 30.dp),
                 textAlign = TextAlign.Center
             )
@@ -112,7 +112,7 @@ fun UserPriceInputScreenInternal(
                 columns = GridCells.Fixed(3),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = PADDING_ELEMENTS)
+                    .padding(top = REGULAR_ELEMENT_PADDING)
                     .wrapContentHeight()
             ) {
                 items(DIGITS.size) { index ->
@@ -121,7 +121,7 @@ fun UserPriceInputScreenInternal(
                         fontWeight = FontWeight.ExtraBold,
                         textAlign = TextAlign.Center,
                         modifier = Modifier
-                            .heightIn(PADDING_ELEMENTS * 3)
+                            .heightIn(REGULAR_ELEMENT_PADDING * 3)
                             .clickable {
                                 if (digit != null) {
                                     if (pricing.length + digit.length < 15) {
