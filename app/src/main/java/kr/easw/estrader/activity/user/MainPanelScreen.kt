@@ -106,7 +106,7 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                     }
                 }
             }
-            EstraderScreen.Component.TitleFooterComponent(destinationProvider = { currentRoute!!.destination.route!! }) {
+            EstraderScreen.Component.TitleFooterComponent(destinationProvider = { currentRoute?.destination?.route ?: "" }) {
                 host.navigate(it)
             }
         }
