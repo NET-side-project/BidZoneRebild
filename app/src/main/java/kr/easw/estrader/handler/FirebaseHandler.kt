@@ -9,10 +9,12 @@ import com.google.firebase.messaging.RemoteMessage
 import kotlinx.coroutines.runBlocking
 import kr.easw.estrader.R
 import kr.easw.estrader.data.DealerData
+import kr.easw.estrader.data.RecruitmentStorage
 
 class FirebaseHandler : FirebaseMessagingService() {
-    val dealerData = DealerData()
+    private val dealerData = DealerData()
 
+    private val recruitmentStorage = RecruitmentStorage()
     override fun onMessageReceived(message: RemoteMessage) {
         super.onMessageReceived(message)
         println("Message received")
@@ -36,7 +38,7 @@ class FirebaseHandler : FirebaseMessagingService() {
                 "recruitment" -> {
                     runBlocking {
                         dealerData.update(
-                            this@FirebaseHandler, DealerData.EstateData(
+                            this@FirebaseHandler, DealerData.RecruitmentData(
                                 message.data["recruitment_id"]!!.toLong(),
                                 message.data["item_id"]!!.toLong(),
                                 message.data["case_id"]!!,
@@ -49,7 +51,13 @@ class FirebaseHandler : FirebaseMessagingService() {
 
                 "join" -> {
                     runBlocking {
-
+                        recruitmentStorage.update(
+                            this@FirebaseHandler, RecruitmentStorage.RecruitmentData(
+                                message.data["recruitment_id"]!!.toLong(),
+                                message.data["case_id"]!!,
+                                message.data["applicant_name"]!!,
+                                message.data["offering_price"]!!.toLong()
+                            ))
                     }
                 }
             }

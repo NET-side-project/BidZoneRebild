@@ -46,6 +46,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.runBlocking
 import kr.easw.estrader.R
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
@@ -121,9 +122,18 @@ fun SignInScreenInternal(navigator: (String) -> Unit = {}, model: EstraderViewMo
                                     Toast.makeText(context, "로그인에 실패하였습니다.", Toast.LENGTH_SHORT)
                                         .show()
                                 }.onRight {
-                                    Toast.makeText(context, "로그인에 성공하였습니다.", Toast.LENGTH_SHORT)
-                                        .show()
-                                    navigator("main")
+                                    if(it.isRealtor) {
+                                        runBlocking {
+                                            model.dealerData.eraseLastData(context)
+                                        }
+                                        navigator("realtor_main")
+                                    } else {
+                                        runBlocking {
+                                            model.recruitmentData.eraseLastData(context)
+                                        }
+                                        navigator("main")
+
+                                    }
                                 }
                             }
                         },
@@ -146,7 +156,6 @@ fun SignInScreenInternal(navigator: (String) -> Unit = {}, model: EstraderViewMo
                             color = Color.Black,
                             modifier = Modifier.clickable {
                                 navigator("signup")
-
                             }
                         )
                         Text(

@@ -9,6 +9,7 @@ import kr.easw.estrader.common.requests.CreateRecruitmentRequest
 import kr.easw.estrader.common.requests.EstateFetchRequest
 import kr.easw.estrader.common.requests.EstateListFetchRequest
 import kr.easw.estrader.common.requests.EstateListFetchResponse
+import kr.easw.estrader.common.requests.JoinRecruitmentRequest
 import kr.easw.estrader.common.requests.RecruitmentDataRequest
 import kr.easw.estrader.common.requests.RecruitmentDataResponse
 import kr.easw.estrader.data.model.EstraderViewModel
@@ -19,16 +20,14 @@ import kr.easw.estrader.util.wrapHttpStatus
 
 
 class ItemDataRequester(
-    private val viewModel: EstraderViewModel,
-    private val requester: Requester
+    private val viewModel: EstraderViewModel, private val requester: Requester
 ) {
     val estateData = MutableLiveData<Map<Long, EstateListFetchResponse.SimpleEstateData>>()
 
     val recruitmentData = MutableLiveData<RecruitmentDataResponse.RecruitmentDetail>()
 
     fun requestItemData(
-        context: Context,
-        onComplete: (WrappedRequesterResponse) -> Unit = {}
+        context: Context, onComplete: (WrappedRequesterResponse) -> Unit = {}
     ) {
         estateData.value = emptyMap()
         viewModel.runAtIo {
@@ -54,9 +53,7 @@ class ItemDataRequester(
     }
 
     fun requestRecruitmentData(
-        context: Context,
-        recruitmentId: Long,
-        onComplete: (WrappedRequesterResponse) -> Unit = {}
+        context: Context, recruitmentId: Long, onComplete: (WrappedRequesterResponse) -> Unit = {}
     ) {
         estateData.value = emptyMap()
         viewModel.runAtIo {
@@ -83,9 +80,7 @@ class ItemDataRequester(
 
 
     fun requestDataById(
-        context: Context,
-        itemId: Long,
-        unit: (DetailedEstateResponse) -> Unit
+        context: Context, itemId: Long, unit: (DetailedEstateResponse) -> Unit
     ) {
         viewModel.runAtIo {
             viewModel.requester.request(
@@ -121,5 +116,24 @@ class ItemDataRequester(
                 viewModel.runAtUI { unit(response.result.right()) }
             }
         }
+    }
+
+    fun applyRecruitment(
+        context: Context, recruitmentId: Long, offeringPrice: Long, unit: (WrappedNetworkResult<Boolean>) -> Unit
+    ) {
+        viewModel.runAtIo {
+            viewModel.requester.request(
+                context,
+                HttpMethod.Post,
+                "/api/v1/dealer/join",
+                JoinRecruitmentRequest(recruitmentId, offeringPrice),
+                viewModel.authenticator
+            ).onLeft {
+                viewModel.runAtUI { unit(it.wrapHttpStatus().left()) }
+            }.onRight { response ->
+                viewModel.runAtUI { unit(response.result.right()) }
+            }
+        }
+
     }
 }

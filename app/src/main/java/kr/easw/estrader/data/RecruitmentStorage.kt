@@ -18,6 +18,7 @@ private val KEY_OFFERING_PRICE = longPreferencesKey("recruitment_offering_price"
 class RecruitmentStorage {
 
     suspend fun update(context: Context, data: RecruitmentData) {
+        println("Updating recruitment data")
         context.dataStore.edit { settings ->
             settings[KEY_ID] = data.id
             settings[KEY_CASE_ID] = data.caseId
