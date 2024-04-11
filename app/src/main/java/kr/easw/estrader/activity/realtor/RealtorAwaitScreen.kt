@@ -107,7 +107,7 @@ private fun RealtorWaitScreenPlaceholder() {
 
 @Composable
 private fun RealtorWaitScreenWithContents(
-    snapshot: DealerData.EstateData,
+    snapshot: DealerData.RecruitmentData,
     navigator: (String) -> Unit
 ) {
     Box(
@@ -126,7 +126,7 @@ private fun RealtorWaitScreenWithContents(
                     .fillMaxWidth()
                     .wrapContentHeight()
                     .clickable {
-                        navigator("realtorItemDetail/${snapshot.itemId}")
+                        navigator("realtorItemDetail/${snapshot.itemId}/${snapshot.recruitmentId}")
                     },
                 verticalAlignment = Alignment.CenterVertically,
             ) {

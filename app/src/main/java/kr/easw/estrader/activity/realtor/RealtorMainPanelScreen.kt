@@ -41,18 +41,21 @@ fun RealtorMainPanelScreen(navigator: (String) -> Unit = {}) {
                     }
                 }
                 composable(
-                    "realtorItemDetail/{itemId}",
-                    arguments = listOf(navArgument("itemId") { type = NavType.LongType })
+                    "realtorItemDetail/{itemId}/{recruitmentId}",
+                    arguments = listOf(navArgument("itemId") { type = NavType.LongType }, navArgument("recruitmentId") { type = NavType.LongType })
                 ) {
-                    EstraderScreen.RealtorItemDetailScreen(itemId = it.arguments!!.getLong("itemId")) {
+                    EstraderScreen.RealtorItemDetailScreen(
+                        itemId = it.arguments!!.getLong("itemId"),
+                        recruitmentId = it.arguments!!.getLong("recruitmentId")
+                    ) {
                         host.navigate(it)
                     }
                 }
                 composable(
-                    "realtorSuggestPrice/{itemId}",
-                    arguments = listOf(navArgument("itemId") { type = NavType.StringType })
+                    "realtorSuggestPrice/{recruitmentId}",
+                    arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
                 ) {
-                    EstraderScreen.RealtorPriceInputScreen {
+                    EstraderScreen.RealtorPriceInputScreen(it.arguments!!.getLong("recruitmentId")) {
                         host.navigate(it)
                     }
                 }

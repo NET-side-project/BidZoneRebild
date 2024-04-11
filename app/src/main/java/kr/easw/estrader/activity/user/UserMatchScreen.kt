@@ -14,6 +14,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -40,15 +42,13 @@ fun UserMatchScreenInternal(
 
     val context = LocalContext.current
     val lifeCycle = LocalLifecycleOwner.current
-
-    LaunchedEffect(Unit) {
-        model.recruitmentData.acquireLastData(context).observeOnce(lifeCycle) {
-            model.runAtUI {
-                navigator("recruitmentResult/${it!!.id}")
-            }
-        }
+    val dataReceived by model.recruitmentData.acquireLastData(context).observeAsState()
+    if(dataReceived != null) {
+        println("Updating to screen page")
+        navigator("recruitmentResult/${dataReceived!!.id}")
+    } else {
+        UserMatchScreenLayout()
     }
-    UserMatchScreenLayout()
 }
 
 @Composable

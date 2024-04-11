@@ -9,7 +9,7 @@ import androidx.lifecycle.asLiveData
 import kotlinx.coroutines.flow.map
 import kr.easw.estrader.data.model.dataStore
 
-private val KEY_ID = longPreferencesKey("dealear_item_id")
+private val KEY_ID = longPreferencesKey("dealear_recruitment_id")
 private val KEY_CASE_ID = stringPreferencesKey("dealer_case_id")
 private val KEY_ITEM_ID = longPreferencesKey("dealer_item_id")
 private val KEY_IMAGE_URL = stringPreferencesKey("dealer_image_url")
@@ -17,9 +17,9 @@ private val KEY_OFFERING_PRICE = longPreferencesKey("dealer_offering_price")
 
 class DealerData {
 
-    suspend fun update(context: Context, data: EstateData) {
+    suspend fun update(context: Context, data: RecruitmentData) {
         context.dataStore.edit { settings ->
-            settings[KEY_ID] = data.id
+            settings[KEY_ID] = data.recruitmentId
             settings[KEY_CASE_ID] = data.caseId
             settings[KEY_ITEM_ID] = data.itemId
             settings[KEY_IMAGE_URL] = data.imageUrl
@@ -27,12 +27,12 @@ class DealerData {
         }
     }
 
-    fun acquireLastData(context: Context): LiveData<EstateData?> {
+    fun acquireLastData(context: Context): LiveData<RecruitmentData?> {
         return context.dataStore.data.map {
             if (it[KEY_ID] == null) {
                 return@map null
             } else {
-                EstateData(
+                RecruitmentData(
                     it[KEY_ID] ?: 0L,
                     it[KEY_ITEM_ID] ?: 0L,
                     it[KEY_CASE_ID] ?: "",
@@ -53,8 +53,8 @@ class DealerData {
         }
     }
 
-    data class EstateData(
-        val id: Long,
+    data class RecruitmentData(
+        val recruitmentId: Long,
         val itemId: Long,
         val caseId: String,
         val imageUrl: String,

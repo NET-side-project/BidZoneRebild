@@ -38,7 +38,7 @@ class FirebaseHandler : FirebaseMessagingService() {
                 "recruitment" -> {
                     runBlocking {
                         dealerData.update(
-                            this@FirebaseHandler, DealerData.EstateData(
+                            this@FirebaseHandler, DealerData.RecruitmentData(
                                 message.data["recruitment_id"]!!.toLong(),
                                 message.data["item_id"]!!.toLong(),
                                 message.data["case_id"]!!,

@@ -119,14 +119,14 @@ class ItemDataRequester(
     }
 
     fun applyRecruitment(
-        context: Context, recruitmentId: Long, unit: (WrappedNetworkResult<Boolean>) -> Unit
+        context: Context, recruitmentId: Long, offeringPrice: Long, unit: (WrappedNetworkResult<Boolean>) -> Unit
     ) {
         viewModel.runAtIo {
             viewModel.requester.request(
                 context,
                 HttpMethod.Post,
-                "/api/v1/user/apply",
-                JoinRecruitmentRequest(recruitmentId),
+                "/api/v1/dealer/join",
+                JoinRecruitmentRequest(recruitmentId, offeringPrice),
                 viewModel.authenticator
             ).onLeft {
                 viewModel.runAtUI { unit(it.wrapHttpStatus().left()) }

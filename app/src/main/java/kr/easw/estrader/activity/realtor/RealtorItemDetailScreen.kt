@@ -43,7 +43,10 @@ import kr.easw.estrader.util.containerScrollable
 
 @Composable
 fun RealtorItemDetailScreenInternal(
-    itemId: Long = 0L, navigator: (String) -> Unit = {}, viewModel: EstraderViewModel = viewModel()
+    itemId: Long = 0L,
+    recruitmentId: Long = 0L,
+    navigator: (String) -> Unit = {},
+    viewModel: EstraderViewModel = viewModel()
 ) {
     val context = LocalContext.current
     var state by remember { mutableStateOf<EstateFetchResponse.DetailedEstateData?>(null) }
@@ -58,7 +61,7 @@ fun RealtorItemDetailScreenInternal(
     }
     val snapshot = state
     if (snapshot != null) {
-        RealtorItemDetail(itemId, snapshot, navigator)
+        RealtorItemDetail(itemId, recruitmentId, snapshot, navigator)
     } else {
         RealtorItemDetailLoading()
     }
@@ -67,6 +70,7 @@ fun RealtorItemDetailScreenInternal(
 @Composable
 private fun RealtorItemDetail(
     itemId: Long,
+    recruitmentId: Long,
     item: EstateFetchResponse.DetailedEstateData,
     navigator: (String) -> Unit
 ) {
@@ -121,7 +125,7 @@ private fun RealtorItemDetail(
         VerticalSpacer(REGULAR_ELEMENT_PADDING)
         EstraderScreen.Component.RealtorItemDetailTable(item)
         Button(
-            onClick = { navigator("realtorSuggestPrice/$itemId") },
+            onClick = { navigator("realtorSuggestPrice/${recruitmentId}") },
             modifier = Modifier
                 .padding(vertical = REGULAR_ELEMENT_PADDING)
                 .fillMaxWidth()
@@ -154,6 +158,10 @@ private fun RealtorItemDetailLoading() {
 
 
 @Composable
-fun EstraderScreen.Companion.RealtorItemDetailScreen(itemId: Long, navigator: (String) -> Unit) =
-    RealtorItemDetailScreenInternal(itemId, navigator)
+fun EstraderScreen.Companion.RealtorItemDetailScreen(
+    itemId: Long,
+    recruitmentId: Long,
+    navigator: (String) -> Unit
+) =
+    RealtorItemDetailScreenInternal(itemId, recruitmentId, navigator)
 
