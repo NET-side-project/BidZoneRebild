@@ -57,7 +57,7 @@ class FirebaseHandler : FirebaseMessagingService() {
                                 message.data["case_id"]!!,
                                 message.data["applicant_name"]!!,
                                 message.data["offering_price"]!!.toLong()
-                            )
+                            ))
                     }
                 }
             }
