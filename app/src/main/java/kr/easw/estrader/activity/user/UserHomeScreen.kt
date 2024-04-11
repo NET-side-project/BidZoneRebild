@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -128,60 +129,42 @@ private fun IconNavigationComponent(navigator: (String) -> Unit) {
                 .fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Column(modifier = Modifier
-                .widthIn(120.dp)
-                .heightIn(120.dp)
-                .padding(10.dp)
-                .border(1.dp, color = Color.Gray, shape = RoundedCornerShape(2.dp))
-                .pressClickEffect { }
-                .clickable { navigator("map") },
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Map,
-                    contentDescription = null,
-                    modifier = Modifier.size(48.dp)
-                )
-                Text("지도 보기", modifier = Modifier.padding(top = 5.dp))
+            PressablePanelIconButton(image = Icons.Outlined.Map, text = "지도 보기") {
+                navigator("map")
             }
 
-            Column(modifier = Modifier
-                .widthIn(120.dp)
-                .heightIn(120.dp)
-                .padding(10.dp)
-                .border(1.dp, color = Color.Gray, shape = RoundedCornerShape(2.dp))
-                .pressClickEffect { }
-                .clickable { navigator("list") },
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.AutoMode,
-                    contentDescription = null,
-                    modifier = Modifier.size(48.dp)
-                )
-                Text("진행 중 매물", modifier = Modifier.padding(top = 5.dp))
+            PressablePanelIconButton(image = Icons.Outlined.AutoMode, text = "진행 중 매물") {
+                navigator("list")
             }
 
-            Column(modifier = Modifier
-                .widthIn(120.dp)
-                .heightIn(120.dp)
-                .padding(10.dp)
-                .border(1.dp, color = Color.Gray, shape = RoundedCornerShape(2.dp))
-                .pressClickEffect { }
-                .clickable { navigator("error") },
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.CheckCircleOutline,
-                    contentDescription = null,
-                    modifier = Modifier.size(48.dp)
-                )
-                Text("완료 매물", modifier = Modifier.padding(top = 5.dp))
+            PressablePanelIconButton(image = Icons.Outlined.CheckCircleOutline, text = "완료 매물") {
+                navigator("error")
             }
         }
+    }
+}
+
+@Composable
+private fun PressablePanelIconButton(
+    image: ImageVector,
+    text: String,
+    onClick: () -> Unit
+) {
+    Column(modifier = Modifier
+        .widthIn(120.dp)
+        .heightIn(120.dp)
+        .padding(10.dp)
+        .border(1.dp, color = Color.Gray, shape = RoundedCornerShape(2.dp))
+        .pressClickEffect(onClick),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Icon(
+            imageVector = image,
+            contentDescription = null,
+            modifier = Modifier.size(48.dp)
+        )
+        Text(text, modifier = Modifier.padding(top = 5.dp))
     }
 }
 
