@@ -1,5 +1,6 @@
 package kr.easw.estrader.activity.realtor
 
+import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -50,6 +51,7 @@ private val DIGITS = listOf(
 @Composable
 @Preview
 fun RealtorPriceInputScreenInternal(
+    recruitmentId: Long = 0L,
     navigator: (String) -> Unit = {},
     model: EstraderViewModel = viewModel()
 ) {
@@ -148,7 +150,7 @@ fun RealtorPriceInputScreenInternal(
                 }
             }
             Button(
-                onClick = { navigator("realtorPdf") },
+                onClick = { applyToRecruitment(recruitmentId, context, model, navigator) },
                 modifier = Modifier
                     .padding(horizontal = 10.dp, vertical = 5.dp)
                     .padding(top = REGULAR_ELEMENT_PADDING * 2)
@@ -161,6 +163,22 @@ fun RealtorPriceInputScreenInternal(
     }
 }
 
+private fun applyToRecruitment(
+    recruitmentId: Long,
+    context: Context,
+    model: EstraderViewModel,
+    navigator: (String) -> Unit
+) {
+    model.data.applyRecruitment(context, recruitmentId) {
+        it.onLeft {
+            Toast.makeText(context, "입찰에 실패했습니다.", Toast.LENGTH_SHORT).show()
+            navigator("realtorAwait")
+        }.onRight {
+            navigator("realtorPdf")
+        }
+    }
+}
+
 @Composable
-fun EstraderScreen.Companion.RealtorPriceInputScreen(navigator: (String) -> Unit = {}) =
-    RealtorPriceInputScreenInternal(navigator = navigator)
+fun EstraderScreen.Companion.RealtorPriceInputScreen(recruitmentId: Long, navigator: (String) -> Unit = {}) =
+    RealtorPriceInputScreenInternal(recruitmentId, navigator = navigator)
