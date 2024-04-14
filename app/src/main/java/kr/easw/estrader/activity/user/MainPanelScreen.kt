@@ -106,12 +106,6 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                     host.navigate(route)
                 }
             }
-            composable("match") {
-                EstraderScreen.UserMatchScreen { route, header ->
-                    requireHeaderFooter = header
-                    host.navigate(route)
-                }
-            }
             composable("recruitmentResult/{recruitmentId}") {
                 EstraderScreen.UserSelectScreen(recruitmentId = it.arguments!!.getLong("recruitmentId")) { route, header ->
                     requireHeaderFooter = header
