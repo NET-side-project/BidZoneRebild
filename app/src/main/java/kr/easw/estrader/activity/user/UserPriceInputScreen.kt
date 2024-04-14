@@ -58,7 +58,7 @@ fun UserPriceInputScreenInternal(
                 modifier = Modifier
                     .containerContents()
                     .padding(20.dp),
-                colors = ButtonDefaults.buttonColors(AppColors.colorMain),
+                colors = ButtonDefaults.buttonColors(AppColors.MAIN_COLOR),
                 shape = RoundedCornerShape(10.dp)
             ) {
                 Text(text = "위임 신청", fontSize = 20.sp, color = Color.White)

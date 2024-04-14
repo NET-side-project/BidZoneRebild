@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -41,18 +40,18 @@ import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.PRICE_FORMAT
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
+import kr.easw.estrader.util.VerticalSpacer
+import kr.easw.estrader.util.WrappedText
 import kr.easw.estrader.util.containerScrollable
 
 @Composable
 @Preview
 fun UserListScreenInternal(
-    navigator: (String) -> Unit = {},
-    viewModel: EstraderViewModel = viewModel()
+    navigator: (String) -> Unit = {}, viewModel: EstraderViewModel = viewModel()
 ) {
 
     val context = LocalContext.current
     var isLoading by remember { mutableStateOf(true) }
-
     LaunchedEffect(Unit) {
         isLoading = true
         viewModel.data.requestItemData(context) { result ->
@@ -81,6 +80,7 @@ fun UserListScreenInternal(
     }
 
     Column {
+        VerticalSpacer(REGULAR_ELEMENT_PADDING)
         UserListScreenHeader()
         UserListScreenContent(viewModel, navigator)
     }
@@ -88,23 +88,19 @@ fun UserListScreenInternal(
 
 @Composable
 private fun UserListScreenHeader() {
-    Row(
+    Column(
         modifier = Modifier
             .wrapContentHeight()
-            .padding(top = REGULAR_ELEMENT_PADDING)
             .background(Color(84, 147, 255))
-            .padding(horizontal = 15.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.SpaceBetween
+            .padding(horizontal = 15.dp, vertical = 10.dp)
     ) {
-        Text(
-            text = "최근 등록 매물",
-            fontSize = 15.sp,
-            color = Color.White,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp),
-            textAlign = TextAlign.Center
+        WrappedText(
+            Modifier.fillMaxWidth(),
+            "최근 등록 매물",
+            15.sp,
+            Color.White,
+            FontWeight.Bold,
+            TextAlign.Center
         )
     }
 }
@@ -113,7 +109,8 @@ private fun UserListScreenHeader() {
 private fun UserListScreenContent(viewModel: EstraderViewModel, navigator: (String) -> Unit) {
     Column(
         modifier = Modifier.containerScrollable(),
-        horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.Top
+        horizontalAlignment = Alignment.Start,
+        verticalArrangement = Arrangement.Top
     ) {
         val cacheSnapshot by viewModel.data.estateData.observeAsState(emptyMap())
         for ((key, item) in cacheSnapshot) {
@@ -124,9 +121,7 @@ private fun UserListScreenContent(viewModel: EstraderViewModel, navigator: (Stri
 
 @Composable
 private fun UserListScreenItemRow(
-    key: Long,
-    item: EstateListFetchResponse.SimpleEstateData,
-    navigator: (String) -> Unit
+    key: Long, item: EstateListFetchResponse.SimpleEstateData, navigator: (String) -> Unit
 ) {
     Row(
         modifier = Modifier
@@ -163,27 +158,9 @@ private fun RowScope.UserListScreenItemRowDescription(item: EstateListFetchRespo
             .weight(1f)
             .padding(start = 20.dp)
     ) {
-        Text(
-            text = item.address,
-            fontSize = 15.sp,
-            color = Color.Black,
-            fontWeight = FontWeight.Light,
-            textAlign = TextAlign.Start
-        )
-        Text(
-            text = item.court,
-            fontSize = 15.sp,
-            color = Color.Black,
-            fontWeight = FontWeight.Light,
-            textAlign = TextAlign.Start
-        )
-        Text(
-            text = PRICE_FORMAT.format(item.pricing),
-            fontSize = 15.sp,
-            color = Color.Black,
-            fontWeight = FontWeight.Light,
-            textAlign = TextAlign.Start
-        )
+        WrappedText(item.address, 15.sp, weight = FontWeight.Light)
+        WrappedText(item.court, 15.sp, weight = FontWeight.Light)
+        WrappedText(PRICE_FORMAT.format(item.pricing), 15.sp, weight = FontWeight.Light)
     }
 }
 

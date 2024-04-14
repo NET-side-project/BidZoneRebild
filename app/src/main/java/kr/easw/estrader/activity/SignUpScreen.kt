@@ -158,7 +158,7 @@ fun SignUpInternalPhase1(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .wrapContentHeight(),
-                            colors = ButtonDefaults.buttonColors(AppColors.colorMain),
+                            colors = ButtonDefaults.buttonColors(AppColors.MAIN_COLOR),
                             shape = RoundedCornerShape(10.dp)
                         ) {
                             Text(text = "Check")
@@ -211,7 +211,7 @@ fun SignUpInternalPhase1(
             .fillMaxWidth()
             .padding(horizontal = 40.dp)
             .wrapContentHeight(),
-            colors = ButtonDefaults.buttonColors(AppColors.colorMain),
+            colors = ButtonDefaults.buttonColors(AppColors.MAIN_COLOR),
             shape = RoundedCornerShape(10.dp),
             onClick = {
                 violations = emptyList()

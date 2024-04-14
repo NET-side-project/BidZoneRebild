@@ -100,6 +100,4 @@ fun NavigationIconButton(
 fun EstraderScreen.Component.Companion.TitleFooterComponent(
     destinationProvider: () -> String,
     navigator: (String) -> Unit
-) {
-    TitleFooterComponentInternal(destinationProvider, navigator)
-}
+) = TitleFooterComponentInternal(destinationProvider, navigator)

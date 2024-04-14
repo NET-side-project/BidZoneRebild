@@ -2,9 +2,7 @@ package kr.easw.estrader.activity.realtor
 
 import android.content.Context
 import android.widget.Toast
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -22,6 +20,8 @@ import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.activity.component.PriceInputPanel
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
+import kr.easw.estrader.util.AlignedColumn
+import kr.easw.estrader.util.containerContents
 import java.text.DecimalFormat
 
 
@@ -38,22 +38,23 @@ fun RealtorPriceInputScreenInternal(
     model: EstraderViewModel = viewModel()
 ) {
 
-    val pricing = remember { mutableLongStateOf(0L) }
+    AlignedColumn {
+        val pricing = remember { mutableLongStateOf(0L) }
 
-    EstraderScreen.Component.PriceInputPanel(pricing)
+        EstraderScreen.Component.PriceInputPanel(pricing)
 
-    Button(
-        onClick = {
-            navigator("realtorAwait")
-        },
-        modifier = Modifier
-            .fillMaxWidth()
-            .wrapContentHeight()
-            .padding(20.dp),
-        colors = ButtonDefaults.buttonColors(AppColors.colorMain),
-        shape = RoundedCornerShape(10.dp)
-    ) {
-        Text(text = "위임 신청", fontSize = 20.sp, color = Color.White)
+        Button(
+            onClick = {
+                navigator("realtorAwait")
+            },
+            modifier = Modifier
+                .containerContents()
+                .padding(20.dp),
+            colors = ButtonDefaults.buttonColors(AppColors.MAIN_COLOR),
+            shape = RoundedCornerShape(10.dp)
+        ) {
+            Text(text = "위임 신청", fontSize = 20.sp, color = Color.White)
+        }
     }
 
 }

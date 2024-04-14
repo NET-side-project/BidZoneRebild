@@ -19,7 +19,7 @@ import kr.easw.estrader.data.AppColors
 fun TitleBarComponentInternal(
     modifier: Modifier = Modifier,
     textAlign: TextAlign = TextAlign.Start,
-    color: Color = AppColors.colorMain,
+    color: Color = AppColors.MAIN_COLOR,
     fontSize: TextUnit = 20.sp,
     fontWeight: FontWeight = FontWeight.ExtraBold
 ) {
@@ -31,13 +31,11 @@ fun TitleBarComponentInternal(
         modifier = modifier
             .fillMaxWidth()
             .padding(top = 20.dp, start = 20.dp)
-            .background(AppColors.white),
+            .background(AppColors.WHITE),
         textAlign = textAlign
 
     )
 }
 
 @Composable
-fun EstraderScreen.Component.Companion.TitleBarComponent() {
-    TitleBarComponentInternal()
-}
+fun EstraderScreen.Component.Companion.TitleBarComponent() = TitleBarComponentInternal()

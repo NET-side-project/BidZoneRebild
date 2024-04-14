@@ -30,7 +30,7 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
         Column(
             verticalArrangement = Arrangement.SpaceBetween, modifier = Modifier
                 .fillMaxSize()
-                .background(AppColors.white)
+                .background(AppColors.WHITE)
         ) {
             EstraderScreen.Component.TitleBarComponent()
 
@@ -106,7 +106,9 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                     }
                 }
             }
-            EstraderScreen.Component.TitleFooterComponent(destinationProvider = { currentRoute?.destination?.route ?: "" }) {
+            EstraderScreen.Component.TitleFooterComponent(destinationProvider = {
+                currentRoute?.destination?.route ?: ""
+            }) {
                 host.navigate(it)
             }
         }

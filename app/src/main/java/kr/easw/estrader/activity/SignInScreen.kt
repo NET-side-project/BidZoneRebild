@@ -122,7 +122,7 @@ fun SignInScreenInternal(navigator: (String) -> Unit = {}, model: EstraderViewMo
                                     Toast.makeText(context, "로그인에 실패하였습니다.", Toast.LENGTH_SHORT)
                                         .show()
                                 }.onRight {
-                                    if(it.isRealtor) {
+                                    if (it.isRealtor) {
                                         runBlocking {
                                             model.dealerData.eraseLastData(context)
                                         }
@@ -140,7 +140,7 @@ fun SignInScreenInternal(navigator: (String) -> Unit = {}, model: EstraderViewMo
                         modifier = Modifier
                             .fillMaxWidth()
                             .wrapContentHeight(),
-                        colors = ButtonDefaults.buttonColors(AppColors.colorMain),
+                        colors = ButtonDefaults.buttonColors(AppColors.MAIN_COLOR),
                         shape = RoundedCornerShape(10.dp)
                     ) {
                         Text(text = "로그인")

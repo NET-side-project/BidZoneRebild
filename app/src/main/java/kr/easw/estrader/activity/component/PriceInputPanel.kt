@@ -71,7 +71,7 @@ private fun LocalizedNumberDisplay(state: State<Long>) {
     Column(
         modifier = Modifier
             .wrapContentSize()
-            .border(1.dp, AppColors.colorSub, RoundedCornerShape(20.dp)),
+            .border(1.dp, AppColors.SUB_COLOR, RoundedCornerShape(20.dp)),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(

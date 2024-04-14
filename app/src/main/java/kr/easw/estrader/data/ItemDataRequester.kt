@@ -119,7 +119,10 @@ class ItemDataRequester(
     }
 
     fun applyRecruitment(
-        context: Context, recruitmentId: Long, offeringPrice: Long, unit: (WrappedNetworkResult<Boolean>) -> Unit
+        context: Context,
+        recruitmentId: Long,
+        offeringPrice: Long,
+        unit: (WrappedNetworkResult<Boolean>) -> Unit
     ) {
         viewModel.runAtIo {
             viewModel.requester.request(

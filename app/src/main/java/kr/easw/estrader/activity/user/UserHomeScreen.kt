@@ -4,7 +4,6 @@ import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoMode
@@ -46,8 +44,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.data.AppColors
+import kr.easw.estrader.util.AlignedColumn
+import kr.easw.estrader.util.AlignedRow
+import kr.easw.estrader.util.HorizontalAlignedColumn
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
 import kr.easw.estrader.util.VerticalSpacer
+import kr.easw.estrader.util.WrappedText
+import kr.easw.estrader.util.containerContents
 import kr.easw.estrader.util.containerScrollable
 import kr.easw.estrader.util.defaultColumn
 import kr.easw.estrader.util.pressClickEffect
@@ -58,7 +61,7 @@ import kr.easw.estrader.util.pressClickEffect
 fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
     val context = LocalContext.current
     Column(
-        modifier = Modifier.containerScrollable(AppColors.lineColor),
+        modifier = Modifier.containerScrollable(AppColors.LINE_COLOR),
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.Top
     ) {
@@ -75,33 +78,23 @@ fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
 @Composable
 private fun ManualRegionSelectionComponent() {
     Column(modifier = Modifier.defaultColumn(background = Color.White)) {
-        Text(
-            text = "어느 지역을 찾으시나요?",
-            fontSize = 25.sp,
-            color = Color.Black,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier
-                .padding(top = REGULAR_ELEMENT_PADDING * 2)
-                .fillMaxWidth(),
-            textAlign = TextAlign.Start,
-        )
-        Row(
+        VerticalSpacer(REGULAR_ELEMENT_PADDING)
+        WrappedText("어느 지역을 찾으시나요?", 25.sp, weight = FontWeight.Bold)
+        AlignedRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(100.dp)
                 .clip(RoundedCornerShape(2.dp))
                 .padding(top = REGULAR_ELEMENT_PADDING)
                 .background(Color.LightGray),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = "이 패널은 현재 구현중입니다.",
-                fontSize = 20.sp,
-                color = Color.Black,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.fillMaxSize(),
-                textAlign = TextAlign.Center,
+            WrappedText(
+                Modifier.fillMaxSize(),
+                "이 패널은 현재 구현중입니다",
+                20.sp,
+                Color.Black,
+                FontWeight.Bold,
+                TextAlign.Center
             )
         }
     }
@@ -109,20 +102,11 @@ private fun ManualRegionSelectionComponent() {
 
 @Composable
 private fun IconNavigationComponent(navigator: (String) -> Unit) {
-    Column(
-        modifier = Modifier.defaultColumn(background = Color.White),
-        horizontalAlignment = Alignment.CenterHorizontally
+    HorizontalAlignedColumn(
+        modifier = Modifier.defaultColumn(background = Color.White)
     ) {
-        Text(
-            text = "대리 위임 시작",
-            fontSize = 25.sp,
-            color = Color.Black,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier
-                .padding(top = REGULAR_ELEMENT_PADDING)
-                .fillMaxWidth(),
-            textAlign = TextAlign.Start,
-        )
+        VerticalSpacer(REGULAR_ELEMENT_PADDING)
+        WrappedText(Modifier.fillMaxWidth(), "대리 위임 시작", 25.sp, weight = FontWeight.Bold)
         Row(
             modifier = Modifier
                 .padding(top = REGULAR_ELEMENT_PADDING)
@@ -146,23 +130,18 @@ private fun IconNavigationComponent(navigator: (String) -> Unit) {
 
 @Composable
 private fun PressablePanelIconButton(
-    image: ImageVector,
-    text: String,
-    onClick: () -> Unit
+    image: ImageVector, text: String, onClick: () -> Unit
 ) {
-    Column(modifier = Modifier
-        .widthIn(120.dp)
-        .heightIn(120.dp)
-        .padding(10.dp)
-        .border(1.dp, color = Color.Gray, shape = RoundedCornerShape(2.dp))
-        .pressClickEffect(onClick),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+    AlignedColumn(
+        modifier = Modifier
+            .widthIn(120.dp)
+            .heightIn(120.dp)
+            .padding(10.dp)
+            .border(1.dp, color = Color.Gray, shape = RoundedCornerShape(2.dp))
+            .pressClickEffect(onClick),
     ) {
         Icon(
-            imageVector = image,
-            contentDescription = null,
-            modifier = Modifier.size(48.dp)
+            imageVector = image, contentDescription = null, modifier = Modifier.size(48.dp)
         )
         Text(text, modifier = Modifier.padding(top = 5.dp))
     }
@@ -170,40 +149,22 @@ private fun PressablePanelIconButton(
 
 @Composable
 private fun FrequentlyAskedQuestionsComponent() {
-    Column(
-        modifier = Modifier.defaultColumn(background = Color.White),
-        horizontalAlignment = Alignment.CenterHorizontally
+    HorizontalAlignedColumn(
+        modifier = Modifier.defaultColumn(background = Color.White)
     ) {
-        Text(
-            text = "자주 묻는 질문",
-            fontSize = 25.sp,
-            color = Color.Black,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier
-                .padding(top = REGULAR_ELEMENT_PADDING)
-                .fillMaxWidth(),
-            textAlign = TextAlign.Start,
-        )
+        VerticalSpacer(REGULAR_ELEMENT_PADDING)
+        WrappedText(Modifier.fillMaxWidth(), "자주 묻는 질문", 25.sp, weight = FontWeight.Bold)
         VerticalSpacer(REGULAR_ELEMENT_PADDING)
         val texts = listOf("매물 등록 방법", "입찰 전 분석 사항의 개관 방법", "매물 등록시 주의 사항", "문의 사항이 있는 경우")
         Column(
             modifier = Modifier
                 .shadow(1.dp, RoundedCornerShape(2.dp))
-                .wrapContentHeight()
-                .fillMaxWidth()
-
+                .containerContents()
         ) {
             for (x in texts) {
-                Text(
-                    text = x,
-                    fontSize = 15.sp,
-                    color = Color.Black,
-                    fontWeight = FontWeight.Light,
-                    modifier = Modifier
-                        .padding(start = 20.dp)
-                        .padding(vertical = 10.dp)
-                        .fillMaxWidth(),
-                )
+                VerticalSpacer(10.dp)
+                WrappedText(Modifier.padding(start = 20.dp), x, 15.sp, weight = FontWeight.Light)
+                VerticalSpacer(10.dp)
                 HorizontalDivider()
             }
         }
@@ -212,26 +173,17 @@ private fun FrequentlyAskedQuestionsComponent() {
 
 @Composable
 private fun ItemSearchComponent(context: Context, navigator: (String) -> Unit = {}) {
-    Column(
+    HorizontalAlignedColumn(
         modifier = Modifier.defaultColumn(background = Color.White),
-        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         var searchMeta by remember { mutableStateOf("") }
-        Text(
-            text = "부동산 경매 물건 검색",
-            fontSize = 25.sp,
-            color = Color.Black,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier
-                .padding(top = REGULAR_ELEMENT_PADDING)
-                .fillMaxWidth(),
-            textAlign = TextAlign.Start,
-        )
-
+        VerticalSpacer(REGULAR_ELEMENT_PADDING)
+        WrappedText(Modifier.fillMaxWidth(), "부동산 경매 물건 검색", 25.sp, weight = FontWeight.Bold)
+        VerticalSpacer(REGULAR_ELEMENT_PADDING)
         TextField(
             value = searchMeta,
             onValueChange = { searchMeta = it },
-            label = { Text("아파트, 지역, 지하철역, 지역 검색") },
+            label = { WrappedText("아파트, 지역, 지하철역, 지역 검색", 14.sp) },
             trailingIcon = {
                 IconButton(onClick = {
                     Toast.makeText(context, "검색버튼 아직 안했구연.", Toast.LENGTH_SHORT).show()
@@ -250,16 +202,10 @@ private fun ItemSearchComponent(context: Context, navigator: (String) -> Unit = 
             ),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = REGULAR_ELEMENT_PADDING)
                 .padding(horizontal = 5.dp)
         )
-        Text(
-            text = "최근 검색 > ",
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = REGULAR_ELEMENT_PADDING),
-            textAlign = TextAlign.End
-        )
+        VerticalSpacer(REGULAR_ELEMENT_PADDING)
+        WrappedText(Modifier.fillMaxWidth(), "최근 검색 > ", 15.sp, align = TextAlign.End)
     }
 }
 

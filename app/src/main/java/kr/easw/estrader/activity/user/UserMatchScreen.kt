@@ -13,13 +13,11 @@ import androidx.compose.material.icons.outlined.AccountBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -31,7 +29,6 @@ import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
 import kr.easw.estrader.util.defaultColumn
-import kr.easw.estrader.util.observeOnce
 
 @Composable
 @Preview
@@ -41,9 +38,8 @@ fun UserMatchScreenInternal(
 ) {
 
     val context = LocalContext.current
-    val lifeCycle = LocalLifecycleOwner.current
     val dataReceived by model.recruitmentData.acquireLastData(context).observeAsState()
-    if(dataReceived != null) {
+    if (dataReceived != null) {
         println("Updating to screen page")
         navigator("recruitmentResult/${dataReceived!!.id}")
     } else {
@@ -54,7 +50,7 @@ fun UserMatchScreenInternal(
 @Composable
 private fun UserMatchScreenLayout() {
     Box(
-        modifier = Modifier.defaultColumn(0, AppColors.colorMain),
+        modifier = Modifier.defaultColumn(0, AppColors.MAIN_COLOR),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -65,13 +61,13 @@ private fun UserMatchScreenLayout() {
                 imageVector = Icons.Outlined.AccountBox,
                 contentDescription = "label",
                 modifier = Modifier.size(128.dp),
-                tint = AppColors.white
+                tint = AppColors.WHITE
             )
 
             Text(
                 text = "대리인을 찾는 중\n입니다. ",
                 fontSize = 30.sp,
-                color = AppColors.white,
+                color = AppColors.WHITE,
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -84,7 +80,7 @@ private fun UserMatchScreenLayout() {
             Text(
                 text = "잠시만 기다려 주십시오",
                 fontSize = 15.sp,
-                color = AppColors.white,
+                color = AppColors.WHITE,
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier
                     .fillMaxWidth()
