@@ -8,10 +8,12 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -22,6 +24,7 @@ import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.AlignedColumn
 import kr.easw.estrader.util.containerContents
+import kr.easw.estrader.util.toastShort
 import java.text.DecimalFormat
 
 
@@ -39,13 +42,16 @@ fun RealtorPriceInputScreenInternal(
 ) {
 
     AlignedColumn {
-        val pricing = remember { mutableLongStateOf(0L) }
-
-        EstraderScreen.Component.PriceInputPanel(pricing)
+        val context = LocalContext.current
+        val priceState = remember { mutableLongStateOf(0L) }
+        val pricing by priceState
+        EstraderScreen.Component.PriceInputPanel(priceState)
 
         Button(
             onClick = {
-                navigator("realtorAwait")
+                applyToRecruitment(
+                    recruitmentId, context, pricing, model, navigator
+                )
             },
             modifier = Modifier
                 .containerContents()
@@ -69,10 +75,11 @@ private fun applyToRecruitment(
 ) {
     model.data.applyRecruitment(context, recruitmentId, offeringPrice) {
         it.onLeft {
-            Toast.makeText(context, "입찰에 실패했습니다.", Toast.LENGTH_SHORT).show()
+            context.toastShort("입찰에 실패했습니다.")
             navigator("realtorAwait")
         }.onRight {
-            navigator("realtorPdf")
+            context.toastShort("입찰에 참여하였습니다.\n제안자가 수락하는 대로, 알림이 도착합니다.")
+            navigator("realtorAwait")
         }
     }
 }
