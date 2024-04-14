@@ -16,6 +16,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -27,23 +30,48 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.common.requests.EstateFetchResponse
 import kr.easw.estrader.data.model.EstraderViewModel
+import kr.easw.estrader.util.AlignedColumn
+import kr.easw.estrader.util.PRICE_FORMAT
 import kr.easw.estrader.util.UserScreenNavigator
 import kr.easw.estrader.util.VerticalAlignedColumn
 import kr.easw.estrader.util.WrappedText
+import kr.easw.estrader.util.toastShort
 
 @Composable
 @Preview
 fun UserSelectScreenInternal(
     recruitmentId: Long = 0L,
     navigator: UserScreenNavigator = { _, _ -> },
-    viewModel: EstraderViewModel = viewModel()
+    model: EstraderViewModel = viewModel()
 ) {
     val context = LocalContext.current
+    val items by model.data.recruitmentData.observeAsState()
+    var itemData by remember {
+        mutableStateOf<EstateFetchResponse.DetailedEstateData?>(null)
+    }
     LaunchedEffect(Unit) {
-        viewModel.runAtIo {
-            viewModel.data.requestRecruitmentData(context, recruitmentId)
+        model.runAtIo {
+            model.data.requestRecruitmentData(context, recruitmentId) {
+                it.onRight {
+                    model.runAtIo {
+                        model.data.requestDataById(context, it.detail.itemId) { response ->
+                            response.onRight { data ->
+                                itemData = data
+                            }
+                        }
+                    }
+                }
+            }
         }
+    }
+
+    if (items == null || itemData == null) {
+        AlignedColumn {
+            WrappedText("데이터 불러오는 중...", 20.sp, weight = FontWeight.Bold)
+        }
+        return
     }
     Column(modifier = Modifier.fillMaxWidth()) {
         Column(
@@ -52,9 +80,9 @@ fun UserSelectScreenInternal(
                 .padding(25.dp)
 
         ) {
-            WrappedText("사건 번호: ", 32.sp, weight = FontWeight.Bold)
-            WrappedText("관할 법원: ", 32.sp, weight = FontWeight.Bold)
-            WrappedText("유저가 입력한 가격: ", 32.sp, weight = FontWeight.Bold)
+            WrappedText("사건 번호: ${itemData!!.caseId}", 20.sp, weight = FontWeight.Bold)
+            WrappedText("관할 법원: ${itemData!!.court}", 20.sp, weight = FontWeight.Bold)
+            WrappedText("유저가 입력한 가격: ${items!!.offeringPrice}", 20.sp, weight = FontWeight.Bold)
             WrappedText("입찰 대리를 희망(신청)한 대리인 리스트", 20.sp, weight = FontWeight.Bold)
         }
 
@@ -64,7 +92,6 @@ fun UserSelectScreenInternal(
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
         ) {
-            val items by viewModel.data.recruitmentData.observeAsState()
             val cacheSnapshot = items ?: // TODO : 로딩 중 화면 추가하기
             return
             for (target in cacheSnapshot.member) {
@@ -74,7 +101,24 @@ fun UserSelectScreenInternal(
                         .fillMaxWidth()
                         .wrapContentHeight()
                         .clickable {
-                            navigator("itemDetail/${target}", true)
+                            model.data.requestContractComplete(
+                                context,
+                                recruitmentId,
+                                target.applicantId
+                            ) {
+                                it
+                                    .onLeft {
+                                        println("Failed, navigating to home")
+                                        context.toastShort("서버 오류로 인해 계약에 실패하였습니다.")
+                                        navigator("home", true)
+
+                                    }
+                                    .onRight {
+                                        println("Complete, navigating to contractComplete")
+                                        context.toastShort("계약이 완료되었습니다.")
+                                        navigator("contractComplete", true)
+                                    }
+                            }
                         },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -95,7 +139,7 @@ fun UserSelectScreenInternal(
                             .weight(1f)
                     ) {
                         WrappedText(target.userId, 15.sp, weight = FontWeight.Bold)
-                        WrappedText("수수료 : ${target.userId}", 15.sp, weight = FontWeight.Light)
+                        WrappedText("수수료 : ${PRICE_FORMAT.format(target.offeringPrice)}", 15.sp, weight = FontWeight.Light)
                     }
                 }
             }
