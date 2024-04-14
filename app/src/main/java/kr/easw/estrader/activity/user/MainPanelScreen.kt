@@ -106,13 +106,15 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                 }
             }
             composable("match") {
-                EstraderScreen.UserMatchScreen {
-                    host.navigate(it)
+                EstraderScreen.UserMatchScreen { route, header ->
+                    requireHeaderFooter = header
+                    host.navigate(route)
                 }
             }
             composable("recruitmentResult/{recruitmentId}") {
-                EstraderScreen.UserSelectScreen(recruitmentId = it.arguments!!.getLong("recruitmentId")) {
-                    host.navigate(it)
+                EstraderScreen.UserSelectScreen(recruitmentId = it.arguments!!.getLong("recruitmentId")) { route, header ->
+                    requireHeaderFooter = header
+                    host.navigate(route)
                 }
             }
             composable("network_error") {
@@ -125,8 +127,9 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                 "userSelect/{recruitmentId}",
                 arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
             ) {
-                EstraderScreen.UserSelectScreen(it.arguments!!.getLong("recruitmentId")) {
-                    host.navigate(it)
+                EstraderScreen.UserSelectScreen(it.arguments!!.getLong("recruitmentId")) {route, header ->
+                    requireHeaderFooter = header
+                    host.navigate(route)
                 }
             }
         }

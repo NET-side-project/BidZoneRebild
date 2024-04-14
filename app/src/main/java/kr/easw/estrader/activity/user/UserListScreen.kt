@@ -40,6 +40,7 @@ import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.PRICE_FORMAT
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
+import kr.easw.estrader.util.UserScreenNavigator
 import kr.easw.estrader.util.VerticalSpacer
 import kr.easw.estrader.util.WrappedText
 import kr.easw.estrader.util.containerScrollable
@@ -47,7 +48,7 @@ import kr.easw.estrader.util.containerScrollable
 @Composable
 @Preview
 fun UserListScreenInternal(
-    navigator: (String) -> Unit = {}, viewModel: EstraderViewModel = viewModel()
+    navigator: UserScreenNavigator = { _, _ -> }, viewModel: EstraderViewModel = viewModel()
 ) {
 
     val context = LocalContext.current
@@ -59,12 +60,12 @@ fun UserListScreenInternal(
                 when (it) {
                     NetworkCommunicationState.NETWORK_FAILURE -> {
                         Toast.makeText(context, "네트워크 오류가 발생했습니다.", Toast.LENGTH_SHORT).show()
-                        navigator("network_error")
+                        navigator("network_error", true)
                     }
 
                     NetworkCommunicationState.AUTHORIZATION_FAILED -> {
                         Toast.makeText(context, "인증 오류가 발생했습니다.", Toast.LENGTH_SHORT).show()
-                        navigator("title")
+                        navigator("title", true)
                         return@onLeft
                     }
 
@@ -106,7 +107,7 @@ private fun UserListScreenHeader() {
 }
 
 @Composable
-private fun UserListScreenContent(viewModel: EstraderViewModel, navigator: (String) -> Unit) {
+private fun UserListScreenContent(viewModel: EstraderViewModel, navigator: UserScreenNavigator) {
     Column(
         modifier = Modifier.containerScrollable(),
         horizontalAlignment = Alignment.Start,
@@ -121,7 +122,7 @@ private fun UserListScreenContent(viewModel: EstraderViewModel, navigator: (Stri
 
 @Composable
 private fun UserListScreenItemRow(
-    key: Long, item: EstateListFetchResponse.SimpleEstateData, navigator: (String) -> Unit
+    key: Long, item: EstateListFetchResponse.SimpleEstateData, navigator: UserScreenNavigator
 ) {
     Row(
         modifier = Modifier
@@ -129,7 +130,7 @@ private fun UserListScreenItemRow(
             .fillMaxWidth()
             .wrapContentHeight()
             .clickable {
-                navigator("itemDetail/${key}")
+                navigator("itemDetail/${key}", true)
             },
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -165,5 +166,5 @@ private fun RowScope.UserListScreenItemRowDescription(item: EstateListFetchRespo
 }
 
 @Composable
-fun EstraderScreen.Companion.UserListScreen(navigator: (String) -> Unit) =
+fun EstraderScreen.Companion.UserListScreen(navigator: UserScreenNavigator) =
     UserListScreenInternal(navigator)

@@ -48,6 +48,7 @@ import kr.easw.estrader.util.AlignedColumn
 import kr.easw.estrader.util.AlignedRow
 import kr.easw.estrader.util.HorizontalAlignedColumn
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
+import kr.easw.estrader.util.UserScreenNavigator
 import kr.easw.estrader.util.VerticalSpacer
 import kr.easw.estrader.util.WrappedText
 import kr.easw.estrader.util.containerContents
@@ -58,7 +59,7 @@ import kr.easw.estrader.util.pressClickEffect
 
 @Composable
 @Preview
-fun UserHomeScreenInternal(navigator: (String) -> Unit = {}) {
+fun UserHomeScreenInternal(navigator: UserScreenNavigator = { _, _ -> }) {
     val context = LocalContext.current
     Column(
         modifier = Modifier.containerScrollable(AppColors.LINE_COLOR),
@@ -101,7 +102,7 @@ private fun ManualRegionSelectionComponent() {
 }
 
 @Composable
-private fun IconNavigationComponent(navigator: (String) -> Unit) {
+private fun IconNavigationComponent(navigator: UserScreenNavigator) {
     HorizontalAlignedColumn(
         modifier = Modifier.defaultColumn(background = Color.White)
     ) {
@@ -114,15 +115,15 @@ private fun IconNavigationComponent(navigator: (String) -> Unit) {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             PressablePanelIconButton(image = Icons.Outlined.Map, text = "지도 보기") {
-                navigator("map")
+                navigator("map", true)
             }
 
             PressablePanelIconButton(image = Icons.Outlined.AutoMode, text = "진행 중 매물") {
-                navigator("list")
+                navigator("list", true)
             }
 
             PressablePanelIconButton(image = Icons.Outlined.CheckCircleOutline, text = "완료 매물") {
-                navigator("error")
+                navigator("error", true)
             }
         }
     }
@@ -172,7 +173,7 @@ private fun FrequentlyAskedQuestionsComponent() {
 }
 
 @Composable
-private fun ItemSearchComponent(context: Context, navigator: (String) -> Unit = {}) {
+private fun ItemSearchComponent(context: Context, navigator: UserScreenNavigator) {
     HorizontalAlignedColumn(
         modifier = Modifier.defaultColumn(background = Color.White),
     ) {
@@ -211,5 +212,5 @@ private fun ItemSearchComponent(context: Context, navigator: (String) -> Unit = 
 
 
 @Composable
-fun EstraderScreen.Companion.UserHomeScreen(navigator: (String) -> Unit) =
+fun EstraderScreen.Companion.UserHomeScreen(navigator: UserScreenNavigator) =
     UserHomeScreenInternal(navigator)

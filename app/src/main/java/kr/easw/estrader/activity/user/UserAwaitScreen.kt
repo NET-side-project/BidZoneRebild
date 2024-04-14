@@ -18,6 +18,7 @@ import kr.easw.estrader.util.AlignedColumn
 import kr.easw.estrader.util.FilledRow
 import kr.easw.estrader.util.HorizontalSpacer
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
+import kr.easw.estrader.util.UserScreenNavigator
 import kr.easw.estrader.util.VerticalSpacer
 import kr.easw.estrader.util.WrappedText
 
@@ -25,12 +26,13 @@ import kr.easw.estrader.util.WrappedText
 @Composable
 @Preview
 fun UserAwaitScreenInternal(
-    navigator: (String) -> Unit = {}
+    navigator: UserScreenNavigator = { _, _ -> }
 ) {
     AlignedColumn(
         Modifier
             .fillMaxSize()
-            .background(AppColors.MAIN_COLOR)) {
+            .background(AppColors.MAIN_COLOR)
+    ) {
         VerticalSpacer(100.dp)
         Icon(
             imageVector = Icons.Outlined.AccountBox,
@@ -53,5 +55,5 @@ fun UserAwaitScreenInternal(
 
 
 @Composable
-fun EstraderScreen.Companion.UserAwaitScreen(navigator: (String) -> Unit) =
+fun EstraderScreen.Companion.UserAwaitScreen(navigator: UserScreenNavigator) =
     UserAwaitScreenInternal(navigator)

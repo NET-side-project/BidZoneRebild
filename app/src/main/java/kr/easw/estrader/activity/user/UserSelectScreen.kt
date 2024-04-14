@@ -28,6 +28,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.data.model.EstraderViewModel
+import kr.easw.estrader.util.UserScreenNavigator
 import kr.easw.estrader.util.VerticalAlignedColumn
 import kr.easw.estrader.util.WrappedText
 
@@ -35,7 +36,7 @@ import kr.easw.estrader.util.WrappedText
 @Preview
 fun UserSelectScreenInternal(
     recruitmentId: Long = 0L,
-    navigator: (String) -> Unit = {},
+    navigator: UserScreenNavigator = { _, _ -> },
     viewModel: EstraderViewModel = viewModel()
 ) {
     val context = LocalContext.current
@@ -73,7 +74,7 @@ fun UserSelectScreenInternal(
                         .fillMaxWidth()
                         .wrapContentHeight()
                         .clickable {
-                            navigator("itemDetail/${target}")
+                            navigator("itemDetail/${target}", true)
                         },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -104,5 +105,5 @@ fun UserSelectScreenInternal(
 
 @Composable
 fun EstraderScreen.Companion.UserSelectScreen(
-    recruitmentId: Long, navigator: (String) -> Unit
+    recruitmentId: Long, navigator: UserScreenNavigator
 ) = UserSelectScreenInternal(recruitmentId, navigator)

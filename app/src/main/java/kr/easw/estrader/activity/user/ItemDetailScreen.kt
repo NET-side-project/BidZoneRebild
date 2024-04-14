@@ -45,13 +45,16 @@ import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
+import kr.easw.estrader.util.UserScreenNavigator
 import kr.easw.estrader.util.VerticalSpacer
 import kr.easw.estrader.util.WrappedText
 
 @Preview
 @Composable
 fun ItemDetailScreenInternal(
-    itemId: Long = 0L, navigator: (String) -> Unit = {}, viewModel: EstraderViewModel = viewModel()
+    itemId: Long = 0L,
+    navigator: UserScreenNavigator = { _, _ -> },
+    viewModel: EstraderViewModel = viewModel()
 ) {
     val context = LocalContext.current
     var state by remember {
@@ -61,7 +64,7 @@ fun ItemDetailScreenInternal(
     }
     if (state != null) {
         val data = state!!.getOrElse {
-            navigator("error")
+            navigator("error", true)
             return
         }
         val columnModifier = Modifier
@@ -108,7 +111,7 @@ fun ItemDetailScreenInternal(
             Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
             ItemDetailTable(data)
             Button(
-                onClick = { navigator("suggestPrice/${itemId}") },
+                onClick = { navigator("suggestPrice/${itemId}", true) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .wrapContentHeight()
@@ -183,5 +186,5 @@ private fun constructMetadataFrom(item: EstateFetchResponse.DetailedEstateData):
 }
 
 @Composable
-fun EstraderScreen.Companion.ItemDetailScreen(itemId: Long, navigator: (String) -> Unit) =
+fun EstraderScreen.Companion.ItemDetailScreen(itemId: Long, navigator: UserScreenNavigator) =
     ItemDetailScreenInternal(itemId, navigator)

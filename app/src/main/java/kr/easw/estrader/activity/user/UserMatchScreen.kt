@@ -28,12 +28,13 @@ import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
+import kr.easw.estrader.util.UserScreenNavigator
 import kr.easw.estrader.util.defaultColumn
 
 @Composable
 @Preview
 fun UserMatchScreenInternal(
-    navigator: (String) -> Unit = {},
+    navigator: UserScreenNavigator = {_, _ ->},
     model: EstraderViewModel = viewModel()
 ) {
 
@@ -41,7 +42,7 @@ fun UserMatchScreenInternal(
     val dataReceived by model.recruitmentData.acquireLastData(context).observeAsState()
     if (dataReceived != null) {
         println("Updating to screen page")
-        navigator("recruitmentResult/${dataReceived!!.id}")
+        navigator("recruitmentResult/${dataReceived!!.id}", true)
     } else {
         UserMatchScreenLayout()
     }
@@ -94,5 +95,5 @@ private fun UserMatchScreenLayout() {
 
 
 @Composable
-fun EstraderScreen.Companion.UserMatchScreen(navigator: (String) -> Unit) =
+fun EstraderScreen.Companion.UserMatchScreen(navigator: UserScreenNavigator) =
     UserMatchScreenInternal(navigator)

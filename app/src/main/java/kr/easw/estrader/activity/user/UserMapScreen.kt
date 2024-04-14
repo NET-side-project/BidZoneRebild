@@ -44,11 +44,12 @@ import com.naver.maps.map.CameraUpdate
 import com.naver.maps.map.MapView
 import com.naver.maps.map.NaverMap
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.util.UserScreenNavigator
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 @Preview
-fun UserMapScreenInternal(navigator: (String) -> Unit = {}) {
+fun UserMapScreenInternal(navigator: UserScreenNavigator = { _, _ -> }) {
     val context = LocalContext.current
     val coffeeDrinks = arrayOf("전체", "아파트")
     var expanded by remember { mutableStateOf(false) }
@@ -154,5 +155,5 @@ fun UserMapScreenInternal(navigator: (String) -> Unit = {}) {
 
 
 @Composable
-fun EstraderScreen.Companion.UserMapScreen(navigator: (String) -> Unit) =
+fun EstraderScreen.Companion.UserMapScreen(navigator: UserScreenNavigator) =
     UserMapScreenInternal(navigator)
