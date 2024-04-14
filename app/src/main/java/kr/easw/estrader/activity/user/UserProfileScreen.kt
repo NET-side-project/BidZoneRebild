@@ -11,5 +11,5 @@ fun UserProfileScreenInternal(navigator: (String) -> Unit = {}) {
 }
 
 @Composable
-fun EstraderScreen.Companion.eUserProfileScreen(navigator: (String) -> Unit) =
+fun EstraderScreen.Companion.UserProfileScreen(navigator: (String) -> Unit) =
     UserProfileScreenInternal(navigator)

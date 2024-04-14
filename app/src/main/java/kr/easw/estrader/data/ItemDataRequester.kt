@@ -55,7 +55,7 @@ class ItemDataRequester(
     fun requestRecruitmentData(
         context: Context, recruitmentId: Long, onComplete: (WrappedRequesterResponse) -> Unit = {}
     ) {
-        estateData.value = emptyMap()
+        estateData.postValue(emptyMap())
         viewModel.runAtIo {
             requester.request(
                 context,
@@ -119,7 +119,10 @@ class ItemDataRequester(
     }
 
     fun applyRecruitment(
-        context: Context, recruitmentId: Long, offeringPrice: Long, unit: (WrappedNetworkResult<Boolean>) -> Unit
+        context: Context,
+        recruitmentId: Long,
+        offeringPrice: Long,
+        unit: (WrappedNetworkResult<Boolean>) -> Unit
     ) {
         viewModel.runAtIo {
             viewModel.requester.request(

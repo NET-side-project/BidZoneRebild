@@ -4,11 +4,9 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Image
@@ -36,8 +34,11 @@ import kr.easw.estrader.activity.realtor.component.RealtorItemDetailTable
 import kr.easw.estrader.common.requests.EstateFetchResponse
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
+import kr.easw.estrader.util.HorizontalAlignedColumn
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
 import kr.easw.estrader.util.VerticalSpacer
+import kr.easw.estrader.util.WrappedText
+import kr.easw.estrader.util.containerContents
 import kr.easw.estrader.util.containerScrollable
 
 
@@ -74,20 +75,14 @@ private fun RealtorItemDetail(
     item: EstateFetchResponse.DetailedEstateData,
     navigator: (String) -> Unit
 ) {
-    Column(
+    HorizontalAlignedColumn(
         modifier = Modifier.containerScrollable(),
-        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(
-            text = "BIDGAZA",
-            fontSize = 20.sp,
-            color = Color.Blue,
-            fontWeight = FontWeight.ExtraBold,
-            modifier = Modifier
+        VerticalSpacer(REGULAR_ELEMENT_PADDING)
+        WrappedText(
+            Modifier
                 .fillMaxWidth()
-                .padding(top = REGULAR_ELEMENT_PADDING)
-                .padding(start = 20.dp),
-            textAlign = TextAlign.Start
+                .padding(start = 20.dp), "BIDGAZA", 20.sp
         )
         VerticalSpacer(REGULAR_ELEMENT_PADDING * 2)
         Image(
@@ -99,37 +94,27 @@ private fun RealtorItemDetail(
             contentDescription = null,
             modifier = Modifier
                 .padding(10.dp)
-                .fillMaxWidth()
-                .wrapContentHeight()
+                .containerContents()
                 .border(1.dp, Color.Black),
         )
         VerticalSpacer(REGULAR_ELEMENT_PADDING)
-        Row(
-            modifier = Modifier
+        WrappedText(
+            Modifier
+                .widthIn(150.dp)
                 .fillMaxWidth()
-                .padding(horizontal = 10.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = item.caseId,
-                fontSize = 20.sp,
-                color = AppColors.defaultColor,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier
-                    .width(150.dp)
-                    .fillMaxWidth()
-                    .border(1.dp, AppColors.defaultColor, shape = RoundedCornerShape(3.dp)),
-                textAlign = TextAlign.Center
-            )
-        }
+                .border(1.dp, AppColors.DEFAULT_COLOR, RoundedCornerShape(3.dp)),
+            item.caseId,
+            20.sp,
+            AppColors.DEFAULT_COLOR,
+            FontWeight.Bold
+        )
         VerticalSpacer(REGULAR_ELEMENT_PADDING)
         EstraderScreen.Component.RealtorItemDetailTable(item)
         Button(
             onClick = { navigator("realtorSuggestPrice/${recruitmentId}") },
             modifier = Modifier
                 .padding(vertical = REGULAR_ELEMENT_PADDING)
-                .fillMaxWidth()
-                .wrapContentHeight()
+                .containerContents()
         ) {
             Text(text = "입찰 신청")
         }
@@ -159,9 +144,6 @@ private fun RealtorItemDetailLoading() {
 
 @Composable
 fun EstraderScreen.Companion.RealtorItemDetailScreen(
-    itemId: Long,
-    recruitmentId: Long,
-    navigator: (String) -> Unit
-) =
-    RealtorItemDetailScreenInternal(itemId, recruitmentId, navigator)
+    itemId: Long, recruitmentId: Long, navigator: (String) -> Unit
+) = RealtorItemDetailScreenInternal(itemId, recruitmentId, navigator)
 

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -46,12 +45,15 @@ import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
+import kr.easw.estrader.util.UserScreenNavigator
+import kr.easw.estrader.util.VerticalSpacer
+import kr.easw.estrader.util.WrappedText
 
 @Preview
 @Composable
 fun ItemDetailScreenInternal(
     itemId: Long = 0L,
-    navigator: (String) -> Unit = {},
+    navigator: UserScreenNavigator = { _, _ -> },
     viewModel: EstraderViewModel = viewModel()
 ) {
     val context = LocalContext.current
@@ -62,7 +64,7 @@ fun ItemDetailScreenInternal(
     }
     if (state != null) {
         val data = state!!.getOrElse {
-            navigator("error")
+            navigator("error", true)
             return
         }
         val columnModifier = Modifier
@@ -97,23 +99,24 @@ fun ItemDetailScreenInternal(
                 Text(
                     text = data.caseId,
                     fontSize = 20.sp,
-                    color = AppColors.defaultColor,
+                    color = AppColors.DEFAULT_COLOR,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier
                         .width(150.dp)
                         .fillMaxWidth()
-                        .border(1.dp, AppColors.defaultColor, shape = RoundedCornerShape(3.dp)),
+                        .border(1.dp, AppColors.DEFAULT_COLOR, shape = RoundedCornerShape(3.dp)),
                     textAlign = TextAlign.Center
                 )
             }
             Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
             ItemDetailTable(data)
             Button(
-                onClick = { navigator("suggestPrice/${itemId}") }, modifier = Modifier
+                onClick = { navigator("suggestPrice/${itemId}", true) },
+                modifier = Modifier
                     .fillMaxWidth()
                     .wrapContentHeight()
                     .padding(20.dp),
-                colors = ButtonDefaults.buttonColors(AppColors.colorMain),
+                colors = ButtonDefaults.buttonColors(AppColors.MAIN_COLOR),
                 shape = RoundedCornerShape(10.dp)
             ) {
                 Text(text = "위임 신청")
@@ -152,51 +155,36 @@ fun ItemDetailTable(item: EstateFetchResponse.DetailedEstateData) {
             .padding(horizontal = 20.dp)
             .fillMaxWidth()
     ) {
-        Text(
-            text = "매물 정보",
-            fontSize = 20.sp,
-            color = Color.Black,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = REGULAR_ELEMENT_PADDING),
-            textAlign = TextAlign.Start
-        )
-        val metadata = mapOf(
-            "사건 번호" to item.caseId,
-            "관할 법원" to item.court,
-            "주소" to item.address,
-            "가격" to item.pricing.toString(),
-            "비고" to item.description
-        )
+        VerticalSpacer(REGULAR_ELEMENT_PADDING)
+        WrappedText("매물 정보", 20.sp, weight = FontWeight.Bold)
+        val metadata = constructMetadataFrom(item)
         for ((key, value) in metadata) {
-            Row(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING)) {
-                Text(
-                    text = key,
-                    fontSize = 15.sp,
-                    color = Color.Black,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier
+            Row(Modifier.padding(top = REGULAR_ELEMENT_PADDING)) {
+                WrappedText(
+                    Modifier
                         .wrapContentHeight()
                         .widthIn(150.dp),
-                    textAlign = TextAlign.Start
+                    key,
+                    15.sp,
+                    weight = FontWeight.Bold
                 )
-
-                Text(
-                    text = value,
-                    fontSize = 15.sp,
-                    color = Color.Black,
-                    fontWeight = FontWeight.Light,
-                    modifier = Modifier
-                        .wrapContentSize(),
-                    textAlign = TextAlign.Start
-                )
+                WrappedText(value, 15.sp, weight = FontWeight.Light)
             }
         }
 
     }
 }
 
+private fun constructMetadataFrom(item: EstateFetchResponse.DetailedEstateData): Map<String, String> {
+    return mapOf(
+        "사건 번호" to item.caseId,
+        "관할 법원" to item.court,
+        "주소" to item.address,
+        "가격" to item.pricing.toString(),
+        "비고" to item.description
+    )
+}
+
 @Composable
-fun EstraderScreen.Companion.ItemDetailScreen(itemId: Long, navigator: (String) -> Unit) =
+fun EstraderScreen.Companion.ItemDetailScreen(itemId: Long, navigator: UserScreenNavigator) =
     ItemDetailScreenInternal(itemId, navigator)

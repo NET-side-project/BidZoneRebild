@@ -38,21 +38,24 @@ import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.DealerData
 import kr.easw.estrader.data.model.EstraderViewModel
+import kr.easw.estrader.util.AlignedColumn
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
+import kr.easw.estrader.util.VerticalSpacer
+import kr.easw.estrader.util.WrappedText
 import java.text.DecimalFormat
-
 
 
 private val format = DecimalFormat("#,###원")
 
 @Composable
 fun RealtorWaitScreenInternal(
-    navigator: (String) -> Unit = {},
-    viewModel: EstraderViewModel = viewModel()
+    navigator: (String) -> Unit = {}, viewModel: EstraderViewModel = viewModel()
 ) {
     val context = LocalContext.current
     val dataReceived by viewModel.dealerData.acquireLastData(context).observeAsState()
+
     val snapshot = dataReceived
+
     if (snapshot != null) {
         RealtorWaitScreenWithContents(snapshot, navigator)
     } else {
@@ -62,58 +65,34 @@ fun RealtorWaitScreenInternal(
 
 @Composable
 private fun RealtorWaitScreenPlaceholder() {
-    Box(
-        modifier = Modifier
+    AlignedColumn(
+        Modifier
             .fillMaxSize()
-            .background(AppColors.colorMain),
-        contentAlignment = Alignment.Center
+            .background(AppColors.MAIN_COLOR)
     ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.AccountBox,
-                contentDescription = "label",
-                modifier = Modifier.size(128.dp),
-                tint = AppColors.white
-            )
-
-            Text(
-                text = "대리위임\n대기 중 입니다.",
-                fontSize = 30.sp,
-                color = AppColors.white,
-                fontWeight = FontWeight.ExtraBold,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = REGULAR_ELEMENT_PADDING)
-                    .padding(top = REGULAR_ELEMENT_PADDING * 10),
-                textAlign = TextAlign.Start
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-            Text(
-                text = "잠시만 기다려 주십시오",
-                fontSize = 15.sp,
-                color = AppColors.white,
-                fontWeight = FontWeight.ExtraBold,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = REGULAR_ELEMENT_PADDING),
-                textAlign = TextAlign.Start
-            )
+        Icon(
+            imageVector = Icons.Outlined.AccountBox,
+            contentDescription = "label",
+            modifier = Modifier.size(128.dp),
+            tint = AppColors.WHITE
+        )
+        Column(Modifier.padding(start = REGULAR_ELEMENT_PADDING)) {
+            VerticalSpacer(REGULAR_ELEMENT_PADDING * 10)
+            WrappedText("대리위임\n대기 중 입니다.", 30.sp, AppColors.WHITE, FontWeight.ExtraBold)
+            VerticalSpacer(16.dp)
+            WrappedText("잠시만 기다려 주십시오", 15.sp, AppColors.WHITE, FontWeight.ExtraBold)
         }
     }
 }
 
 @Composable
 private fun RealtorWaitScreenWithContents(
-    snapshot: DealerData.RecruitmentData,
-    navigator: (String) -> Unit
+    snapshot: DealerData.RecruitmentData, navigator: (String) -> Unit
 ) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppColors.colorMain),
+            .background(AppColors.MAIN_COLOR),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -168,7 +147,7 @@ private fun RealtorWaitScreenWithContents(
             Text(
                 text = "대리위임\n신청이 왔습니다.",
                 fontSize = 30.sp,
-                color = AppColors.white,
+                color = AppColors.WHITE,
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -180,7 +159,7 @@ private fun RealtorWaitScreenWithContents(
             Text(
                 text = "잠시만 기다려 주십시오",
                 fontSize = 15.sp,
-                color = AppColors.white,
+                color = AppColors.WHITE,
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -195,9 +174,7 @@ private fun RealtorWaitScreenWithContents(
 @Composable
 @Preview
 fun RealtorWaitScreenInternalPreview() {
-    RealtorWaitScreenInternal(
-        navigator = {}
-    )
+    RealtorWaitScreenInternal(navigator = {})
 }
 
 @Composable
