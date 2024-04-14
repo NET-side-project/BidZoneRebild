@@ -1,14 +1,20 @@
 package kr.easw.estrader.activity.user
 
+import android.app.Activity
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -20,92 +26,111 @@ import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.activity.user.component.TitleBarComponent
 import kr.easw.estrader.activity.user.component.TitleFooterComponent
 import kr.easw.estrader.data.AppColors
+import kr.easw.estrader.util.toastShort
+
 
 @Composable
 @Preview
 fun MainPanelInternal(navigator: (String) -> Unit = {}) {
     val host = rememberNavController()
     val currentRoute by host.currentBackStackEntryAsState()
-    Box {
-        Column(
-            verticalArrangement = Arrangement.SpaceBetween, modifier = Modifier
-                .fillMaxSize()
-                .background(AppColors.WHITE)
-        ) {
+    val context = LocalContext.current
+    var requireHeaderFooter by remember { mutableStateOf(true) }
+    var lastBackPressedTime by remember { mutableLongStateOf(-1L) }
+    BackHandler {
+        if (System.currentTimeMillis() - lastBackPressedTime > 2000) {
+            lastBackPressedTime = System.currentTimeMillis()
+            context.toastShort("뒤로 가기 버튼을 한번 더 누르면 종료됩니다.")
+            return@BackHandler
+        }
+        (context as? Activity)?.finishAndRemoveTask()
+    }
+    Column(
+        verticalArrangement = Arrangement.SpaceBetween, modifier = Modifier
+            .fillMaxSize()
+            .background(AppColors.WHITE)
+    ) {
+        if (requireHeaderFooter)
             EstraderScreen.Component.TitleBarComponent()
 
-            NavHost(
-                navController = host,
-                startDestination = "home",
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-            ) {
-                composable("home") {
-                    EstraderScreen.UserHomeScreen {
-                        host.navigate(it)
-                    }
-                }
-                composable("list") {
-                    EstraderScreen.UserListScreen {
-                        host.navigate(it)
-                    }
-
-                }
-                composable("map") {
-                    EstraderScreen.UserMapScreen {
-                        host.navigate(it)
-                    }
-                }
-                composable("profile") {
-
-                }
-                composable(
-                    "itemDetail/{itemId}",
-                    arguments = listOf(navArgument("itemId") { type = NavType.LongType })
-                ) {
-                    EstraderScreen.ItemDetailScreen(itemId = it.arguments!!.getLong("itemId")) {
-                        host.navigate(it)
-                    }
-                }
-                composable(
-                    "suggestPrice/{itemId}",
-                    arguments = listOf(navArgument("itemId") { type = NavType.LongType })
-                ) {
-                    EstraderScreen.UserPriceInputScreen(itemId = it.arguments!!.getLong("itemId")) {
-                        host.navigate(it)
-                    }
-                }
-                composable("await") {
-                    EstraderScreen.UserAwaitScreen {
-                        host.navigate(it)
-                    }
-                }
-                composable("match") {
-                    EstraderScreen.UserMatchScreen {
-                        host.navigate(it)
-                    }
-                }
-                composable("recruitmentResult/{recruitmentId}") {
-                    EstraderScreen.UserSelectScreen(recruitmentId = it.arguments!!.getLong("recruitmentId")) {
-                        host.navigate(it)
-                    }
-                }
-                composable("network_error") {
-                    // TODO
-                }
-                composable("title") {
-                    navigator("title")
-                }
-                composable(
-                    "userSelect/{recruitmentId}",
-                    arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
-                ) {
-                    EstraderScreen.UserSelectScreen(it.arguments!!.getLong("recruitmentId")) {
-                        host.navigate(it)
-                    }
+        NavHost(
+            navController = host,
+            startDestination = "home",
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+        ) {
+            composable("home") {
+                EstraderScreen.UserHomeScreen { route, header ->
+                    requireHeaderFooter = header
+                    host.navigate(route)
                 }
             }
+            composable("list") {
+                EstraderScreen.UserListScreen { route, header ->
+                    requireHeaderFooter = header
+                    host.navigate(route)
+                }
+
+            }
+            composable("map") {
+                EstraderScreen.UserMapScreen { route, header ->
+                    requireHeaderFooter = header
+                    host.navigate(route)
+                }
+            }
+            composable("profile") {
+
+            }
+            composable(
+                "itemDetail/{itemId}",
+                arguments = listOf(navArgument("itemId") { type = NavType.LongType })
+            ) {
+                EstraderScreen.ItemDetailScreen(itemId = it.arguments!!.getLong("itemId")) { route, header ->
+                    requireHeaderFooter = header
+                    host.navigate(route)
+                }
+            }
+            composable(
+                "suggestPrice/{itemId}",
+                arguments = listOf(navArgument("itemId") { type = NavType.LongType })
+            ) {
+                EstraderScreen.UserPriceInputScreen(itemId = it.arguments!!.getLong("itemId")) {
+                    host.navigate(it)
+                }
+            }
+            composable("await") {
+                EstraderScreen.UserAwaitScreen { route, header ->
+                    requireHeaderFooter = header
+                    host.navigate(route)
+                }
+            }
+            composable("match") {
+                EstraderScreen.UserMatchScreen {
+                    host.navigate(it)
+                }
+            }
+            composable("recruitmentResult/{recruitmentId}") {
+                EstraderScreen.UserSelectScreen(recruitmentId = it.arguments!!.getLong("recruitmentId")) {
+                    host.navigate(it)
+                }
+            }
+            composable("network_error") {
+                // TODO
+            }
+            composable("title") {
+                // TODO
+            }
+            composable(
+                "userSelect/{recruitmentId}",
+                arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
+            ) {
+                EstraderScreen.UserSelectScreen(it.arguments!!.getLong("recruitmentId")) {
+                    host.navigate(it)
+                }
+            }
+        }
+        if (requireHeaderFooter) {
             EstraderScreen.Component.TitleFooterComponent(destinationProvider = {
                 currentRoute?.destination?.route ?: ""
             }) {
