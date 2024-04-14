@@ -28,6 +28,7 @@ import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.AlignedColumn
 import kr.easw.estrader.util.HorizontalAlignedColumn
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
+import kr.easw.estrader.util.UserScreenNavigator
 import kr.easw.estrader.util.containerContents
 import kr.easw.estrader.util.toastShort
 
@@ -35,7 +36,7 @@ import kr.easw.estrader.util.toastShort
 @Composable
 @Preview
 fun UserPriceInputScreenInternal(
-    itemId: Long = 0L, navigator: (String) -> Unit = {}, model: EstraderViewModel = viewModel()
+    itemId: Long = 0L, navigator: UserScreenNavigator = {_, _ ->}, model: EstraderViewModel = viewModel()
 ) {
     val context = LocalContext.current
     AlignedColumn(modifier = Modifier.fillMaxSize()) {
@@ -68,13 +69,13 @@ fun UserPriceInputScreenInternal(
 }
 
 @Composable
-fun EstraderScreen.Companion.UserPriceInputScreen(itemId: Long, navigator: (String) -> Unit = {}) =
+fun EstraderScreen.Companion.UserPriceInputScreen(itemId: Long, navigator: UserScreenNavigator ) =
     UserPriceInputScreenInternal(itemId, navigator = navigator)
 
 private fun onRequestRecruitment(
     context: Context,
     model: EstraderViewModel,
-    navigator: (String) -> Unit,
+    navigator: UserScreenNavigator,
     itemId: Long,
     pricing: Long
 ) {
@@ -87,12 +88,12 @@ private fun onRequestRecruitment(
     }
 }
 
-private fun handleNetworkResult(context: Context, navigator: (String) -> Unit, isSuccess: Boolean) {
+private fun handleNetworkResult(context: Context, navigator: UserScreenNavigator, isSuccess: Boolean) {
     println("UserPriceInputScreenInternal: $isSuccess")
     if (isSuccess) {
-        navigator("await")
+        navigator("await", false)
     } else {
         context.toastShort("입찰 신청에 실패했습니다.")
-        navigator("home")
+        navigator("home", true)
     }
 }

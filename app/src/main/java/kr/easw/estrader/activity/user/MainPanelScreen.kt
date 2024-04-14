@@ -95,8 +95,9 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                 "suggestPrice/{itemId}",
                 arguments = listOf(navArgument("itemId") { type = NavType.LongType })
             ) {
-                EstraderScreen.UserPriceInputScreen(itemId = it.arguments!!.getLong("itemId")) {
-                    host.navigate(it)
+                EstraderScreen.UserPriceInputScreen(itemId = it.arguments!!.getLong("itemId"))  { route, header ->
+                    requireHeaderFooter = header
+                    host.navigate(route)
                 }
             }
             composable("await") {
