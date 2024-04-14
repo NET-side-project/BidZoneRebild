@@ -42,7 +42,6 @@ import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
 import java.text.DecimalFormat
 
 
-
 private val format = DecimalFormat("#,###원")
 
 @Composable
@@ -52,7 +51,9 @@ fun RealtorWaitScreenInternal(
 ) {
     val context = LocalContext.current
     val dataReceived by viewModel.dealerData.acquireLastData(context).observeAsState()
+
     val snapshot = dataReceived
+
     if (snapshot != null) {
         RealtorWaitScreenWithContents(snapshot, navigator)
     } else {
@@ -62,46 +63,42 @@ fun RealtorWaitScreenInternal(
 
 @Composable
 private fun RealtorWaitScreenPlaceholder() {
-    Box(
+    Column(
         modifier = Modifier
             .fillMaxSize()
             .background(AppColors.colorMain),
-        contentAlignment = Alignment.Center
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
     ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.AccountBox,
-                contentDescription = "label",
-                modifier = Modifier.size(128.dp),
-                tint = AppColors.white
-            )
+        Icon(
+            imageVector = Icons.Outlined.AccountBox,
+            contentDescription = "label",
+            modifier = Modifier.size(128.dp),
+            tint = AppColors.white
+        )
 
-            Text(
-                text = "대리위임\n대기 중 입니다.",
-                fontSize = 30.sp,
-                color = AppColors.white,
-                fontWeight = FontWeight.ExtraBold,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = REGULAR_ELEMENT_PADDING)
-                    .padding(top = REGULAR_ELEMENT_PADDING * 10),
-                textAlign = TextAlign.Start
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-            Text(
-                text = "잠시만 기다려 주십시오",
-                fontSize = 15.sp,
-                color = AppColors.white,
-                fontWeight = FontWeight.ExtraBold,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = REGULAR_ELEMENT_PADDING),
-                textAlign = TextAlign.Start
-            )
-        }
+        Text(
+            text = "대리위임\n대기 중 입니다.",
+            fontSize = 30.sp,
+            color = AppColors.white,
+            fontWeight = FontWeight.ExtraBold,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = REGULAR_ELEMENT_PADDING)
+                .padding(top = REGULAR_ELEMENT_PADDING * 10),
+            textAlign = TextAlign.Start
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(
+            text = "잠시만 기다려 주십시오",
+            fontSize = 15.sp,
+            color = AppColors.white,
+            fontWeight = FontWeight.ExtraBold,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = REGULAR_ELEMENT_PADDING),
+            textAlign = TextAlign.Start
+        )
     }
 }
 
