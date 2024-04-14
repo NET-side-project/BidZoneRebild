@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import arrow.core.left
 import arrow.core.right
 import io.ktor.http.HttpMethod
+import kr.easw.estrader.common.requests.CompleteContractRequest
 import kr.easw.estrader.common.requests.CreateRecruitmentRequest
 import kr.easw.estrader.common.requests.EstateFetchRequest
 import kr.easw.estrader.common.requests.EstateListFetchRequest
@@ -53,14 +54,14 @@ class ItemDataRequester(
     }
 
     fun requestRecruitmentData(
-        context: Context, recruitmentId: Long, onComplete: (WrappedRequesterResponse) -> Unit = {}
+        context: Context, recruitmentId: Long, onComplete: (WrappedNetworkResult<RecruitmentDataResponse>) -> Unit = {}
     ) {
         estateData.postValue(emptyMap())
         viewModel.runAtIo {
             requester.request(
                 context,
                 HttpMethod.Get,
-                "/recruitments/data/${recruitmentId}",
+                "/api/v1/user/recruitments/data/${recruitmentId}",
                 RecruitmentDataRequest,
                 viewModel.authenticator
             ).onLeft {
@@ -72,7 +73,7 @@ class ItemDataRequester(
             }.onRight { response ->
                 viewModel.runAtUI {
                     recruitmentData.postValue(response.detail)
-                    onComplete(this.right())
+                    onComplete(response.right())
                 }
             }
         }
@@ -137,6 +138,28 @@ class ItemDataRequester(
                 viewModel.runAtUI { unit(response.result.right()) }
             }
         }
+    }
+
+    fun requestContractComplete(
+        context: Context,
+        recruitmentId: Long,
+        applicantId: Long,
+        unit: (WrappedNetworkResult<Boolean>) -> Unit
+    ) {
+        viewModel.runAtIo {
+            viewModel.requester.request(
+                context,
+                HttpMethod.Post,
+                "/api/v1/user/complete",
+                CompleteContractRequest(recruitmentId, applicantId),
+                viewModel.authenticator
+            ).onLeft {
+                viewModel.runAtUI { unit(it.wrapHttpStatus().left()) }
+            }.onRight { response ->
+                viewModel.runAtUI { unit(response.result.right()) }
+            }
+        }
 
     }
+
 }
