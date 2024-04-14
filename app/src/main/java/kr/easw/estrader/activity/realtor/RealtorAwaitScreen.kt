@@ -53,10 +53,13 @@ fun RealtorWaitScreenInternal(
 ) {
     val context = LocalContext.current
     val dataReceived by viewModel.dealerData.acquireLastData(context).observeAsState()
-
+    val contractReceived by viewModel.contractData.acquireLastData(context).observeAsState()
     val snapshot = dataReceived
+    val contract = contractReceived
 
-    if (snapshot != null) {
+    if (contract != null) {
+        navigator("realtorPdf")
+    } else if (snapshot != null) {
         RealtorWaitScreenWithContents(snapshot, navigator)
     } else {
         RealtorWaitScreenPlaceholder()
