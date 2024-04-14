@@ -6,4 +6,8 @@ class EstraderScreen {
     class Component {
         companion object
     }
+
+    class Animation {
+        companion object
+    }
 }

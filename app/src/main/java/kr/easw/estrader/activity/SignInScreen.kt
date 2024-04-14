@@ -152,12 +152,7 @@ private fun SignInButton(
     Button(
         onClick = {
             processLogin(
-                context,
-                model,
-                navigator,
-                loadingState,
-                idState.value,
-                pwState.value
+                context, model, navigator, loadingState, idState.value, pwState.value
             )
         },
         enabled = !isLoading,
@@ -176,18 +171,14 @@ private fun LoginButtonBox(isLoading: Boolean) {
     Box(Modifier.containerContents()) {
         Box {
             WrappedText(
-                Modifier.containerContents(),
-                "로그인",
-                14.sp,
-                Color.White,
-                align = TextAlign.Center
+                Modifier.containerContents(), "로그인", 14.sp, Color.White, align = TextAlign.Center
             )
         }
         if (isLoading) {
             Box(
                 Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd
             ) {
-                SpinningLoadingBar(Modifier.size(24.dp), Color.White)
+                EstraderScreen.Animation.SpinningLoadingBar(Modifier.size(24.dp), Color.White)
             }
         }
     }

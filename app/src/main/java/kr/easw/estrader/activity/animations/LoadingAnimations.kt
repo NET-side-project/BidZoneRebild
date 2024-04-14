@@ -21,11 +21,12 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import kr.easw.estrader.activity.EstraderScreen
 
 
 @Composable
 @Preview
-fun SpinningProgressBar(modifier: Modifier = Modifier) {
+fun EstraderScreen.Animation.Companion.SpinningProgressBar(modifier: Modifier = Modifier) {
     val count = 12
 
     val infiniteTransition = rememberInfiniteTransition()
@@ -73,7 +74,7 @@ fun SpinningProgressBar(modifier: Modifier = Modifier) {
 
 @Composable
 @Preview
-fun SpinningLoadingBar(modifier: Modifier = Modifier, color: Color = Color.Black) {
+fun EstraderScreen.Animation.Companion.SpinningLoadingBar(modifier: Modifier = Modifier, color: Color = Color.Black) {
     val transition = rememberInfiniteTransition(label = "")
     val angle by transition.animateFloat(
         initialValue = 110f, targetValue = 470f, animationSpec = infiniteRepeatable(
@@ -98,7 +99,7 @@ fun SpinningLoadingBar(modifier: Modifier = Modifier, color: Color = Color.Black
 
 @Composable
 @Preview
-fun PingingLoadingIcon(
+fun EstraderScreen.Animation.Companion.PingingLoadingIcon(
     modifier: Modifier = Modifier,
     color: Color = Color.Black,
     strokeWidth: Float = 6f,
