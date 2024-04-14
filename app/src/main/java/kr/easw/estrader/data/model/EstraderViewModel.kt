@@ -10,6 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import kr.easw.estrader.data.Authenticator
+import kr.easw.estrader.data.ContractStorage
 import kr.easw.estrader.data.DealerData
 import kr.easw.estrader.data.ItemDataRequester
 import kr.easw.estrader.data.RecruitmentStorage
@@ -28,6 +29,8 @@ class EstraderViewModel : ViewModel() {
     val data = ItemDataRequester(this, requester)
 
     val dealerData = DealerData()
+
+    val contractData = ContractStorage()
 
     val recruitmentData = RecruitmentStorage()
 
