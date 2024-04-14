@@ -46,12 +46,12 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
         (context as? Activity)?.finishAndRemoveTask()
     }
     Column(
-        verticalArrangement = Arrangement.SpaceBetween, modifier = Modifier
+        verticalArrangement = Arrangement.SpaceBetween,
+        modifier = Modifier
             .fillMaxSize()
             .background(AppColors.WHITE)
     ) {
-        if (requireHeaderFooter)
-            EstraderScreen.Component.TitleBarComponent()
+        if (requireHeaderFooter) EstraderScreen.Component.TitleBarComponent()
 
         NavHost(
             navController = host,
@@ -95,7 +95,7 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                 "suggestPrice/{itemId}",
                 arguments = listOf(navArgument("itemId") { type = NavType.LongType })
             ) {
-                EstraderScreen.UserPriceInputScreen(itemId = it.arguments!!.getLong("itemId"))  { route, header ->
+                EstraderScreen.UserPriceInputScreen(itemId = it.arguments!!.getLong("itemId")) { route, header ->
                     requireHeaderFooter = header
                     host.navigate(route)
                 }
@@ -106,7 +106,10 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                     host.navigate(route)
                 }
             }
-            composable("recruitmentResult/{recruitmentId}") {
+            composable(
+                "recruitmentResult/{recruitmentId}",
+                arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
+            ) {
                 EstraderScreen.UserSelectScreen(recruitmentId = it.arguments!!.getLong("recruitmentId")) { route, header ->
                     requireHeaderFooter = header
                     host.navigate(route)
@@ -122,7 +125,13 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                 "userSelect/{recruitmentId}",
                 arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
             ) {
-                EstraderScreen.UserSelectScreen(it.arguments!!.getLong("recruitmentId")) {route, header ->
+                EstraderScreen.UserSelectScreen(it.arguments!!.getLong("recruitmentId")) { route, header ->
+                    requireHeaderFooter = header
+                    host.navigate(route)
+                }
+            }
+            composable("contractComplete") {
+                EstraderScreen.UserDelegateDoneScreen { route, header ->
                     requireHeaderFooter = header
                     host.navigate(route)
                 }

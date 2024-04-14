@@ -122,17 +122,15 @@ fun SignInScreenInternal(navigator: (String) -> Unit = {}, model: EstraderViewMo
                                     Toast.makeText(context, "로그인에 실패하였습니다.", Toast.LENGTH_SHORT)
                                         .show()
                                 }.onRight {
+                                    runBlocking {
+                                        model.dealerData.eraseLastData(context)
+                                        model.recruitmentData.eraseLastData(context)
+                                        model.contractData.eraseLastData(context)
+                                    }
                                     if (it.isRealtor) {
-                                        runBlocking {
-                                            model.dealerData.eraseLastData(context)
-                                        }
                                         navigator("realtor_main")
                                     } else {
-                                        runBlocking {
-                                            model.recruitmentData.eraseLastData(context)
-                                        }
                                         navigator("main")
-
                                     }
                                 }
                             }

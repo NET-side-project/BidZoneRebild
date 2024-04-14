@@ -34,14 +34,7 @@ fun UserDelegateDoneScreenInternal(
     navigator: UserScreenNavigator = {_, _ ->},
     model: EstraderViewModel = viewModel()
 ) {
-    val context = LocalContext.current
-    val dataReceived by model.recruitmentData.acquireLastData(context).observeAsState()
-    if (dataReceived != null) {
-        println("Updating to screen page")
-        navigator("recruitmentResult/${dataReceived!!.id}", true)
-    } else {
-        UserDelegateDoneScreenLayout()
-    }
+    UserDelegateDoneScreenLayout()
 }
 
 @Composable

@@ -8,6 +8,7 @@ import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import kotlinx.coroutines.runBlocking
 import kr.easw.estrader.R
+import kr.easw.estrader.data.ContractStorage
 import kr.easw.estrader.data.DealerData
 import kr.easw.estrader.data.RecruitmentStorage
 
@@ -15,6 +16,9 @@ class FirebaseHandler : FirebaseMessagingService() {
     private val dealerData = DealerData()
 
     private val recruitmentStorage = RecruitmentStorage()
+
+    private val contractStorage = ContractStorage()
+
     override fun onMessageReceived(message: RemoteMessage) {
         super.onMessageReceived(message)
         println("Message received")
@@ -61,6 +65,17 @@ class FirebaseHandler : FirebaseMessagingService() {
                         )
                     }
                     println("Incoming join request")
+                }
+
+                "contract" -> {
+                    runBlocking {
+                        contractStorage.update(
+                            this@FirebaseHandler, ContractStorage.ContractData(
+                                message.data["contract_id"]!!.toLong(),
+                            )
+                        )
+                    }
+                    println("Incoming contract request")
                 }
             }
         }
