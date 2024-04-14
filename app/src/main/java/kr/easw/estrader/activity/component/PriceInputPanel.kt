@@ -45,7 +45,7 @@ private val DIGITS = listOf(
 
 @Composable
 @Preview
-fun PriceInputPanel(priceState: MutableState<Long> = mutableLongStateOf(0L)) {
+fun PriceInputPanelInternal(priceState: MutableState<Long> = mutableLongStateOf(0L)) {
     val context = LocalContext.current
     val price by priceState
     HorizontalAlignedColumn(Modifier.containerContents()) {
@@ -160,5 +160,5 @@ private fun convertNumberToKorean(number: Long): String {
 
 @Composable
 fun EstraderScreen.Component.Companion.PriceInputPanel(priceState: MutableState<Long>) {
-    PriceInputPanel(priceState)
+    PriceInputPanelInternal(priceState)
 }
