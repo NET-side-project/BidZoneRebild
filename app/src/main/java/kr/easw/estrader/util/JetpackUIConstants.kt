@@ -1,6 +1,9 @@
 package kr.easw.estrader.util
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -8,13 +11,18 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import java.text.DecimalFormat
 
 val REGULAR_ELEMENT_PADDING = 20.dp
@@ -48,6 +56,59 @@ fun Modifier.containerScrollable(): Modifier {
 fun Modifier.containerScrollable(background: Color): Modifier {
     return containerScrollable().background(background)
 }
+
+@Composable
+fun WrappedText(text: String, size: TextUnit = 20.sp, color: Color = Color.Black) {
+    WrappedText(Modifier, text, size, color)
+}
+
+@Composable
+fun WrappedText(modifier: Modifier, text: String, size: TextUnit = 20.sp, color: Color = Color.Black) {
+    Text(text = text, fontSize = size, modifier = modifier.wrapContentSize(), color = color)
+}
+
+@Composable
+fun Modifier.containerContents(): Modifier {
+    return fillMaxWidth().wrapContentHeight()
+}
+
+@Composable
+fun HorizontalAlignedColumn(
+    modifier: Modifier = Modifier,
+    contents: @Composable ColumnScope.() -> Unit
+) {
+    Column(
+        modifier = modifier,
+        content = contents,
+        horizontalAlignment = Alignment.CenterHorizontally
+    )
+}
+
+@Composable
+fun VerticalAlignedColumn(
+    modifier: Modifier = Modifier,
+    contents: @Composable ColumnScope.() -> Unit
+) {
+    Column(
+        modifier = modifier,
+        content = contents,
+        verticalArrangement = Arrangement.Center
+    )
+}
+
+@Composable
+fun AlignedColumn(
+    modifier: Modifier = Modifier,
+    contents: @Composable ColumnScope.() -> Unit
+) {
+    Column(
+        modifier = modifier,
+        content = contents,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    )
+}
+
 
 @Composable
 fun VerticalSpacer(
