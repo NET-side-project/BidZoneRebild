@@ -136,6 +136,18 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                     host.navigate(route)
                 }
             }
+            composable("contractComplete") {
+                EstraderScreen.UserDelegateDoneScreen { route, header ->
+                    requireHeaderFooter = header
+                    host.navigate(route)
+                }
+            }
+            composable("confirmScreen") {
+                EstraderScreen.UserConfirmScreen { route, header ->
+                    requireHeaderFooter = header
+                    host.navigate(route)
+                }
+            }
         }
         if (requireHeaderFooter) {
             EstraderScreen.Component.TitleFooterComponent(destinationProvider = {
