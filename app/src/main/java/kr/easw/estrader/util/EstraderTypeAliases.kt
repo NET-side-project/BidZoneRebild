@@ -11,3 +11,4 @@ typealias WrappedRequesterResponse = WrappedNetworkResult<ItemDataRequester>
 typealias EstateResponse = WrappedNetworkResult<EstateListFetchResponse.SimpleEstateData>
 typealias DetailedEstateResponse = WrappedNetworkResult<EstateFetchResponse.DetailedEstateData>
 typealias UserScreenNavigator = (String, Boolean) -> Unit
+typealias LoadingPanelToggle = (Boolean) -> Unit
