@@ -89,6 +89,21 @@ fun WrappedText(
     )
 }
 
+@Composable
+fun CenteredText(
+    text: String,
+    size: TextUnit = 20.sp,
+    color: Color = Color.Black,
+    weight: FontWeight = FontWeight.Normal
+) {
+    WrappedText(
+        text = text,
+        size = size,
+        color = color,
+        weight = weight,
+        align = TextAlign.Center
+    )
+}
 
 @Composable
 fun Modifier.containerContents(): Modifier {
