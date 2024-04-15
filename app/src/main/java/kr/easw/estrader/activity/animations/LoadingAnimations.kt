@@ -116,13 +116,13 @@ fun EstraderScreen.Animation.Companion.PingingLoadingIcon(
     Canvas(modifier) {
         if (progress < maxValue / 2) {
             drawCircle(
-                color = Color.Black.copy(alpha = progress / maxValue),
+                color = color.copy(alpha = progress / maxValue),
                 radius = (size.width / 2) * (progress / maxValue),
                 style = Stroke(width = strokeWidth)
             )
         } else {
             drawCircle(
-                color = Color.Black.copy(alpha = (maxValue - progress) / maxValue),
+                color = color.copy(alpha = (maxValue - progress) / maxValue),
                 radius = (size.width / 2) * (progress / maxValue),
                 style = Stroke(width = strokeWidth)
             )
