@@ -19,9 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -38,6 +35,7 @@ import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.common.requests.EstateListFetchResponse
 import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
+import kr.easw.estrader.util.LoadingPanelToggle
 import kr.easw.estrader.util.PRICE_FORMAT
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
 import kr.easw.estrader.util.UserScreenNavigator
@@ -48,13 +46,11 @@ import kr.easw.estrader.util.containerScrollable
 @Composable
 @Preview
 fun UserListScreenInternal(
-    navigator: UserScreenNavigator = { _, _ -> }, viewModel: EstraderViewModel = viewModel()
+    navigator: UserScreenNavigator = { _, _ -> }, loadingScreen: LoadingPanelToggle = {}, viewModel: EstraderViewModel = viewModel()
 ) {
-
     val context = LocalContext.current
-    var isLoading by remember { mutableStateOf(true) }
     LaunchedEffect(Unit) {
-        isLoading = true
+        loadingScreen(true)
         viewModel.data.requestItemData(context) { result ->
             result.onLeft {
                 when (it) {
@@ -76,7 +72,7 @@ fun UserListScreenInternal(
                 }
 
             }
-            isLoading = false
+            loadingScreen(false)
         }
     }
 
@@ -166,5 +162,5 @@ private fun RowScope.UserListScreenItemRowDescription(item: EstateListFetchRespo
 }
 
 @Composable
-fun EstraderScreen.Companion.UserListScreen(navigator: UserScreenNavigator) =
-    UserListScreenInternal(navigator)
+fun EstraderScreen.Companion.UserListScreen(navigator: UserScreenNavigator, loadingScreen: LoadingPanelToggle) =
+    UserListScreenInternal(navigator, loadingScreen)
