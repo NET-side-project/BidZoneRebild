@@ -2,12 +2,19 @@ package kr.easw.estrader.activity.user
 
 import android.app.Activity
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -16,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.zIndex
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -24,19 +32,21 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import kr.easw.estrader.activity.ErrorScreen
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.activity.component.SimpleLoadingPanel
 import kr.easw.estrader.activity.user.component.TitleBarComponent
 import kr.easw.estrader.activity.user.component.TitleFooterComponent
 import kr.easw.estrader.data.AppColors
+import kr.easw.estrader.util.LoadingPanelToggle
+import kr.easw.estrader.util.UserScreenNavigator
 import kr.easw.estrader.util.toastShort
 
 
 @Composable
 @Preview
 fun MainPanelInternal(navigator: (String) -> Unit = {}) {
-    val host = rememberNavController()
-    val currentRoute by host.currentBackStackEntryAsState()
     val context = LocalContext.current
-    var requireHeaderFooter by remember { mutableStateOf(true) }
+
+    val isLoading = remember { mutableStateOf(false) }
     var lastBackPressedTime by remember { mutableLongStateOf(-1L) }
     BackHandler {
         if (System.currentTimeMillis() - lastBackPressedTime > 2000) {
@@ -46,6 +56,38 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
         }
         (context as? Activity)?.finishAndRemoveTask()
     }
+
+    Box(Modifier.fillMaxSize()) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .zIndex(1f)
+        ) {
+            AnimatedVisibility(
+                visible = isLoading.value,
+                enter = fadeIn(animationSpec = tween(500, easing = LinearEasing)),
+                exit = fadeOut(animationSpec = tween(500, easing = LinearEasing))
+            ) {
+                EstraderScreen.Component.SimpleLoadingPanel(true)
+            }
+        }
+        Box {
+            MainPanelContent(isLoading)
+        }
+    }
+}
+
+@Composable
+private fun MainPanelContent(loadingState: MutableState<Boolean>) {
+    var loading by loadingState
+    val host = rememberNavController()
+    val currentRoute by host.currentBackStackEntryAsState()
+    var requireHeaderFooter by remember { mutableStateOf(true) }
+    val router: UserScreenNavigator = { route, header ->
+        requireHeaderFooter = header
+        host.navigate(route)
+    }
+    val loadingScreenToggle: LoadingPanelToggle = { loading = !loading }
     Column(
         verticalArrangement = Arrangement.SpaceBetween,
         modifier = Modifier
@@ -53,7 +95,6 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
             .background(AppColors.WHITE)
     ) {
         if (requireHeaderFooter) EstraderScreen.Component.TitleBarComponent()
-
         NavHost(
             navController = host,
             startDestination = "home",
@@ -62,44 +103,33 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                 .weight(1f)
         ) {
             composable("home") {
-                EstraderScreen.UserHomeScreen { route, header ->
-                    requireHeaderFooter = header
-                    host.navigate(route)
-                }
+                EstraderScreen.UserHomeScreen(router)
             }
             composable("list") {
-                EstraderScreen.UserListScreen { route, header ->
-                    requireHeaderFooter = header
-                    host.navigate(route)
-                }
+                EstraderScreen.UserListScreen(router, loadingScreenToggle)
 
             }
             composable("map") {
-                EstraderScreen.UserMapScreen { route, header ->
-                    requireHeaderFooter = header
-                    host.navigate(route)
-                }
+                EstraderScreen.UserMapScreen(router)
             }
             composable("profile") {
 
             }
+
             composable(
                 "itemDetail/{itemId}",
                 arguments = listOf(navArgument("itemId") { type = NavType.LongType })
             ) {
-                EstraderScreen.ItemDetailScreen(itemId = it.arguments!!.getLong("itemId")) { route, header ->
-                    requireHeaderFooter = header
-                    host.navigate(route)
-                }
+                EstraderScreen.ItemDetailScreen(itemId = it.arguments!!.getLong("itemId"), router)
             }
             composable(
                 "suggestPrice/{itemId}",
                 arguments = listOf(navArgument("itemId") { type = NavType.LongType })
             ) {
-                EstraderScreen.UserPriceInputScreen(itemId = it.arguments!!.getLong("itemId")) { route, header ->
-                    requireHeaderFooter = header
-                    host.navigate(route)
-                }
+                EstraderScreen.UserPriceInputScreen(
+                    itemId = it.arguments!!.getLong("itemId"),
+                    router
+                )
             }
             composable("await") {
                 EstraderScreen.UserAwaitScreen { route, header ->
@@ -111,10 +141,10 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                 "recruitmentResult/{recruitmentId}",
                 arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
             ) {
-                EstraderScreen.UserSelectScreen(recruitmentId = it.arguments!!.getLong("recruitmentId")) { route, header ->
-                    requireHeaderFooter = header
-                    host.navigate(route)
-                }
+                EstraderScreen.UserSelectScreen(
+                    recruitmentId = it.arguments!!.getLong("recruitmentId"),
+                    router
+                )
             }
             composable("network_error") {
                 ErrorScreen(host)
@@ -126,16 +156,13 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                 "userSelect/{recruitmentId}",
                 arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
             ) {
-                EstraderScreen.UserSelectScreen(it.arguments!!.getLong("recruitmentId")) { route, header ->
-                    requireHeaderFooter = header
-                    host.navigate(route)
-                }
+                EstraderScreen.UserSelectScreen(it.arguments!!.getLong("recruitmentId"), router)
             }
             composable("contractComplete") {
-                EstraderScreen.UserDelegateDoneScreen { route, header ->
-                    requireHeaderFooter = header
-                    host.navigate(route)
-                }
+                EstraderScreen.UserDelegateDoneScreen(router)
+            }
+            composable("contractFailed") {
+                EstraderScreen.UserDelegateFailedScreen(router)
             }
             composable("contractComplete") {
                 EstraderScreen.UserDelegateDoneScreen { route, header ->

@@ -20,6 +20,7 @@ import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
@@ -34,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
+import kotlinx.coroutines.delay
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.DealerData
@@ -63,6 +65,12 @@ fun RealtorWaitScreenInternal(
         RealtorWaitScreenWithContents(snapshot, navigator)
     } else {
         RealtorWaitScreenPlaceholder()
+    }
+    LaunchedEffect(Unit) {
+        while (true) {
+            viewModel.data.heartBeat(context)
+            delay(3000L)
+        }
     }
 }
 

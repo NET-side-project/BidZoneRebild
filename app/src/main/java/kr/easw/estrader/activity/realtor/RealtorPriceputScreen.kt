@@ -18,6 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.runBlocking
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.activity.component.PriceInputPanel
 import kr.easw.estrader.data.AppColors
@@ -78,6 +79,9 @@ private fun applyToRecruitment(
             context.toastShort("입찰에 실패했습니다.")
             navigator("realtorAwait")
         }.onRight {
+            runBlocking {
+                model.recruitmentData.eraseLastData(context)
+            }
             context.toastShort("입찰에 참여하였습니다.\n제안자가 수락하는 대로, 알림이 도착합니다.")
             navigator("realtorAwait")
         }
