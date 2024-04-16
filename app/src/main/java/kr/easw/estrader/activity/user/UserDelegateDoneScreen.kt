@@ -2,14 +2,19 @@ package kr.easw.estrader.activity.user
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -26,6 +31,7 @@ import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
 import kr.easw.estrader.util.UserScreenNavigator
 import kr.easw.estrader.util.VerticalSpacer
 import kr.easw.estrader.util.WrappedText
+import kr.easw.estrader.util.containerContents
 
 
 @Composable
@@ -34,11 +40,11 @@ fun UserDelegateDoneScreenInternal(
     navigator: UserScreenNavigator = {_, _ ->},
     model: EstraderViewModel = viewModel()
 ) {
-    UserDelegateDoneScreenLayout()
+    UserDelegateDoneScreenLayout(navigator)
 }
 
 @Composable
-private fun UserDelegateDoneScreenLayout() {
+private fun UserDelegateDoneScreenLayout( navigator: UserScreenNavigator = {_, _ ->}) {
     AlignedColumn(
         Modifier
             .fillMaxSize()
@@ -55,6 +61,13 @@ private fun UserDelegateDoneScreenLayout() {
         FilledRow {
             HorizontalSpacer(REGULAR_ELEMENT_PADDING)
             WrappedText("대리위임이 \n완료 되었습니다!", 30.sp, AppColors.WHITE, FontWeight.ExtraBold)
+        }
+        VerticalSpacer(REGULAR_ELEMENT_PADDING * 2)
+
+        Button(modifier = Modifier.containerContents().padding(horizontal = 30.dp), colors = ButtonDefaults.buttonColors(
+            AppColors.MAIN_COLOR_BUTTON
+        ), shape = RoundedCornerShape(10.dp), onClick = { navigator("home", true) }) {
+            WrappedText("돌아가기", 20.sp, Color.White, weight = FontWeight.ExtraBold)
         }
     }
 }
