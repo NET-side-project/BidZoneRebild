@@ -11,6 +11,7 @@ import kr.easw.estrader.common.requests.EstateFetchRequest
 import kr.easw.estrader.common.requests.EstateListFetchRequest
 import kr.easw.estrader.common.requests.EstateListFetchResponse
 import kr.easw.estrader.common.requests.JoinRecruitmentRequest
+import kr.easw.estrader.common.requests.MemberHeartbeatRequest
 import kr.easw.estrader.common.requests.RecruitmentDataRequest
 import kr.easw.estrader.common.requests.RecruitmentDataResponse
 import kr.easw.estrader.data.model.EstraderViewModel
@@ -159,7 +160,18 @@ class ItemDataRequester(
                 viewModel.runAtUI { unit(response.result.right()) }
             }
         }
+    }
 
+    fun heartBeat(context: Context) {
+        viewModel.runAtIo {
+            viewModel.requester.request(
+                context,
+                HttpMethod.Post,
+                "/api/v1/dealer/heartbeat",
+                MemberHeartbeatRequest,
+                viewModel.authenticator
+            )
+        }
     }
 
 }
