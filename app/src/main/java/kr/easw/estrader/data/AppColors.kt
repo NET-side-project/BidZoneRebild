@@ -14,4 +14,5 @@ object AppColors {
     val BUTTON_BORDER = Color(0xFFE2E2E2)
     val CARD_VIEW_BACKGROUND = Color(0xFFF8F9FA)
     val LINE_COLOR = Color(0xFFCED4DA)
+    val BUTTON_BACKGROUND_1 = Color(0xFFF3F4F6)
 }
