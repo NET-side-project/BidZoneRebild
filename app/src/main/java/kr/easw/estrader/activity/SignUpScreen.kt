@@ -1,5 +1,6 @@
 package kr.easw.estrader.activity
 
+import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandIn
 import androidx.compose.animation.slideInHorizontally
@@ -44,6 +45,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import kr.easw.estrader.activity.realtor.RealtorMainPanelActivity
+import kr.easw.estrader.activity.user.UserMainActivity
 import kr.easw.estrader.common.requests.RegisterRequest
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
@@ -250,7 +253,21 @@ fun SignUpInternalPhase1(
                                             violations = listOf("로그인 중 오류가 발생하였습니다.")
                                             isLoading = false
                                         }.onRight {
-                                            navigator("main")
+                                            if (it.isRealtor) {
+                                                context.startActivity(
+                                                    Intent(
+                                                        context,
+                                                        RealtorMainPanelActivity::class.java
+                                                    )
+                                                )
+                                            } else {
+                                                context.startActivity(
+                                                    Intent(
+                                                        context,
+                                                        UserMainActivity::class.java
+                                                    )
+                                                )
+                                            }
                                         }
                                     }
                                 }

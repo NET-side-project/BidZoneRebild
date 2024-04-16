@@ -1,6 +1,7 @@
 package kr.easw.estrader.activity
 
 import android.content.Context
+import android.content.Intent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -46,6 +47,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.runBlocking
 import kr.easw.estrader.R
 import kr.easw.estrader.activity.animations.SpinningLoadingBar
+import kr.easw.estrader.activity.realtor.RealtorMainPanelActivity
+import kr.easw.estrader.activity.user.UserMainActivity
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.HorizontalAlignedColumn
@@ -222,9 +225,9 @@ private fun processLogin(
                 model.contractData.eraseLastData(context)
             }
             if (result.isRealtor) {
-                navigator("realtor_main")
+                context.startActivity(Intent(context, RealtorMainPanelActivity::class.java))
             } else {
-                navigator("main")
+                context.startActivity(Intent(context, UserMainActivity::class.java))
             }
         }
     }
