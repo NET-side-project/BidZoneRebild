@@ -22,6 +22,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import kr.easw.estrader.activity.ErrorScreen
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.activity.user.component.TitleBarComponent
 import kr.easw.estrader.activity.user.component.TitleFooterComponent
@@ -116,7 +117,7 @@ fun MainPanelInternal(navigator: (String) -> Unit = {}) {
                 }
             }
             composable("network_error") {
-                // TODO
+                ErrorScreen(host)
             }
             composable("title") {
                 // TODO
