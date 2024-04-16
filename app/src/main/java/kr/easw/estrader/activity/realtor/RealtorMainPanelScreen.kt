@@ -12,6 +12,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import androidx.navigation.navDeepLink
 import kr.easw.estrader.activity.EstraderScreen
 
 @Composable
@@ -26,7 +27,11 @@ fun RealtorMainPanelScreen(navigator: (String) -> Unit = {}) {
                     .fillMaxWidth()
                     .weight(1f)
             ) {
-                composable("realtorAwait") {
+                composable("realtorAwait", deepLinks = listOf(
+                    navDeepLink {
+                        uriPattern = "estrader://realtorAwait"
+                    }
+                )) {
                     EstraderScreen.RealtorAwaitScreen {
                         host.navigate(it)
                     }
