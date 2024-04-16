@@ -57,7 +57,7 @@ fun UserAwaitScreenInternal(
             leftTime -= 1
         }
         if (count == 0) {
-            navigator("contractFailed", true)
+            navigator("contractFailed", false)
         } else {
             navigator("recruitmentResult/${dataReceived!!.id}", true)
         }
@@ -85,7 +85,7 @@ private fun UserAwaitScreenLayout(count: Int, leftTime: Int) {
         VerticalSpacer(16.dp)
         FilledRow {
             HorizontalSpacer(REGULAR_ELEMENT_PADDING)
-            WrappedText("${leftTime.asTime()}", 15.sp, AppColors.WHITE, FontWeight.ExtraBold)
+            WrappedText(leftTime.asTime(), 15.sp, AppColors.WHITE, FontWeight.ExtraBold)
         }
 
     }
