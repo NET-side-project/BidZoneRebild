@@ -30,6 +30,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import kr.easw.estrader.activity.ErrorScreen
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.activity.component.SimpleLoadingPanel
 import kr.easw.estrader.activity.user.component.TitleBarComponent
@@ -146,7 +147,7 @@ private fun MainPanelContent(loadingState: MutableState<Boolean>) {
                 )
             }
             composable("network_error") {
-                // TODO
+                ErrorScreen(host)
             }
             composable("title") {
                 // TODO
@@ -162,6 +163,18 @@ private fun MainPanelContent(loadingState: MutableState<Boolean>) {
             }
             composable("contractFailed") {
                 EstraderScreen.UserDelegateFailedScreen(router)
+            }
+            composable("contractComplete") {
+                EstraderScreen.UserDelegateDoneScreen { route, header ->
+                    requireHeaderFooter = header
+                    host.navigate(route)
+                }
+            }
+            composable("confirmScreen") {
+                EstraderScreen.UserConfirmScreen { route, header ->
+                    requireHeaderFooter = header
+                    host.navigate(route)
+                }
             }
         }
         if (requireHeaderFooter) {

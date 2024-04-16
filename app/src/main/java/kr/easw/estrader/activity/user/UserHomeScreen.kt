@@ -15,8 +15,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AccessAlarm
+import androidx.compose.material.icons.outlined.AssuredWorkload
 import androidx.compose.material.icons.outlined.AutoMode
 import androidx.compose.material.icons.outlined.CheckCircleOutline
+import androidx.compose.material.icons.outlined.ClosedCaptionDisabled
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.HorizontalDivider
@@ -70,33 +73,42 @@ fun UserHomeScreenInternal(navigator: UserScreenNavigator = { _, _ -> }) {
         VerticalSpacer(10.dp)
         IconNavigationComponent(navigator)
         VerticalSpacer(10.dp)
-        ManualRegionSelectionComponent()
+        ManualRegionSelectionComponent(context)
         VerticalSpacer(10.dp)
         FrequentlyAskedQuestionsComponent()
     }
 }
 
 @Composable
-private fun ManualRegionSelectionComponent() {
+private fun ManualRegionSelectionComponent(context: Context) {
     Column(modifier = Modifier.defaultColumn(background = Color.White)) {
         VerticalSpacer(REGULAR_ELEMENT_PADDING)
-        WrappedText("어느 지역을 찾으시나요?", 25.sp, weight = FontWeight.Bold)
+        WrappedText("테마 매물 보기", 25.sp, weight = FontWeight.Bold)
         AlignedRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(100.dp)
                 .clip(RoundedCornerShape(2.dp))
                 .padding(top = REGULAR_ELEMENT_PADDING)
-                .background(Color.LightGray),
+                .background(Color.White),
         ) {
-            WrappedText(
-                Modifier.fillMaxSize(),
-                "이 패널은 현재 구현중입니다",
-                20.sp,
-                Color.Black,
-                FontWeight.Bold,
-                TextAlign.Center
-            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                PressablePanelIconButton(image = Icons.Outlined.ClosedCaptionDisabled, text = "유찰 매물") {
+                    Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
+                }
+
+                PressablePanelIconButton(image = Icons.Outlined.AssuredWorkload, text = "검증된 매물") {
+                    Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
+                }
+
+                PressablePanelIconButton(image = Icons.Outlined.AccessAlarm, text = "마감 임박 매물") {
+                    Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
+                }
+            }
         }
     }
 }
@@ -187,7 +199,7 @@ private fun ItemSearchComponent(context: Context, navigator: UserScreenNavigator
             label = { WrappedText("아파트, 지역, 지하철역, 지역 검색", 14.sp) },
             trailingIcon = {
                 IconButton(onClick = {
-                    Toast.makeText(context, "검색버튼 아직 안했구연.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
 
                 }) {
                     Icon(
