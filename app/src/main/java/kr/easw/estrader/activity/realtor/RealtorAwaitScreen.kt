@@ -17,9 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AccountBox
 import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -59,13 +57,13 @@ fun RealtorWaitScreenInternal(
 
     val context = LocalContext.current
     val dataReceived by viewModel.dealerData.acquireLastData(context).observeAsState()
-    val contractReceived by viewModel.contractData.acquireLastData(context).observeAsState()
     val snapshot = dataReceived
-    val contract = contractReceived
-
-    if (contract != null) {
-        navigator("realtorPdf")
-    } else if (snapshot != null) {
+//    val contractReceived by viewModel.contractData.acquireLastData(context).observeAsState()
+//    val contract = contractReceived
+//    if (contract != null) {
+//        navigator("realtorPdf")
+//    } else
+    if (snapshot != null) {
         RealtorWaitScreenWithContents(context, viewModel, snapshot, navigator)
     } else {
         RealtorWaitScreenPlaceholder()
@@ -97,7 +95,10 @@ private fun RealtorWaitScreenPlaceholder() {
 
 @Composable
 private fun RealtorWaitScreenWithContents(
-    context: Context, model: EstraderViewModel, snapshot: DealerData.RecruitmentData, navigator: (String) -> Unit
+    context: Context,
+    model: EstraderViewModel,
+    snapshot: DealerData.RecruitmentData,
+    navigator: (String) -> Unit
 ) {
     Box(
         modifier = Modifier
