@@ -60,7 +60,7 @@ private fun UserDelegateDoneScreenLayout( navigator: UserScreenNavigator = {_, _
         VerticalSpacer(REGULAR_ELEMENT_PADDING * 10)
         FilledRow {
             HorizontalSpacer(REGULAR_ELEMENT_PADDING)
-            WrappedText("대리위임이 \n완료 되었습니다!", 30.sp, AppColors.WHITE, FontWeight.ExtraBold)
+            WrappedText("대리 위임이 \n완료 되었습니다!", 30.sp, AppColors.WHITE, FontWeight.ExtraBold)
         }
         VerticalSpacer(REGULAR_ELEMENT_PADDING * 2)
 
