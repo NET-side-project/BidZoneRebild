@@ -109,11 +109,12 @@ private fun MainPanelContent(loadingState: MutableState<Boolean>) {
 
             }
             composable("map") {
-                EstraderScreen.UserMapScreen (router)
-                }
+                EstraderScreen.UserMapScreen(router)
+            }
             composable("profile") {
 
             }
+
             composable(
                 "itemDetail/{itemId}",
                 arguments = listOf(navArgument("itemId") { type = NavType.LongType })
@@ -124,7 +125,10 @@ private fun MainPanelContent(loadingState: MutableState<Boolean>) {
                 "suggestPrice/{itemId}",
                 arguments = listOf(navArgument("itemId") { type = NavType.LongType })
             ) {
-                EstraderScreen.UserPriceInputScreen(itemId = it.arguments!!.getLong("itemId"), router)
+                EstraderScreen.UserPriceInputScreen(
+                    itemId = it.arguments!!.getLong("itemId"),
+                    router
+                )
             }
             composable("await") {
                 EstraderScreen.UserAwaitScreen { route, header ->
@@ -136,7 +140,10 @@ private fun MainPanelContent(loadingState: MutableState<Boolean>) {
                 "recruitmentResult/{recruitmentId}",
                 arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
             ) {
-                EstraderScreen.UserSelectScreen(recruitmentId = it.arguments!!.getLong("recruitmentId"), router)
+                EstraderScreen.UserSelectScreen(
+                    recruitmentId = it.arguments!!.getLong("recruitmentId"),
+                    router
+                )
             }
             composable("network_error") {
                 // TODO
@@ -152,6 +159,9 @@ private fun MainPanelContent(loadingState: MutableState<Boolean>) {
             }
             composable("contractComplete") {
                 EstraderScreen.UserDelegateDoneScreen(router)
+            }
+            composable("contractFailed") {
+                EstraderScreen.UserDelegateFailedScreen(router)
             }
         }
         if (requireHeaderFooter) {
