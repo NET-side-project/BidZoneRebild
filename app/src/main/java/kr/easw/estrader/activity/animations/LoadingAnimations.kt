@@ -74,7 +74,10 @@ fun EstraderScreen.Animation.Companion.SpinningProgressBar(modifier: Modifier = 
 
 @Composable
 @Preview
-fun EstraderScreen.Animation.Companion.SpinningLoadingBar(modifier: Modifier = Modifier, color: Color = Color.Black) {
+fun EstraderScreen.Animation.Companion.SpinningLoadingBar(
+    modifier: Modifier = Modifier,
+    color: Color = Color.Black
+) {
     val transition = rememberInfiniteTransition(label = "")
     val angle by transition.animateFloat(
         initialValue = 110f, targetValue = 470f, animationSpec = infiniteRepeatable(
@@ -129,4 +132,29 @@ fun EstraderScreen.Animation.Companion.PingingLoadingIcon(
         }
     }
 
+}
+
+@Composable
+@Preview
+fun EstraderScreen.Animation.Companion.DotSwingLoadingIcon(
+    modifier: Modifier = Modifier.size(64.dp),
+    color: Color = Color.Black,
+    dotCount: Int = 0,
+    animationTime: Int = 2000
+) {
+    val transition = rememberInfiniteTransition(label = "")
+    val maxValue = 1000f
+    val timePerDot = animationTime / dotCount
+    val progress by transition.animateFloat(
+        initialValue = 0f, targetValue = maxValue, animationSpec = infiniteRepeatable(
+            animation = tween(animationTime, easing = LinearEasing), repeatMode = RepeatMode.Restart
+        ), label = ""
+    )
+    Canvas(modifier) {
+        val currentDotAnimation = (progress % timePerDot) / timePerDot
+        val dotSize = size.width / dotCount
+        for (dot in 0 until dotCount) {
+            drawCircle(Color.Black, center = Offset(dotSize * dot + dotSize / 2, size.height / 2), radius = dotSize / 2)
+        }
+    }
 }
