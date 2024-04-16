@@ -70,9 +70,8 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
     }
 
     private fun handleMessage(message: RemoteMessage) {
-        println("Message received")
-
-        if ("type" in message.data) {
+        println("Message received : ${message.data["type"]}")
+        val intent: PendingIntent? = if ("type" in message.data) {
             when (message.data["type"]) {
                 "recruitment" -> {
                     runBlocking {
@@ -86,6 +85,7 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
                             )
                         )
                     }
+                    null
                 }
 
                 "recruitment_await" -> {
@@ -104,29 +104,11 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
                             )
                         )
                     }
-                    if ("_notification" in message.data) {
-                        val notification = NotificationCompat.Builder(this, "estrader")
-                            .setSmallIcon(R.mipmap.ic_launcher)
-                            .setContentTitle(message.data["_notification_title"])
-                            .setContentText(message.data["_notification_body"])
-                            .setContentIntent(PendingIntent.getActivity(this, 0, Intent().apply {
-                                action = Intent.ACTION_VIEW
-                                data =
-                                    "estrader://realtor_main".toUri()
-                            }, PendingIntent.FLAG_UPDATE_CURRENT))
-                            .build()
-                        val manager =
-                            (getSystemService(NOTIFICATION_SERVICE) as NotificationManager)
-                        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.O) {
-                            manager.createNotificationChannel(
-                                NotificationChannel(
-                                    "estrader", "Estrader", NotificationManager.IMPORTANCE_HIGH
-                                )
-                            )
-                        }
-                        manager.notify(0, notification)
-                    }
-                    return
+                    PendingIntent.getActivity(this, 0, Intent().apply {
+                        action = Intent.ACTION_VIEW
+                        data =
+                            "estrader://realtor_main".toUri()
+                    }, PendingIntent.FLAG_UPDATE_CURRENT)
                 }
 
                 "join" -> {
@@ -141,6 +123,7 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
                         )
                     }
                     println("Incoming join request")
+                    null
                 }
 
                 "contract" -> {
@@ -151,16 +134,24 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
                             )
                         )
                     }
-                    println("Incoming contract request")
+                    PendingIntent.getActivity(this, 0, Intent().apply {
+                        action = Intent.ACTION_VIEW
+                        data =
+                            "estrader://realtor_pdf".toUri()
+                    }, PendingIntent.FLAG_UPDATE_CURRENT)
                 }
+
+                else -> null
             }
-        }
+        } else null
 
         if ("_notification" in message.data) {
             val notification = NotificationCompat.Builder(this, "estrader")
                 .setSmallIcon(R.mipmap.ic_launcher)
                 .setContentTitle(message.data["_notification_title"])
-                .setContentText(message.data["_notification_body"]).build()
+                .setContentText(message.data["_notification_body"]).apply {
+                    if (intent != null) setContentIntent(intent)
+                }.build()
             val manager = (getSystemService(NOTIFICATION_SERVICE) as NotificationManager)
             if (Build.VERSION.SDK_INT > Build.VERSION_CODES.O) {
                 manager.createNotificationChannel(
