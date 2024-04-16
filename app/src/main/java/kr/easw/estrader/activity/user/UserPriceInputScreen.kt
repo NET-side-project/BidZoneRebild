@@ -36,7 +36,9 @@ import kr.easw.estrader.util.toastShort
 @Composable
 @Preview
 fun UserPriceInputScreenInternal(
-    itemId: Long = 0L, navigator: UserScreenNavigator = {_, _ ->}, model: EstraderViewModel = viewModel()
+    itemId: Long = 0L,
+    navigator: UserScreenNavigator = { _, _ -> },
+    model: EstraderViewModel = viewModel()
 ) {
     val context = LocalContext.current
     AlignedColumn(modifier = Modifier.fillMaxSize()) {
@@ -69,7 +71,7 @@ fun UserPriceInputScreenInternal(
 }
 
 @Composable
-fun EstraderScreen.Companion.UserPriceInputScreen(itemId: Long, navigator: UserScreenNavigator ) =
+fun EstraderScreen.Companion.UserPriceInputScreen(itemId: Long, navigator: UserScreenNavigator) =
     UserPriceInputScreenInternal(itemId, navigator = navigator)
 
 private fun onRequestRecruitment(
@@ -82,18 +84,9 @@ private fun onRequestRecruitment(
     model.data.requestRecruitmentTo(context, itemId, pricing) { result ->
         result.onLeft {
             context.toastShort("입찰 신청에 실패했습니다.")
-        }.onRight { isSuccess ->
-            handleNetworkResult(context, navigator, isSuccess)
+            navigator("home", true)
+        }.onRight { recruitmentId ->
+            navigator("await/${recruitmentId}", false)
         }
-    }
-}
-
-private fun handleNetworkResult(context: Context, navigator: UserScreenNavigator, isSuccess: Boolean) {
-    println("UserPriceInputScreenInternal: $isSuccess")
-    if (isSuccess) {
-        navigator("await", false)
-    } else {
-        context.toastShort("입찰 신청에 실패했습니다.")
-        navigator("home", true)
     }
 }
