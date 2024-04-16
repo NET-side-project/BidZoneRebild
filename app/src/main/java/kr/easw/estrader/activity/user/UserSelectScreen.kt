@@ -82,7 +82,7 @@ fun UserSelectScreenInternal(
         ) {
             WrappedText("사건 번호: ${itemData!!.caseId}", 20.sp, weight = FontWeight.Bold)
             WrappedText("관할 법원: ${itemData!!.court}", 20.sp, weight = FontWeight.Bold)
-            WrappedText("유저가 입력한 가격: ${items!!.offeringPrice}", 20.sp, weight = FontWeight.Bold)
+            WrappedText("유저가 입력한 가격: ${PRICE_FORMAT.format(items!!.offeringPrice)}", 20.sp, weight = FontWeight.Bold)
             WrappedText("입찰 대리를 희망(신청)한 대리인 리스트", 20.sp, weight = FontWeight.Bold)
         }
 
@@ -116,7 +116,7 @@ fun UserSelectScreenInternal(
                                     .onRight {
                                         println("Complete, navigating to contractComplete")
                                         context.toastShort("계약이 완료되었습니다.")
-                                        navigator("contractComplete", true)
+                                        navigator("contractComplete", false)
                                     }
                             }
                         },
