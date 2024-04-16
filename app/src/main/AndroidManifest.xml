@@ -31,16 +31,20 @@
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
+
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
+
                 <data
                     android:host="realtor_main"
                     android:scheme="estrader" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
+
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
+
                 <data
                     android:host="realtor_pdf"
                     android:scheme="estrader" />
@@ -48,12 +52,46 @@
         </activity>
 
         <activity android:name=".activity.ErrorActivity" />
+        <activity
+            android:name=".activity.user.UserMainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="user_select"
+                    android:scheme="estrader" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".activity.realtor.RealtorMainPanelActivity"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="dealer_pdf"
+                    android:scheme="estrader" />
+            </intent-filter>
+        </activity>
+
 
         <meta-data
             android:name="com.naver.maps.map.CLIENT_ID"
             android:value="g88nz45zm1" />
-        
-        <service android:name=".handler.FirebaseHandler" android:exported="false">
+
+        <service
+            android:name=".handler.FirebaseHandler"
+            android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
