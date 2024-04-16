@@ -27,16 +27,16 @@ fun RealtorMainPanelScreen(navigator: (String) -> Unit = {}) {
                     .fillMaxWidth()
                     .weight(1f)
             ) {
-                composable("realtorAwait", deepLinks = listOf(
-                    navDeepLink {
-                        uriPattern = "estrader://realtorAwait"
-                    }
-                )) {
+                composable("realtorAwait") {
                     EstraderScreen.RealtorAwaitScreen {
                         host.navigate(it)
                     }
                 }
-                composable("realtorPdf") {
+                composable("realtorPdf", deepLinks = listOf(
+                    navDeepLink {
+                        uriPattern = "estrader://realtor_pdf"
+                    }
+                )) {
                     EstraderScreen.RealtorPdfScreen {
                         host.navigate(it)
                     }

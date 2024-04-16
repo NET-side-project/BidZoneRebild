@@ -7,6 +7,7 @@ object AppColors {
     val BLACK = Color(0xFF000000)
     val WHITE = Color(0xFFFFFFFF)
     val MAIN_COLOR = Color(0xFF316ce4)
+    val MAIN_COLOR_BUTTON = Color(0xFF4C7FE4)
     val SECONDARY_MAIN_COLOR = Color(0xFF3f9efa)
     val SUB_COLOR = Color(0xFFaaaaaa)
     val MAIN_BACKGROUND = Color(0xFFF3F3F3)

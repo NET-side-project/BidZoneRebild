@@ -1,7 +1,9 @@
 package kr.easw.estrader.activity.realtor
 
+import android.content.Context
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,6 +39,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
 import kotlinx.coroutines.delay
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.activity.animations.PingingLoadingIcon
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.DealerData
 import kr.easw.estrader.data.model.EstraderViewModel
@@ -53,6 +56,7 @@ private val format = DecimalFormat("#,###원")
 fun RealtorWaitScreenInternal(
     navigator: (String) -> Unit = {}, viewModel: EstraderViewModel = viewModel()
 ) {
+
     val context = LocalContext.current
     val dataReceived by viewModel.dealerData.acquireLastData(context).observeAsState()
     val contractReceived by viewModel.contractData.acquireLastData(context).observeAsState()
@@ -62,7 +66,7 @@ fun RealtorWaitScreenInternal(
     if (contract != null) {
         navigator("realtorPdf")
     } else if (snapshot != null) {
-        RealtorWaitScreenWithContents(snapshot, navigator)
+        RealtorWaitScreenWithContents(context, viewModel, snapshot, navigator)
     } else {
         RealtorWaitScreenPlaceholder()
     }
@@ -81,12 +85,7 @@ private fun RealtorWaitScreenPlaceholder() {
             .fillMaxSize()
             .background(AppColors.MAIN_COLOR)
     ) {
-        Icon(
-            imageVector = Icons.Outlined.AccountBox,
-            contentDescription = "label",
-            modifier = Modifier.size(128.dp),
-            tint = AppColors.WHITE
-        )
+        EstraderScreen.Animation.PingingLoadingIcon(Modifier.size(256.dp), Color.White, 10f)
         Column(Modifier.padding(start = REGULAR_ELEMENT_PADDING)) {
             VerticalSpacer(REGULAR_ELEMENT_PADDING * 10)
             WrappedText("대리위임\n대기 중 입니다.", 30.sp, AppColors.WHITE, FontWeight.ExtraBold)
@@ -98,7 +97,7 @@ private fun RealtorWaitScreenPlaceholder() {
 
 @Composable
 private fun RealtorWaitScreenWithContents(
-    snapshot: DealerData.RecruitmentData, navigator: (String) -> Unit
+    context: Context, model: EstraderViewModel, snapshot: DealerData.RecruitmentData, navigator: (String) -> Unit
 ) {
     Box(
         modifier = Modifier
@@ -115,8 +114,14 @@ private fun RealtorWaitScreenWithContents(
                     .padding(horizontal = 25.dp)
                     .fillMaxWidth()
                     .wrapContentHeight()
+                    .border(2.dp, Color.White)
                     .clickable {
-                        navigator("realtorItemDetail/${snapshot.itemId}/${snapshot.recruitmentId}")
+                        model.runAtIo {
+                            model.dealerData.eraseLastData(context)
+                            model.runAtUI {
+                                navigator("realtorItemDetail/${snapshot.itemId}/${snapshot.recruitmentId}")
+                            }
+                        }
                     },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
