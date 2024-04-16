@@ -4,13 +4,15 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -37,7 +39,6 @@ import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.HorizontalAlignedColumn
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
 import kr.easw.estrader.util.VerticalSpacer
-import kr.easw.estrader.util.WrappedText
 import kr.easw.estrader.util.containerContents
 import kr.easw.estrader.util.containerScrollable
 
@@ -79,15 +80,11 @@ private fun RealtorItemDetail(
         modifier = Modifier.containerScrollable(),
     ) {
         VerticalSpacer(REGULAR_ELEMENT_PADDING)
-        WrappedText(
-            Modifier
-                .fillMaxWidth()
-                .padding(start = 20.dp), "BIDGAZA", 20.sp
-        )
+
         VerticalSpacer(REGULAR_ELEMENT_PADDING * 2)
         Image(
             painter = rememberAsyncImagePainter(
-                model = "about:blank", placeholder = rememberVectorPainter(
+                model = item.images, placeholder = rememberVectorPainter(
                     image = Icons.Outlined.Image
                 )
             ),
@@ -98,24 +95,36 @@ private fun RealtorItemDetail(
                 .border(1.dp, Color.Black),
         )
         VerticalSpacer(REGULAR_ELEMENT_PADDING)
-        WrappedText(
-            Modifier
-                .widthIn(150.dp)
+        Row(
+            modifier = Modifier
                 .fillMaxWidth()
-                .border(1.dp, AppColors.DEFAULT_COLOR, RoundedCornerShape(3.dp)),
-            item.caseId,
-            20.sp,
-            AppColors.DEFAULT_COLOR,
-            FontWeight.Bold
-        )
+                .padding(horizontal = 20.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = item.caseId,
+                fontSize = 20.sp,
+                color = AppColors.DEFAULT_COLOR,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .width(150.dp)
+                    .fillMaxWidth()
+                    .border(1.dp, AppColors.DEFAULT_COLOR, shape = RoundedCornerShape(3.dp)),
+                textAlign = TextAlign.Center
+            )
+        }
         VerticalSpacer(REGULAR_ELEMENT_PADDING)
         EstraderScreen.Component.RealtorItemDetailTable(item)
-        Button(
-            onClick = { navigator("realtorSuggestPrice/${recruitmentId}") },
-            modifier = Modifier
-                .padding(vertical = REGULAR_ELEMENT_PADDING)
-                .containerContents()
-        ) {
+        Button(modifier = Modifier
+            .containerContents()
+            .padding(top = 40.dp)
+            .padding(horizontal = 30.dp),
+            colors = ButtonDefaults.buttonColors(
+                AppColors.MAIN_COLOR_BUTTON
+            ),
+            shape = RoundedCornerShape(10.dp),
+            onClick = { navigator("realtorSuggestPrice/${recruitmentId}") })
+        {
             Text(text = "입찰 신청")
         }
     }
