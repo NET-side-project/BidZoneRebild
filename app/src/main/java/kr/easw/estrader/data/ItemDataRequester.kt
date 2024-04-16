@@ -14,6 +14,7 @@ import kr.easw.estrader.common.requests.JoinRecruitmentRequest
 import kr.easw.estrader.common.requests.MemberHeartbeatRequest
 import kr.easw.estrader.common.requests.RecruitmentDataRequest
 import kr.easw.estrader.common.requests.RecruitmentDataResponse
+import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.DetailedEstateResponse
 import kr.easw.estrader.util.WrappedNetworkResult
@@ -103,7 +104,7 @@ class ItemDataRequester(
         context: Context,
         itemId: Long,
         offeringPrice: Long,
-        unit: (WrappedNetworkResult<Boolean>) -> Unit
+        unit: (WrappedNetworkResult<Long>) -> Unit
     ) {
         viewModel.runAtIo {
             viewModel.requester.request(
@@ -115,7 +116,11 @@ class ItemDataRequester(
             ).onLeft {
                 viewModel.runAtUI { unit(it.wrapHttpStatus().left()) }
             }.onRight { response ->
-                viewModel.runAtUI { unit(response.result.right()) }
+                if(response.isSuccess) {
+                    viewModel.runAtUI { unit(response.recruitmentId.right()) }
+                } else {
+                    viewModel.runAtUI { unit(NetworkCommunicationState.BAD_REQUEST.left()) }
+                }
             }
         }
     }

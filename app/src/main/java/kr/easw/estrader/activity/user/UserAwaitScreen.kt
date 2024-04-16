@@ -37,13 +37,13 @@ import kr.easw.estrader.util.WrappedText
 @Composable
 @Preview
 fun UserAwaitScreenInternal(
-    navigator: UserScreenNavigator = { _, _ -> }, model: EstraderViewModel = viewModel()
+    recruitmentId: Long = 0L, navigator: UserScreenNavigator = { _, _ -> }, model: EstraderViewModel = viewModel()
 ) {
     val context = LocalContext.current
     var count by remember { mutableIntStateOf(0) }
     val dataReceived by model.recruitmentData.acquireLastData(context).observeAsState()
     var lastData by remember { mutableStateOf<RecruitmentStorage.RecruitmentData?>(null) }
-    var leftTime by remember { mutableIntStateOf(90) }
+    var leftTime by remember { mutableIntStateOf(10) }
     if (dataReceived != null && lastData != dataReceived) {
         count += 1
         lastData = dataReceived
@@ -57,7 +57,8 @@ fun UserAwaitScreenInternal(
             leftTime -= 1
         }
         if (count == 0) {
-            navigator("contractFailed", false)
+//            navigator("contractFailed", false)
+            navigator("confirmScreen/${recruitmentId}", false)
         } else {
             navigator("recruitmentResult/${dataReceived!!.id}", true)
         }
@@ -98,7 +99,7 @@ private fun Int.asTime(): String {
 }
 
 @Composable
-fun EstraderScreen.Companion.UserAwaitScreen(navigator: UserScreenNavigator) =
-    UserAwaitScreenInternal(navigator)
+fun EstraderScreen.Companion.UserAwaitScreen(recruitmentId: Long, navigator: UserScreenNavigator) =
+    UserAwaitScreenInternal(recruitmentId, navigator)
 
 

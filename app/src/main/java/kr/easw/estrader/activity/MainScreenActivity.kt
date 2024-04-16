@@ -11,8 +11,6 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navDeepLink
 import com.google.firebase.FirebaseApp
 import kotlinx.coroutines.delay
-import kr.easw.estrader.activity.realtor.RealtorMainPanel
-import kr.easw.estrader.activity.user.MainPanel
 import kr.easw.estrader.data.model.EstraderViewModel
 
 class MainScreenActivity : AppCompatActivity() {
@@ -41,19 +39,6 @@ class MainScreenActivity : AppCompatActivity() {
                 composable("signin") {
                     EstraderScreen.SignInScreen { navController.navigate(it) }
                 }
-
-                composable("main") {
-                    EstraderScreen.MainPanel { navController.navigate(it) }
-                }
-
-                composable("realtor_main", deepLinks = listOf(navDeepLink {
-                    uriPattern = "estrader://realtor_main"
-                })) {
-                    EstraderScreen.RealtorMainPanel {
-                        navController.navigate(it)
-                    }
-                }
-
                 composable("signup") {
                     EstraderScreen.SignUpScreen { navController.navigate(it) }
                 }

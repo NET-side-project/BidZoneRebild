@@ -122,8 +122,11 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
                             )
                         )
                     }
-                    println("Incoming join request")
-                    null
+                    PendingIntent.getActivity(this, 0, Intent().apply {
+                        action = Intent.ACTION_VIEW
+                        data =
+                            "estrader://user_select/${message.data["recruitment_id"]}".toUri()
+                    }, PendingIntent.FLAG_UPDATE_CURRENT)
                 }
 
                 "contract" -> {
@@ -137,7 +140,7 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
                     PendingIntent.getActivity(this, 0, Intent().apply {
                         action = Intent.ACTION_VIEW
                         data =
-                            "estrader://realtor_pdf".toUri()
+                            "estrader://dealer_pdf".toUri()
                     }, PendingIntent.FLAG_UPDATE_CURRENT)
                 }
 
@@ -146,6 +149,7 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
         } else null
 
         if ("_notification" in message.data) {
+            println("Notification received")
             val notification = NotificationCompat.Builder(this, "estrader")
                 .setSmallIcon(R.mipmap.ic_launcher)
                 .setContentTitle(message.data["_notification_title"])

@@ -22,7 +22,6 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import kr.easw.estrader.activity.user.MainPanel
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.util.AlignedColumn
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
@@ -37,9 +36,6 @@ class ErrorActivity : ComponentActivity() {
             NavHost(navController = navController, startDestination = "error_screen") {
                 composable("error_screen") {
                     ErrorScreen(navController)
-                }
-                composable("home") {
-                    EstraderScreen.MainPanel { navController.navigate(it) }
                 }
             }
         }
