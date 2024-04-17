@@ -34,6 +34,7 @@ import coil.compose.rememberAsyncImagePainter
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.activity.realtor.component.RealtorItemDetailTable
 import kr.easw.estrader.common.requests.EstateFetchResponse
+import kr.easw.estrader.common.requests.RecruitmentDataResponse
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.HorizontalAlignedColumn
@@ -52,6 +53,7 @@ fun RealtorItemDetailScreenInternal(
 ) {
     val context = LocalContext.current
     var state by remember { mutableStateOf<EstateFetchResponse.DetailedEstateData?>(null) }
+    var recruitment by remember { mutableStateOf<RecruitmentDataResponse.RecruitmentDetail?>(null) }
     LaunchedEffect(Unit) {
         viewModel.data.requestDataById(context, itemId) { response ->
             response.onLeft {
@@ -60,10 +62,18 @@ fun RealtorItemDetailScreenInternal(
                 state = it
             }
         }
+        viewModel.data.requestRecruitmentData(context, recruitmentId) { response ->
+            response.onLeft {
+                navigator("error")
+            }.onRight {
+                recruitment = it.detail
+            }
+        }
     }
     val snapshot = state
-    if (snapshot != null) {
-        RealtorItemDetail(itemId, recruitmentId, snapshot, navigator)
+    val snapshotRecruitment = recruitment
+    if (snapshot != null && snapshotRecruitment != null) {
+        RealtorItemDetail(itemId, recruitmentId, snapshot, snapshotRecruitment,  navigator)
     } else {
         RealtorItemDetailLoading()
     }
@@ -74,6 +84,7 @@ private fun RealtorItemDetail(
     itemId: Long,
     recruitmentId: Long,
     item: EstateFetchResponse.DetailedEstateData,
+    recruitmentDetail: RecruitmentDataResponse.RecruitmentDetail,
     navigator: (String) -> Unit
 ) {
     HorizontalAlignedColumn(
@@ -114,7 +125,7 @@ private fun RealtorItemDetail(
             )
         }
         VerticalSpacer(REGULAR_ELEMENT_PADDING)
-        EstraderScreen.Component.RealtorItemDetailTable(item)
+        EstraderScreen.Component.RealtorItemDetailTable(item, recruitmentDetail)
         Button(modifier = Modifier
             .containerContents()
             .padding(top = 40.dp)
