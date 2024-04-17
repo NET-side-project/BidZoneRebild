@@ -7,11 +7,15 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -38,6 +42,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -82,7 +87,7 @@ fun SignUpInternalPhase1(
     ) {
         var isLoading by remember { mutableStateOf(false) }
         val information by remember { mutableStateOf("회원가입") }
-        var phase by remember { mutableIntStateOf(0) }
+        var phase by remember { mutableIntStateOf(3) }
         var name by remember { mutableStateOf("") }
         var phoneNumber by remember { mutableStateOf("") }
         var id by remember { mutableStateOf("") }
@@ -131,45 +136,59 @@ fun SignUpInternalPhase1(
                             )
                         }
                     })
-                Spacer(modifier = Modifier.heightIn(20.dp))
             }
         }
 
         AnimatedVisibility(visible = phase >= 2, enter = expandIn()) {
-            Column {
-                OutlinedTextField(value = id,
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 45.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                OutlinedTextField(
+                    value = id,
                     onValueChange = { id = it },
                     label = { Text("ID") },
                     singleLine = true,
                     enabled = !isLoading,
-                    trailingIcon = {
-                        Button(
-                            onClick = {
-                                isLoading = true
-                                model.authenticator.checkDuplication(context, id) { result ->
-                                    result.onLeft {
-                                        violations = listOf("오류로 인해 ID 검증에 실패하였습니다. (${it.name})")
-                                    }.onRight {
-                                        doesIdVerified = it
-                                        if (it) {
-                                            violations = listOf("이미 존재하는 ID입니다.")
-                                        }
-                                    }
-                                    isLoading = false
+                    modifier = Modifier.weight(3f)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Button(
+                    onClick = {
+                        isLoading = true
+                        model.authenticator.checkDuplication(context, id) { result ->
+                            result.onLeft {
+                                violations = listOf("오류로 인해 ID 검증에 실패하였습니다. (${it.name})")
+                            }.onRight {
+                                doesIdVerified = it
+                                if (it) {
+                                    violations = listOf("이미 존재하는 ID입니다.")
                                 }
-                            },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .wrapContentHeight(),
-                            colors = ButtonDefaults.buttonColors(AppColors.MAIN_COLOR),
-                            shape = RoundedCornerShape(10.dp)
-                        ) {
-                            Text(text = "Check")
+                            }
+                            isLoading = false
                         }
-                    })
-                Spacer(modifier = Modifier.heightIn(20.dp))
+                    },
+                    modifier = Modifier
+                        .padding(top = 8.dp)
+                        .weight(0.7f)
+                        .height(60.dp),
+                    colors = ButtonDefaults.buttonColors(AppColors.MAIN_COLOR),
+                    shape = RoundedCornerShape(10.dp),
+                    //버튼 내부 패딩 조정
+                    contentPadding = PaddingValues(
+                        start = 0.dp,
+                        top = 0.dp,
+                        end = 0.dp,
+                        bottom = 0.dp
+                    )
+                ) {
+                    Text(text = "중복\n확인", fontSize = 12.sp, textAlign = TextAlign.Center)
+                }
             }
         }
+
 
         AnimatedVisibility(visible = phase >= 1, enter = expandIn()) {
             Column {
@@ -212,7 +231,7 @@ fun SignUpInternalPhase1(
 
         Button(modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 40.dp)
+            .padding(horizontal = 45.dp)
             .wrapContentHeight(),
             colors = ButtonDefaults.buttonColors(AppColors.MAIN_COLOR),
             shape = RoundedCornerShape(10.dp),
