@@ -53,6 +53,12 @@ class RealtorMainPanelActivity : AppCompatActivity(){
                             host.navigate(it)
                         }
                     }
+                    composable("realtorWaitAccept") {
+                        EstraderScreen.RealtorSelectAwaitScreen {
+                            host.navigate(it)
+                        }
+                    }
+
                     composable(
                         "realtorItemDetail/{itemId}/{recruitmentId}",
                         arguments = listOf(

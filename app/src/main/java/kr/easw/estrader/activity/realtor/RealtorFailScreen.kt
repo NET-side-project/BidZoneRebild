@@ -1,4 +1,4 @@
-package kr.easw.estrader.activity.user
+package kr.easw.estrader.activity.realtor
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,11 +37,11 @@ fun RealtorFailScreenInternal(
     navigator: UserScreenNavigator = {_, _ ->},
     model: EstraderViewModel = viewModel()
 ) {
-    RealtorFailScreenlayout(navigator)
+    RealtorFailScreenLayout(navigator)
 }
 
 @Composable
-private fun RealtorFailScreenlayout( navigator: UserScreenNavigator = {_, _ ->}) {
+private fun RealtorFailScreenLayout(navigator: UserScreenNavigator = { _, _ ->}) {
     AlignedColumn(
         Modifier
             .fillMaxSize()

@@ -134,14 +134,19 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
                         contractStorage.update(
                             this@FirebaseHandler, ContractStorage.ContractData(
                                 message.data["contract_id"]!!.toLong(),
+                                message.data["contract_succeed"]!!.toBoolean()
                             )
                         )
                     }
-                    PendingIntent.getActivity(this, 0, Intent().apply {
-                        action = Intent.ACTION_VIEW
-                        data =
-                            "estrader://dealer_pdf".toUri()
-                    }, PendingIntent.FLAG_UPDATE_CURRENT)
+                    if (message.data["contract_succeed"].toBoolean()) {
+                        PendingIntent.getActivity(this, 0, Intent().apply {
+                            action = Intent.ACTION_VIEW
+                            data =
+                                "estrader://dealer_pdf".toUri()
+                        }, PendingIntent.FLAG_UPDATE_CURRENT)
+                    } else {
+                        null
+                    }
                 }
 
                 else -> null

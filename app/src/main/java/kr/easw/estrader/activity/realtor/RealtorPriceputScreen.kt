@@ -91,7 +91,7 @@ private fun applyToRecruitment(
                 model.recruitmentData.eraseLastData(context)
             }
             context.toastShort("입찰에 참여하였습니다.\n제안자가 수락하는 대로, 알림이 도착합니다.")
-            navigator("realtorAwait")
+            navigator("realtorWaitAccept")
         }
     }
 }

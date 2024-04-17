@@ -13,12 +13,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.common.requests.EstateFetchResponse
+import kr.easw.estrader.common.requests.RecruitmentDataResponse
+import kr.easw.estrader.util.PRICE_FORMAT
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
 import kr.easw.estrader.util.VerticalSpacer
 import kr.easw.estrader.util.WrappedText
 
 @Composable
-fun RealtorItemDetailTableInternal(item: EstateFetchResponse.DetailedEstateData) {
+fun RealtorItemDetailTableInternal(
+    item: EstateFetchResponse.DetailedEstateData,
+    recruitmentDetail: RecruitmentDataResponse.RecruitmentDetail
+) {
     Column(
         modifier = Modifier
             .padding(horizontal = 20.dp)
@@ -26,7 +31,7 @@ fun RealtorItemDetailTableInternal(item: EstateFetchResponse.DetailedEstateData)
     ) {
         VerticalSpacer(REGULAR_ELEMENT_PADDING)
         WrappedText(Modifier.fillMaxWidth(), "매물 정보", 20.sp)
-        val metadata = constructMetadataFrom(item)
+        val metadata = constructMetadataFrom(item, recruitmentDetail)
         for ((key, value) in metadata) {
             Row(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING)) {
                 WrappedText(
@@ -40,18 +45,20 @@ fun RealtorItemDetailTableInternal(item: EstateFetchResponse.DetailedEstateData)
     }
 }
 
-private fun constructMetadataFrom(item: EstateFetchResponse.DetailedEstateData): Map<String, String> {
+private fun constructMetadataFrom(item: EstateFetchResponse.DetailedEstateData, recruitmentDetail: RecruitmentDataResponse.RecruitmentDetail): Map<String, String> {
     return mapOf(
         "사건 번호" to item.caseId,
         "관할 법원" to item.court,
         "주소" to item.address,
         "최저매수가격" to item.pricing.toString(),
-        // snapshot에 있는 DealerData에 offeringPrice있어서 거기서 추가해야됨
-        //"입찰희망가" to format.format(snapshot.offeringPrice),
+        "입찰희망가" to PRICE_FORMAT.format(recruitmentDetail.offeringPrice),
         "비고" to item.description
     )
 }
 
 @Composable
-fun EstraderScreen.Component.Companion.RealtorItemDetailTable(item: EstateFetchResponse.DetailedEstateData) =
-    RealtorItemDetailTableInternal(item)
+fun EstraderScreen.Component.Companion.RealtorItemDetailTable(
+    item: EstateFetchResponse.DetailedEstateData,
+    recruitmentDetail: RecruitmentDataResponse.RecruitmentDetail
+) =
+    RealtorItemDetailTableInternal(item, recruitmentDetail)
