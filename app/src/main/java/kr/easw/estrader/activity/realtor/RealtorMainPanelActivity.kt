@@ -59,6 +59,11 @@ class RealtorMainPanelActivity : AppCompatActivity(){
                         }
                     }
 
+                    composable("realtorContractFailed") {
+                        EstraderScreen.RealtorFailScreen {
+                            host.navigate(it)
+                        }
+                    }
                     composable(
                         "realtorItemDetail/{itemId}/{recruitmentId}",
                         arguments = listOf(
