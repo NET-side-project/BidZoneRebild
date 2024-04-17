@@ -34,14 +34,14 @@ import kr.easw.estrader.util.containerContents
 @Composable
 @Preview
 fun RealtorFailScreenInternal(
-    navigator: UserScreenNavigator = {_, _ ->},
+    navigator: (String) -> Unit = {},
     model: EstraderViewModel = viewModel()
 ) {
     RealtorFailScreenLayout(navigator)
 }
 
 @Composable
-private fun RealtorFailScreenLayout(navigator: UserScreenNavigator = { _, _ ->}) {
+private fun RealtorFailScreenLayout(navigator: (String) -> Unit) {
     AlignedColumn(
         Modifier
             .fillMaxSize()
@@ -64,7 +64,7 @@ private fun RealtorFailScreenLayout(navigator: UserScreenNavigator = { _, _ ->})
 
         Button(modifier = Modifier.containerContents().padding(horizontal = 30.dp), colors = ButtonDefaults.buttonColors(
             AppColors.MAIN_COLOR_BUTTON
-        ), shape = RoundedCornerShape(10.dp), onClick = { navigator("home", true) }) {
+        ), shape = RoundedCornerShape(10.dp), onClick = { navigator("realtorAwait") }) {
             WrappedText("돌아가기", 20.sp, Color.White, weight = FontWeight.ExtraBold)
         }
     }
@@ -72,5 +72,5 @@ private fun RealtorFailScreenLayout(navigator: UserScreenNavigator = { _, _ ->})
 
 
 @Composable
-fun EstraderScreen.Companion.RealtorFailScreen(navigator: UserScreenNavigator) =
+fun EstraderScreen.Companion.RealtorFailScreen(navigator: (String) -> Unit) =
     RealtorFailScreenInternal(navigator)
