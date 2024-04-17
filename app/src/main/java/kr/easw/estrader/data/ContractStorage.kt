@@ -1,6 +1,7 @@
 package kr.easw.estrader.data
 
 import android.content.Context
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.lifecycle.LiveData
@@ -10,6 +11,7 @@ import kr.easw.estrader.data.model.dataStore
 
 
 private val KEY_ID = longPreferencesKey("contract_id")
+private val KEY_CONTRACT_SUCCEED = booleanPreferencesKey("contract_succeed")
 
 class ContractStorage {
 
@@ -17,6 +19,7 @@ class ContractStorage {
         println("Updating contract data")
         context.dataStore.edit { settings ->
             settings[KEY_ID] = data.id
+            settings[KEY_CONTRACT_SUCCEED] = data.isSuccess
         }
     }
 
@@ -26,7 +29,8 @@ class ContractStorage {
                 return@map null
             } else {
                 ContractData(
-                    it[KEY_ID] ?: 0L
+                    it[KEY_ID] ?: 0L,
+                    it[KEY_CONTRACT_SUCCEED] ?: false
                 )
             }
         }.asLiveData()
@@ -35,10 +39,12 @@ class ContractStorage {
     suspend fun eraseLastData(context: Context) {
         context.dataStore.edit {
             it.remove(KEY_ID)
+            it.remove(KEY_CONTRACT_SUCCEED)
         }
     }
 
     data class ContractData(
-        val id: Long
+        val id: Long,
+        val isSuccess: Boolean
     )
 }
