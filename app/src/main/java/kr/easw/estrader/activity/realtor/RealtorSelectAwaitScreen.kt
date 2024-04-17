@@ -44,7 +44,7 @@ fun RealtorSelectAwaitScreenInternal(
         if (contract.isSuccess)
             navigator("realtorPdf")
         else
-            navigator("realtorAwait")
+            navigator("realtorContractFailed")
     } else {
         RealtorSelectAwaitScreenLayout(navigator)
     }
