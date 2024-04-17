@@ -42,6 +42,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -86,7 +87,7 @@ fun SignUpInternalPhase1(
     ) {
         var isLoading by remember { mutableStateOf(false) }
         val information by remember { mutableStateOf("회원가입") }
-        var phase by remember { mutableIntStateOf(0) }
+        var phase by remember { mutableIntStateOf(3) }
         var name by remember { mutableStateOf("") }
         var phoneNumber by remember { mutableStateOf("") }
         var id by remember { mutableStateOf("") }
@@ -142,7 +143,7 @@ fun SignUpInternalPhase1(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 36.dp, vertical = 8.dp),
+                    .padding(horizontal = 45.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 OutlinedTextField(
@@ -171,19 +172,19 @@ fun SignUpInternalPhase1(
                     },
                     modifier = Modifier
                         .padding(top = 8.dp)
-                        .weight(1f)
+                        .weight(0.7f)
                         .height(60.dp),
                     colors = ButtonDefaults.buttonColors(AppColors.MAIN_COLOR),
                     shape = RoundedCornerShape(10.dp),
                     //버튼 내부 패딩 조정
                     contentPadding = PaddingValues(
-                        start = 8.dp,
+                        start = 0.dp,
                         top = 0.dp,
-                        end = 8.dp,
+                        end = 0.dp,
                         bottom = 0.dp
                     )
                 ) {
-                    Text(text = "중복 확인", fontSize = 12.sp)
+                    Text(text = "중복\n확인", fontSize = 12.sp, textAlign = TextAlign.Center)
                 }
             }
         }
@@ -230,7 +231,7 @@ fun SignUpInternalPhase1(
 
         Button(modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 35.dp)
+            .padding(horizontal = 45.dp)
             .wrapContentHeight(),
             colors = ButtonDefaults.buttonColors(AppColors.MAIN_COLOR),
             shape = RoundedCornerShape(10.dp),
