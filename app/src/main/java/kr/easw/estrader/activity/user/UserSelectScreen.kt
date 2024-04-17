@@ -124,7 +124,7 @@ fun UserSelectScreenInternal(
                 ) {
                     Image(
                         painter = rememberAsyncImagePainter(
-                            model = "about:blank", placeholder = rememberVectorPainter(
+                            model = target.photo, placeholder = rememberVectorPainter(
                                 image = Icons.Outlined.Image
                             )
                         ),
