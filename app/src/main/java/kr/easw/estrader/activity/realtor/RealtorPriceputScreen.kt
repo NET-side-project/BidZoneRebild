@@ -1,7 +1,8 @@
 package kr.easw.estrader.activity.realtor
 
 import android.content.Context
-import android.widget.Toast
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -21,6 +22,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.runBlocking
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.activity.component.PriceInputPanel
+import kr.easw.estrader.activity.user.component.TitleBarComponentInternal
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.AlignedColumn
@@ -41,28 +43,34 @@ fun RealtorPriceInputScreenInternal(
     navigator: (String) -> Unit = {},
     model: EstraderViewModel = viewModel()
 ) {
+    Column(modifier = Modifier.fillMaxSize()){
+        TitleBarComponentInternal()
+        AlignedColumn(modifier = Modifier.padding(top = 200.dp)) {
 
-    AlignedColumn {
-        val context = LocalContext.current
-        val priceState = remember { mutableLongStateOf(0L) }
-        val pricing by priceState
-        EstraderScreen.Component.PriceInputPanel(priceState)
+            val context = LocalContext.current
+            val priceState = remember { mutableLongStateOf(0L) }
+            val pricing by priceState
+            Text(text = "수수료 제안", fontSize = 20.sp, color = Color.Black)
 
-        Button(
-            onClick = {
-                applyToRecruitment(
-                    recruitmentId, context, pricing, model, navigator
-                )
-            },
-            modifier = Modifier
-                .containerContents()
-                .padding(20.dp),
-            colors = ButtonDefaults.buttonColors(AppColors.MAIN_COLOR),
-            shape = RoundedCornerShape(10.dp)
-        ) {
-            Text(text = "위임 신청", fontSize = 20.sp, color = Color.White)
+            EstraderScreen.Component.PriceInputPanel(priceState)
+
+            Button(
+                onClick = {
+                    applyToRecruitment(
+                        recruitmentId, context, pricing, model, navigator
+                    )
+                },
+                modifier = Modifier
+                    .containerContents()
+                    .padding(20.dp),
+                colors = ButtonDefaults.buttonColors(AppColors.MAIN_COLOR),
+                shape = RoundedCornerShape(10.dp)
+            ) {
+                Text(text = "수수료 제안", fontSize = 20.sp, color = Color.White)
+            }
         }
     }
+
 
 }
 
