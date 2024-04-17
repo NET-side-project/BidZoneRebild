@@ -87,7 +87,7 @@ fun SignUpInternalPhase1(
     ) {
         var isLoading by remember { mutableStateOf(false) }
         val information by remember { mutableStateOf("회원가입") }
-        var phase by remember { mutableIntStateOf(3) }
+        var phase by remember { mutableIntStateOf(0) }
         var name by remember { mutableStateOf("") }
         var phoneNumber by remember { mutableStateOf("") }
         var id by remember { mutableStateOf("") }
