@@ -45,7 +45,9 @@ private fun constructMetadataFrom(item: EstateFetchResponse.DetailedEstateData):
         "사건 번호" to item.caseId,
         "관할 법원" to item.court,
         "주소" to item.address,
-        "가격" to item.pricing.toString(),
+        "최저매수가격" to item.pricing.toString(),
+        // snapshot에 있는 DealerData에 offeringPrice있어서 거기서 추가해야됨
+        //"입찰희망가" to format.format(snapshot.offeringPrice),
         "비고" to item.description
     )
 }

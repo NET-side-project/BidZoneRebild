@@ -174,7 +174,7 @@ private fun RealtorWaitScreenWithContents(
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "잠시만 기다려 주십시오",
+                text = "상세내역을 확인 후\n수수료를 제안해주세요",
                 fontSize = 15.sp,
                 color = AppColors.WHITE,
                 fontWeight = FontWeight.ExtraBold,
