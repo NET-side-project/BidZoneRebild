@@ -63,7 +63,7 @@ class ItemDataRequester(
             requester.request(
                 context,
                 HttpMethod.Get,
-                "/api/v1/user/recruitments/data/${recruitmentId}",
+                "/api/v1/estate/recruitments/data/${recruitmentId}",
                 RecruitmentDataRequest,
                 viewModel.authenticator
             ).onLeft {
