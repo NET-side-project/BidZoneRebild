@@ -37,8 +37,6 @@ import java.text.DecimalFormat
 
 private const val MAX_PRICE_LENGTH = 15
 
-private val DIGIT_MAPPER = DecimalFormat("#,###원")
-
 private val DIGITS = listOf(
     "1", "2", "3", "4", "5", "6", "7", "8", "9", "00", "0", null
 )
@@ -49,17 +47,7 @@ fun PriceInputPanelInternal(priceState: MutableState<Long> = mutableLongStateOf(
     val context = LocalContext.current
     val price by priceState
     HorizontalAlignedColumn(Modifier.containerContents()) {
-        Text(
-            text = DIGIT_MAPPER.format(price),
-            fontSize = 35.sp,
-            color = Color.Black,
-            fontWeight = FontWeight.ExtraBold,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = REGULAR_ELEMENT_PADDING)
-                .padding(bottom = 30.dp),
-            textAlign = TextAlign.Center
-        )
+        AnimatedInputPrice(price = price, modifier = Modifier)
         LocalizedNumberDisplay(priceState)
         DigitPanel(context = context, state = priceState)
     }
