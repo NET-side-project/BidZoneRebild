@@ -4,12 +4,16 @@ import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -45,8 +49,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
+import androidx.lifecycle.viewmodel.compose.viewModel
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.data.AppColors
+import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.AlignedColumn
 import kr.easw.estrader.util.AlignedRow
 import kr.easw.estrader.util.HorizontalAlignedColumn
@@ -64,24 +71,89 @@ import kr.easw.estrader.util.pressClickEffect
 @Preview
 fun UserHomeScreenInternal(navigator: UserScreenNavigator = { _, _ -> }) {
     val context = LocalContext.current
-    Column(
-        modifier = Modifier.containerScrollable(AppColors.LINE_COLOR),
-        horizontalAlignment = Alignment.Start,
-        verticalArrangement = Arrangement.Top
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .containerScrollable(AppColors.MAIN_COLOR_BUTTON)
     ) {
-        ItemSearchComponent(context, navigator)
-        VerticalSpacer(10.dp)
-        IconNavigationComponent(navigator)
-        VerticalSpacer(10.dp)
-        ManualRegionSelectionComponent(context)
-        VerticalSpacer(10.dp)
-        FrequentlyAskedQuestionsComponent()
+        Column(
+            horizontalAlignment = Alignment.Start,
+            verticalArrangement = Arrangement.Top
+        ) {
+            WrappedText(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 20.dp)
+                    .padding(bottom = 65.dp),
+                text = "부동산 경매 O2O 서비스",
+                size = 20.sp,
+                color = Color.White,
+                weight = FontWeight.Normal,
+                align = TextAlign.Center
+            )
+
+            VerticalSpacer(10.dp)
+            VerticalSpacer(10.dp)
+            IconNavigationComponent(navigator,context)
+            FrequentlyAskedQuestionsComponent()
+
+        }
+        UserInfo(
+            context = context,
+            model = EstraderViewModel(),
+            navigator = navigator,
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .offset(y = 80.dp)
+                .zIndex(1f)
+        )
+    }
+}
+
+
+@Composable
+private fun UserInfo(
+    context: Context,
+    model: EstraderViewModel,
+    navigator: UserScreenNavigator,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .border(1.dp, AppColors.LINE_COLOR, RoundedCornerShape(12.dp))
+            .background(Color.White)
+            .padding(16.dp)
+    ) {
+        WrappedText(
+            modifier = Modifier.clickable {
+                if (model.isLoggedIn.value) {
+                    Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(context, "로그인을 해주세요", Toast.LENGTH_SHORT).show()
+                    navigator("sign", false)
+                }
+            },
+            text = "null님",
+            size = 20.sp,
+            weight = FontWeight.Bold
+        )
+        WrappedText(
+            text = "로그인을 해주세요",
+            size = 16.sp,
+            weight = FontWeight.Normal
+        )
     }
 }
 
 @Composable
-private fun ManualRegionSelectionComponent(context: Context) {
-    Column(modifier = Modifier.defaultColumn(background = Color.White)) {
+private fun ManualRegionSelectionComponent(
+    context: Context,
+    modifier: Modifier = Modifier
+) {
+    Column(modifier = modifier.then(Modifier.defaultColumn(background = Color.White))) {
         VerticalSpacer(REGULAR_ELEMENT_PADDING)
         WrappedText("테마 매물 보기", 25.sp, weight = FontWeight.Bold)
         AlignedRow(
@@ -97,7 +169,10 @@ private fun ManualRegionSelectionComponent(context: Context) {
                     .fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                PressablePanelIconButton(image = Icons.Outlined.ClosedCaptionDisabled, text = "유찰 매물") {
+                PressablePanelIconButton(
+                    image = Icons.Outlined.ClosedCaptionDisabled,
+                    text = "유찰 매물"
+                ) {
                     Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
                 }
 
@@ -114,12 +189,14 @@ private fun ManualRegionSelectionComponent(context: Context) {
 }
 
 @Composable
-private fun IconNavigationComponent(navigator: UserScreenNavigator) {
+private fun IconNavigationComponent(navigator: UserScreenNavigator,    context: Context,) {
     HorizontalAlignedColumn(
-        modifier = Modifier.defaultColumn(background = Color.White)
+        modifier = Modifier
+            .defaultColumn(background = Color.White)
+            .fillMaxSize()
+
     ) {
         VerticalSpacer(REGULAR_ELEMENT_PADDING)
-        WrappedText(Modifier.fillMaxWidth(), "대리 위임 시작", 25.sp, weight = FontWeight.Bold)
         Row(
             modifier = Modifier
                 .padding(top = REGULAR_ELEMENT_PADDING)
@@ -138,8 +215,25 @@ private fun IconNavigationComponent(navigator: UserScreenNavigator) {
                 navigator("error", true)
             }
         }
+        Row(
+            modifier = Modifier
+                .padding(top = REGULAR_ELEMENT_PADDING)
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.Start
+        ) {
+            PressablePanelIconButton(image = Icons.Outlined.AccessAlarm, text = "마감 임박 매물") {
+                Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
+            }
+
+            PressablePanelIconButton(image = Icons.Outlined.AssuredWorkload, text = "검증된 매물") {
+                Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        Spacer(modifier = Modifier.weight(1f))
     }
 }
+
 
 @Composable
 private fun PressablePanelIconButton(
@@ -185,7 +279,11 @@ private fun FrequentlyAskedQuestionsComponent() {
 }
 
 @Composable
-private fun ItemSearchComponent(context: Context, navigator: UserScreenNavigator) {
+private fun ItemSearchComponent(
+    context: Context,
+    navigator: UserScreenNavigator,
+    model: EstraderViewModel = viewModel()
+) {
     HorizontalAlignedColumn(
         modifier = Modifier.defaultColumn(background = Color.White),
     ) {
@@ -199,8 +297,12 @@ private fun ItemSearchComponent(context: Context, navigator: UserScreenNavigator
             label = { WrappedText("아파트, 지역, 지하철역, 지역 검색", 14.sp) },
             trailingIcon = {
                 IconButton(onClick = {
-                    Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
-
+                    if (model.isLoggedIn.value) {
+                        Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(context, "로그인을 해주세요", Toast.LENGTH_SHORT).show()
+                        navigator("sign", false)
+                    }
                 }) {
                     Icon(
                         imageVector = Icons.Outlined.Search,
@@ -222,6 +324,23 @@ private fun ItemSearchComponent(context: Context, navigator: UserScreenNavigator
     }
 }
 
+@Composable
+private fun ItemSearchComponent2(
+    context: Context,
+    navigator: UserScreenNavigator,
+    model: EstraderViewModel = viewModel()
+) {
+    HorizontalAlignedColumn(
+        modifier = Modifier.defaultColumn(background = Color.White),
+    ) {
+        var searchMeta by remember { mutableStateOf("") }
+        VerticalSpacer(REGULAR_ELEMENT_PADDING)
+        WrappedText(Modifier.fillMaxWidth(), "부동산 경매 O2O 서비스", 25.sp, weight = FontWeight.Bold)
+        VerticalSpacer(REGULAR_ELEMENT_PADDING)
+        VerticalSpacer(REGULAR_ELEMENT_PADDING)
+        WrappedText(Modifier.fillMaxWidth(), "최근 검색 > ", 15.sp, align = TextAlign.End)
+    }
+}
 
 @Composable
 fun EstraderScreen.Companion.UserHomeScreen(navigator: UserScreenNavigator) =
