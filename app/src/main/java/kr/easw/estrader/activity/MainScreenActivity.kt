@@ -1,5 +1,6 @@
 package kr.easw.estrader.activity
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
@@ -8,9 +9,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navDeepLink
 import com.google.firebase.FirebaseApp
 import kotlinx.coroutines.delay
+import kr.easw.estrader.activity.user.UserMainActivity
 import kr.easw.estrader.data.model.EstraderViewModel
 
 class MainScreenActivity : AppCompatActivity() {
@@ -27,7 +28,8 @@ class MainScreenActivity : AppCompatActivity() {
                         viewModel.runAtUI {
                             delay(3000)
                             println("Navigating Main")
-                            navController.navigate("signin")
+                            this@MainScreenActivity.startActivity(Intent(this@MainScreenActivity, UserMainActivity::class.java))
+                            finish()
                         }
                     }
                 }
@@ -36,9 +38,6 @@ class MainScreenActivity : AppCompatActivity() {
                     EstraderScreen.TitleScreen { navController.navigate(it) }
                 }
 
-                composable("signin") {
-                    EstraderScreen.SignInScreen { navController.navigate(it) }
-                }
                 composable("signup") {
                     EstraderScreen.SignUpScreen { navController.navigate(it) }
                 }
