@@ -1,6 +1,7 @@
 package kr.easw.estrader.data.model
 
 import android.content.Context
+import androidx.compose.runtime.mutableStateOf
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
@@ -34,6 +35,7 @@ class EstraderViewModel : ViewModel() {
 
     val recruitmentData = RecruitmentStorage()
 
+    val isLoggedIn = mutableStateOf(false)
 
     fun runAtIo(block: suspend () -> Unit) {
         viewModelScope.launch(Dispatchers.IO) {
@@ -52,5 +54,10 @@ class EstraderViewModel : ViewModel() {
             block()
         }
     }
-
+    fun loginstate(){
+        isLoggedIn.value = true
+    }
+    fun logout() {
+        isLoggedIn.value = false
+    }
 }
