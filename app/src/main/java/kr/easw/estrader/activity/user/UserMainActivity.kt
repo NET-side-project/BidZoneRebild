@@ -36,6 +36,7 @@ import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
 import kr.easw.estrader.activity.ErrorScreen
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.activity.SignInScreen
 import kr.easw.estrader.activity.component.SimpleLoadingPanel
 import kr.easw.estrader.activity.user.component.TitleBarComponent
 import kr.easw.estrader.activity.user.component.TitleFooterComponent
@@ -95,6 +96,8 @@ class UserMainActivity : AppCompatActivity() {
         var loading by loadingState
         val host = rememberNavController()
         val currentRoute by host.currentBackStackEntryAsState()
+        val navController = rememberNavController()
+
         var requireHeaderFooter by remember { mutableStateOf(true) }
         val router: UserScreenNavigator = { route, header ->
             requireHeaderFooter = header
@@ -125,6 +128,13 @@ class UserMainActivity : AppCompatActivity() {
                 composable("map") {
                     EstraderScreen.UserMapScreen(router)
                 }
+                composable(
+                    route = "signin",
+                    deepLinks = listOf(navDeepLink { uriPattern = "android-app://androidx.navigation/sign" })
+                ) {
+                    EstraderScreen.SignInScreen(router)
+                }
+
                 composable("profile") {
 
                 }
