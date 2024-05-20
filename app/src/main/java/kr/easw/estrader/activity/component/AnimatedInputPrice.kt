@@ -45,9 +45,9 @@ fun AnimatedInputPrice(
                     targetState = "$char$index",
                     transitionSpec = {
                         if (char.toString() != ","){
-                            slideInVertically { it } + fadeIn(tween(800)) with slideOutVertically { -it } + fadeOut(tween(800))
+                            slideInVertically { -it } + fadeIn(tween(800)) with slideOutVertically { -it } + fadeOut(tween(800))
                         } else {
-                            slideInHorizontally { it } + fadeIn(tween(800)) with slideOutHorizontally { -it } + fadeOut(tween(800))
+                            slideInHorizontally { -it } + fadeIn(tween(800)) with slideOutHorizontally { -it } + fadeOut(tween(800))
                         }
                     }
                 ) {state ->
