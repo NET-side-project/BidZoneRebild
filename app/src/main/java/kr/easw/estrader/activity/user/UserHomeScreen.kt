@@ -2,6 +2,7 @@ package kr.easw.estrader.activity.user
 
 import android.content.Context
 import android.widget.Toast
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,7 +17,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccessAlarm
@@ -24,6 +28,7 @@ import androidx.compose.material.icons.outlined.AssuredWorkload
 import androidx.compose.material.icons.outlined.AutoMode
 import androidx.compose.material.icons.outlined.CheckCircleOutline
 import androidx.compose.material.icons.outlined.ClosedCaptionDisabled
+import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.HorizontalDivider
@@ -43,6 +48,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -51,12 +57,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.viewmodel.compose.viewModel
+import coil.compose.rememberAsyncImagePainter
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.common.requests.EstateListFetchResponse
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.AlignedColumn
 import kr.easw.estrader.util.AlignedRow
 import kr.easw.estrader.util.HorizontalAlignedColumn
+import kr.easw.estrader.util.PRICE_FORMAT
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
 import kr.easw.estrader.util.UserScreenNavigator
 import kr.easw.estrader.util.VerticalSpacer
@@ -66,11 +75,11 @@ import kr.easw.estrader.util.containerScrollable
 import kr.easw.estrader.util.defaultColumn
 import kr.easw.estrader.util.pressClickEffect
 
-
 @Composable
 @Preview
 fun UserHomeScreenInternal(navigator: UserScreenNavigator = { _, _ -> }) {
     val context = LocalContext.current
+    val model: EstraderViewModel = viewModel()
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -94,13 +103,13 @@ fun UserHomeScreenInternal(navigator: UserScreenNavigator = { _, _ -> }) {
 
             VerticalSpacer(10.dp)
             VerticalSpacer(10.dp)
-            IconNavigationComponent(navigator,context)
+            IconNavigationComponent(navigator, context)
+            HorizontalEstateList(model, navigator)
             FrequentlyAskedQuestionsComponent()
-
         }
         UserInfo(
             context = context,
-            model = EstraderViewModel(),
+            model = model,
             navigator = navigator,
             modifier = Modifier
                 .align(Alignment.TopCenter)
@@ -110,7 +119,6 @@ fun UserHomeScreenInternal(navigator: UserScreenNavigator = { _, _ -> }) {
     }
 }
 
-
 @Composable
 private fun UserInfo(
     context: Context,
@@ -118,6 +126,8 @@ private fun UserInfo(
     navigator: UserScreenNavigator,
     modifier: Modifier = Modifier
 ) {
+    val isLoggedIn by model.isLoggedIn
+
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -129,22 +139,144 @@ private fun UserInfo(
     ) {
         WrappedText(
             modifier = Modifier.clickable {
-                if (model.isLoggedIn.value) {
+                if (isLoggedIn) {
                     Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
                 } else {
                     Toast.makeText(context, "로그인을 해주세요", Toast.LENGTH_SHORT).show()
                     navigator("sign", false)
                 }
             },
-            text = "null님",
+            text = if (isLoggedIn) "${"유저이름" ?: "알 수 없는 사용자"} 님" else "null님",
             size = 20.sp,
             weight = FontWeight.Bold
         )
         WrappedText(
-            text = "로그인을 해주세요",
+            text = if (isLoggedIn) "로그아웃" else "로그인을 해주세요",
             size = 16.sp,
-            weight = FontWeight.Normal
+            weight = FontWeight.Normal,
+            modifier = Modifier.clickable {
+                if (isLoggedIn) {
+                    model.logout()
+                    Toast.makeText(context, "로그아웃 되었습니다.", Toast.LENGTH_SHORT).show()
+                } else {
+                    navigator("sign", false)
+                }
+            }
         )
+    }
+}
+@Composable
+private fun HorizontalEstateList(viewModel: EstraderViewModel, navigator: UserScreenNavigator) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color.White)
+            .padding(horizontal = 15.dp, vertical = 10.dp)
+    ) {
+        WrappedText(
+            Modifier.fillMaxWidth(),
+            text = "새로운 매물",
+            size = 15.sp,
+            color = Color(84, 147, 255),
+            weight = FontWeight.Bold,
+            align = TextAlign.Center
+        )
+
+        val sampleData = mapOf(
+            1L to EstateListFetchResponse.SimpleEstateData(
+                photo = "https://via.placeholder.com/150",
+                address = "Sample Address 1",
+                court = "Sample Court 1",
+                pricing = 1000000,
+                caseId = "Sample CaseId 1",
+                itemId = 1
+            ),
+            2L to EstateListFetchResponse.SimpleEstateData(
+                photo = "https://via.placeholder.com/150",
+                address = "Sample Address 2",
+                court = "Sample Court 2",
+                pricing = 2000000,
+                caseId = "Sample CaseId 2",
+                itemId = 2
+            ),
+            3L to EstateListFetchResponse.SimpleEstateData(
+                photo = "https://via.placeholder.com/150",
+                address = "Sample Address 3",
+                court = "Sample Court 3",
+                pricing = 3000000,
+                caseId = "Sample CaseId 3",
+                itemId = 3
+            ),
+            4L to EstateListFetchResponse.SimpleEstateData(
+                photo = "https://via.placeholder.com/150",
+                address = "Sample Address 4",
+                court = "Sample Court 4",
+                pricing = 4000000,
+                caseId = "Sample CaseId 4",
+                itemId = 4
+            )
+        )
+        val cacheSnapshot by remember { mutableStateOf(sampleData) }
+
+        LazyRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            items(cacheSnapshot.entries.toList()) { (key, item) ->
+                UserListScreenItemRow(key, item, navigator)
+            }
+        }
+    }
+}
+
+@Composable
+private fun UserListScreenItemRow(
+    key: Long, item: EstateListFetchResponse.SimpleEstateData, navigator: UserScreenNavigator
+) {
+    Column(
+        modifier = Modifier
+            .padding(10.dp)
+            .width(150.dp)
+            .background(Color.White)
+            .clip(RoundedCornerShape(10.dp))
+            .border(1.dp, Color.Gray, RoundedCornerShape(10.dp))
+            .clickable {
+                navigator("itemDetail/$key", true)
+            },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Top,
+    ) {
+        Image(
+            painter = rememberAsyncImagePainter(
+                model = item.photo, placeholder = rememberVectorPainter(
+                    image = Icons.Outlined.Image
+                ),
+
+                ),
+            contentDescription = null,
+            modifier = Modifier
+                .padding(5.dp)
+                .size(100.dp)
+                .border(1.dp, Color.DarkGray)
+            ,
+
+            )
+        UserListScreenItemRowDescription(item)
+    }
+}
+
+@Composable
+private fun UserListScreenItemRowDescription(item: EstateListFetchResponse.SimpleEstateData) {
+    Column(
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(10.dp)
+    ) {
+        WrappedText(item.address, 13.sp, weight = FontWeight.Light)
+        WrappedText(item.court, 13.sp, weight = FontWeight.Light)
+        WrappedText(PRICE_FORMAT.format(item.pricing), 13.sp, weight = FontWeight.Light)
     }
 }
 
@@ -189,12 +321,11 @@ private fun ManualRegionSelectionComponent(
 }
 
 @Composable
-private fun IconNavigationComponent(navigator: UserScreenNavigator,    context: Context,) {
+private fun IconNavigationComponent(navigator: UserScreenNavigator, context: Context) {
     HorizontalAlignedColumn(
         modifier = Modifier
             .defaultColumn(background = Color.White)
             .fillMaxSize()
-
     ) {
         VerticalSpacer(REGULAR_ELEMENT_PADDING)
         Row(
@@ -233,7 +364,6 @@ private fun IconNavigationComponent(navigator: UserScreenNavigator,    context: 
         Spacer(modifier = Modifier.weight(1f))
     }
 }
-
 
 @Composable
 private fun PressablePanelIconButton(
