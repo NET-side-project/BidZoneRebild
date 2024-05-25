@@ -38,7 +38,6 @@ import kr.easw.estrader.activity.ErrorScreen
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.activity.SignInScreen
 import kr.easw.estrader.activity.component.SimpleLoadingPanel
-import kr.easw.estrader.activity.user.component.TitleBarComponent
 import kr.easw.estrader.activity.user.component.TitleFooterComponent
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.util.LoadingPanelToggle
@@ -110,7 +109,6 @@ class UserMainActivity : AppCompatActivity() {
                 .fillMaxSize()
                 .background(AppColors.WHITE)
         ) {
-            if (requireHeaderFooter) EstraderScreen.Component.TitleBarComponent()
             NavHost(
                 navController = host,
                 startDestination = "home",
