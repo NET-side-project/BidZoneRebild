@@ -31,6 +31,7 @@ import androidx.compose.material.icons.outlined.ClosedCaptionDisabled
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.YoutubeSearchedFor
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -352,11 +353,11 @@ private fun IconNavigationComponent(navigator: UserScreenNavigator, context: Con
                 .fillMaxWidth(),
             horizontalArrangement = Arrangement.Start
         ) {
-            PressablePanelIconButton(image = Icons.Outlined.AccessAlarm, text = "마감 임박 매물") {
-                navigator("webview?url=https://www.naver.com", true)
+            PressablePanelIconButton(image = Icons.Outlined.AssuredWorkload, text = "사이트 방문") {
+                navigator("webview?url=https://www.courtauction.go.kr/", true)
             }
 
-            PressablePanelIconButton(image = Icons.Outlined.AssuredWorkload, text = "검증된 매물") {
+            PressablePanelIconButton(image = Icons.Outlined.YoutubeSearchedFor, text = "검증된 매물") {
                 navigator("webview?url=https://www.naver.com", true)
 
             }
