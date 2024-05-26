@@ -2,6 +2,7 @@ package kr.easw.estrader.activity.user
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -48,6 +49,7 @@ import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
 import kr.easw.estrader.util.UserScreenNavigator
 import kr.easw.estrader.util.VerticalSpacer
 import kr.easw.estrader.util.WrappedText
+import java.net.URLEncoder
 
 @Preview
 @Composable
@@ -78,7 +80,7 @@ fun ItemDetailScreenInternal(
             Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING * 2))
             Image(
                 painter = rememberAsyncImagePainter(
-                    model = "about:blank", placeholder = rememberVectorPainter(
+                    model = data.images ?: "about:blank", placeholder = rememberVectorPainter(
                         image = Icons.Outlined.Image
                     )
                 ),
@@ -109,7 +111,7 @@ fun ItemDetailScreenInternal(
                 )
             }
             Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
-            ItemDetailTable(data)
+            ItemDetailTable(data, navigator)
             Button(
                 onClick = { navigator("suggestPrice/${itemId}", true) },
                 modifier = Modifier
@@ -147,9 +149,8 @@ fun ItemDetailScreenInternal(
         }
     }
 }
-
 @Composable
-fun ItemDetailTable(item: EstateFetchResponse.DetailedEstateData) {
+fun ItemDetailTable(item: EstateFetchResponse.DetailedEstateData, navigator: UserScreenNavigator) {
     Column(
         modifier = Modifier
             .padding(horizontal = 20.dp)
@@ -171,7 +172,12 @@ fun ItemDetailTable(item: EstateFetchResponse.DetailedEstateData) {
                 WrappedText(value, 15.sp, weight = FontWeight.Light)
             }
         }
-
+        Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
+        Text(
+            text = "매물 보러가기",
+            color = Color.Blue,
+            modifier = Modifier.clickable { siteurl(item, navigator) }
+        )
     }
 }
 
@@ -185,6 +191,23 @@ private fun constructMetadataFrom(item: EstateFetchResponse.DetailedEstateData):
     )
 }
 
+fun modifyUrl(jiwonNm: String, caseNumber: String): String {
+    val encodedJiwonNm = URLEncoder.encode(jiwonNm, "EUC-KR")
+
+    val caseYear = caseNumber.substring(0, 4)
+    val caseSer = caseNumber.substring(6)
+
+    return "https://www.courtauction.go.kr/RetrieveRealEstMulDetailInfo.laf?" +
+            "jiwonNm=$encodedJiwonNm&saYear=$caseYear&saSer=$caseSer" +
+            "&_CUR_SRNID=PNO102014&_CUR_CMD=InitMulSrch.laf&_SRCH_SRNID=PNO102014&_NEXT_CMD=RetrieveRealEstMulDetailInfo.laf"
+}
+private fun siteurl(item: EstateFetchResponse.DetailedEstateData, navigator: UserScreenNavigator) {
+    val jiwonNmValue = item.court
+    val textViewText = item.caseId
+
+    val newUrl = modifyUrl(jiwonNmValue, textViewText)
+    navigator("webview?url=$newUrl", true)
+}
 @Composable
 fun EstraderScreen.Companion.ItemDetailScreen(itemId: Long, navigator: UserScreenNavigator) =
     ItemDetailScreenInternal(itemId, navigator)
