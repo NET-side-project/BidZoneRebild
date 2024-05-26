@@ -353,11 +353,12 @@ private fun IconNavigationComponent(navigator: UserScreenNavigator, context: Con
             horizontalArrangement = Arrangement.Start
         ) {
             PressablePanelIconButton(image = Icons.Outlined.AccessAlarm, text = "마감 임박 매물") {
-                Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
+                navigator("webview?url=https://www.naver.com", true)
             }
 
             PressablePanelIconButton(image = Icons.Outlined.AssuredWorkload, text = "검증된 매물") {
-                Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
+                navigator("webview?url=https://www.naver.com", true)
+
             }
         }
 

@@ -39,6 +39,7 @@ import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.activity.SignInScreen
 import kr.easw.estrader.activity.component.SimpleLoadingPanel
 import kr.easw.estrader.activity.user.component.TitleFooterComponent
+import kr.easw.estrader.activity.user.component.WebViewScreen
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.util.LoadingPanelToggle
 import kr.easw.estrader.util.UserScreenNavigator
@@ -208,6 +209,12 @@ class UserMainActivity : AppCompatActivity() {
                         requireHeaderFooter = header
                         host.navigate(route)
                     }
+                }
+                composable(
+                    route = "webview?url={url}",
+                    arguments = listOf(navArgument("url") { type = NavType.StringType })
+                ) {
+                    WebViewScreen(mUrl = it.arguments?.getString("url") ?: "")
                 }
             }
             if (requireHeaderFooter) {
