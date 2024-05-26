@@ -133,7 +133,12 @@ class UserMainActivity : AppCompatActivity() {
                 ) {
                     EstraderScreen.SignInScreen(router)
                 }
-
+                composable(
+                    route = "webview?url={url}",
+                    arguments = listOf(navArgument("url") { type = NavType.StringType })
+                ) {
+                    WebViewScreen(mUrl = it.arguments?.getString("url") ?: "")
+                }
                 composable("profile") {
 
                 }
