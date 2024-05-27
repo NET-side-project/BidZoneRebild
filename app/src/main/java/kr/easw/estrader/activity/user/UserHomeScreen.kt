@@ -23,13 +23,11 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AccessAlarm
 import androidx.compose.material.icons.outlined.AssuredWorkload
-import androidx.compose.material.icons.outlined.AutoMode
 import androidx.compose.material.icons.outlined.CheckCircleOutline
-import androidx.compose.material.icons.outlined.ClosedCaptionDisabled
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Map
+import androidx.compose.material.icons.outlined.NewLabel
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.YoutubeSearchedFor
 import androidx.compose.material3.HorizontalDivider
@@ -64,7 +62,6 @@ import kr.easw.estrader.common.requests.EstateListFetchResponse
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.AlignedColumn
-import kr.easw.estrader.util.AlignedRow
 import kr.easw.estrader.util.HorizontalAlignedColumn
 import kr.easw.estrader.util.PRICE_FORMAT
 import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
@@ -103,7 +100,6 @@ fun UserHomeScreenInternal(navigator: UserScreenNavigator = { _, _ -> }) {
             )
 
             VerticalSpacer(10.dp)
-            VerticalSpacer(10.dp)
             IconNavigationComponent(navigator, context)
             HorizontalEstateList(model, navigator)
             FrequentlyAskedQuestionsComponent()
@@ -119,7 +115,8 @@ fun UserHomeScreenInternal(navigator: UserScreenNavigator = { _, _ -> }) {
         )
     }
 }
-
+// 로그인 후에 null님을 유저 이름으로 변경
+// 물건 정보는 볼 수 있는데 위임신청하면 로그인 해달라고 하기
 @Composable
 private fun UserInfo(
     context: Context,
@@ -147,12 +144,12 @@ private fun UserInfo(
                     navigator("sign", false)
                 }
             },
-            text = if (isLoggedIn) "${"유저이름" ?: "알 수 없는 사용자"} 님" else "null님",
+            text = if (isLoggedIn) "${"유저이름" ?: "알 수 없는 사용자"} 님" else "안녕하세요!",
             size = 20.sp,
             weight = FontWeight.Bold
         )
         WrappedText(
-            text = if (isLoggedIn) "로그아웃" else "로그인을 해주세요",
+            text = if (isLoggedIn) "로그아웃" else "부동산 경매 O2O 서비스에 오신것을 환영합니다.",
             size = 16.sp,
             weight = FontWeight.Normal,
             modifier = Modifier.clickable {
@@ -182,7 +179,7 @@ private fun HorizontalEstateList(viewModel: EstraderViewModel, navigator: UserSc
             weight = FontWeight.Bold,
             align = TextAlign.Center
         )
-
+// 더미 데이터 넣음 가격 옆에 최저 입찰가랑 가격 차이 100000(70%)이런식으로 넣어야 해서 나중에 String으로 값 넣어야댐
         val sampleData = mapOf(
             1L to EstateListFetchResponse.SimpleEstateData(
                 photo = "https://via.placeholder.com/150",
@@ -215,6 +212,14 @@ private fun HorizontalEstateList(viewModel: EstraderViewModel, navigator: UserSc
                 pricing = 4000000,
                 caseId = "Sample CaseId 4",
                 itemId = 4
+            ),
+            5L to EstateListFetchResponse.SimpleEstateData(
+                photo = "https://via.placeholder.com/150",
+                address = "Sample Address 5",
+                court = "Sample Court 5",
+                pricing = 5000000,
+                caseId = "Sample CaseId 5",
+                itemId = 5
             )
         )
         val cacheSnapshot by remember { mutableStateOf(sampleData) }
@@ -241,6 +246,7 @@ private fun UserListScreenItemRow(
             .background(Color.White)
             .clip(RoundedCornerShape(10.dp))
             .border(1.dp, Color.Gray, RoundedCornerShape(10.dp))
+            .padding(top = 10.dp)
             .clickable {
                 navigator("itemDetail/$key", true)
             },
@@ -282,46 +288,6 @@ private fun UserListScreenItemRowDescription(item: EstateListFetchResponse.Simpl
 }
 
 @Composable
-private fun ManualRegionSelectionComponent(
-    context: Context,
-    modifier: Modifier = Modifier
-) {
-    Column(modifier = modifier.then(Modifier.defaultColumn(background = Color.White))) {
-        VerticalSpacer(REGULAR_ELEMENT_PADDING)
-        WrappedText("테마 매물 보기", 25.sp, weight = FontWeight.Bold)
-        AlignedRow(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(100.dp)
-                .clip(RoundedCornerShape(2.dp))
-                .padding(top = REGULAR_ELEMENT_PADDING)
-                .background(Color.White),
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                PressablePanelIconButton(
-                    image = Icons.Outlined.ClosedCaptionDisabled,
-                    text = "유찰 매물"
-                ) {
-                    Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
-                }
-
-                PressablePanelIconButton(image = Icons.Outlined.AssuredWorkload, text = "검증된 매물") {
-                    Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
-                }
-
-                PressablePanelIconButton(image = Icons.Outlined.AccessAlarm, text = "마감 임박 매물") {
-                    Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
-    }
-}
-
-@Composable
 private fun IconNavigationComponent(navigator: UserScreenNavigator, context: Context) {
     HorizontalAlignedColumn(
         modifier = Modifier
@@ -331,35 +297,35 @@ private fun IconNavigationComponent(navigator: UserScreenNavigator, context: Con
         VerticalSpacer(REGULAR_ELEMENT_PADDING)
         Row(
             modifier = Modifier
-                .padding(top = REGULAR_ELEMENT_PADDING)
                 .fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            PressablePanelIconButton(image = Icons.Outlined.Map, text = "지도 보기") {
-                navigator("map", true)
-            }
 
-            PressablePanelIconButton(image = Icons.Outlined.AutoMode, text = "진행 중 매물") {
+
+            PressablePanelIconButton(image = Icons.Outlined.NewLabel, text = "최신 매물 보기") {
                 navigator("list", true)
             }
 
-            PressablePanelIconButton(image = Icons.Outlined.CheckCircleOutline, text = "완료 매물") {
+            PressablePanelIconButton(image = Icons.Outlined.CheckCircleOutline, text = "관심 매물") {
                 navigator("error", true)
+            }
+
+            PressablePanelIconButton(image = Icons.Outlined.YoutubeSearchedFor, text = "안전 매물") {
+                navigator("webview?url=https://www.naver.com", true)
+
             }
         }
         Row(
             modifier = Modifier
-                .padding(top = REGULAR_ELEMENT_PADDING)
+
                 .fillMaxWidth(),
             horizontalArrangement = Arrangement.Start
         ) {
+            PressablePanelIconButton(image = Icons.Outlined.Map, text = "지도 보기") {
+                navigator("map", true)
+            }
             PressablePanelIconButton(image = Icons.Outlined.AssuredWorkload, text = "사이트 방문") {
                 navigator("webview?url=https://www.courtauction.go.kr/", true)
-            }
-
-            PressablePanelIconButton(image = Icons.Outlined.YoutubeSearchedFor, text = "검증된 매물") {
-                navigator("webview?url=https://www.naver.com", true)
-
             }
         }
 
@@ -376,7 +342,7 @@ private fun PressablePanelIconButton(
             .widthIn(120.dp)
             .heightIn(120.dp)
             .padding(10.dp)
-            .border(1.dp, color = Color.Gray, shape = RoundedCornerShape(2.dp))
+//            .border(1.dp, color = Color.Gray, shape = RoundedCornerShape(2.dp))
             .pressClickEffect(onClick),
     ) {
         Icon(
