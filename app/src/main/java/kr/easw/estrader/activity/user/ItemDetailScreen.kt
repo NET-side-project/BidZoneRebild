@@ -109,7 +109,7 @@ fun ItemDetailScreenInternal(
                         fontSize = 20.sp,
                         color = AppColors.DEFAULT_COLOR,
                         fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 15.dp),
+                        modifier = Modifier.padding(horizontal = 15.dp, vertical = 10.dp),
                         textAlign = TextAlign.Center
                     )
                 }
@@ -182,14 +182,13 @@ fun ItemDetailScreenInternal(
                     onClick = { navigator("suggestPrice/${itemId}", true) },
                     modifier = Modifier
                         .wrapContentWidth()
-                        .wrapContentHeight()
-                        .padding(10.dp),
+                        .wrapContentHeight(),
                     colors = ButtonDefaults.buttonColors(AppColors.MAIN_COLOR),
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Text(
                         text = "대리 위임 요청하기",
-                        fontSize = 10.sp
+                        fontSize = 16.sp
                     )
                 }
             }
