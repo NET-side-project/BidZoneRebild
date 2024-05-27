@@ -108,7 +108,7 @@ private fun UserListScreenHeader() {
         WrappedText(
             Modifier.fillMaxWidth(),
             "최근 등록 매물",
-            15.sp,
+            16.sp,
             Color.White,
             FontWeight.Bold,
             TextAlign.Center
@@ -174,14 +174,14 @@ private fun RowScope.UserListScreenItemRowDescription(item: EstateListFetchRespo
             verticalAlignment = Alignment.Top
         ) {
             Column {
-                WrappedText(item.caseId, 15.sp, weight = FontWeight.Light)
-                WrappedText(item.court, 15.sp, weight = FontWeight.Light)
+                WrappedText(item.caseId, 14.sp, weight = FontWeight.Light)
+                WrappedText(item.court, 14.sp, weight = FontWeight.Light)
             }
             Spacer(modifier = Modifier.weight(1f))
             HeartIcon()
         }
-        WrappedText(item.address, 15.sp, weight = FontWeight.Light)
-        WrappedText("최저입찰가 : " + PRICE_FORMAT.format(item.pricing), 15.sp, weight = FontWeight.Light)
+        WrappedText(item.address, 14.sp, weight = FontWeight.Light)
+        WrappedText("최저입찰가 : " + PRICE_FORMAT.format(item.pricing), 14.sp, weight = FontWeight.Light)
     }
 }
 
@@ -196,7 +196,7 @@ fun HeartIcon() {
     // Define animated values
     val tint by animateColorAsState(
         targetValue = if (isLiked) Color.Red else Color.Gray,
-        animationSpec = tween(durationMillis = 300), label = ""
+        animationSpec = tween(durationMillis = 300)
     )
 
     LaunchedEffect(isLiked) {
@@ -214,8 +214,14 @@ fun HeartIcon() {
         contentDescription = if (isLiked) "Liked" else "Not Liked",
         tint = tint,
         modifier = Modifier
-            .size((24 * scale.value).dp)
-            .clickable { isLiked = !isLiked }
+            .size(24.dp * scale.value)
+            .clickable {
+                coroutineScope.launch {
+                    isLiked = !isLiked
+                    scale.animateTo(1.2f, animationSpec = tween(200))
+                    scale.animateTo(1f, animationSpec = tween(200))
+                }
+            }
     )
 }
 
