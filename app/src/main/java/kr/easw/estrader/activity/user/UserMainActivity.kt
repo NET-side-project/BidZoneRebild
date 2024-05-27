@@ -202,24 +202,12 @@ class UserMainActivity : AppCompatActivity() {
                 composable("contractFailed") {
                     EstraderScreen.UserDelegateFailedScreen(router)
                 }
-                composable("contractComplete") {
-                    EstraderScreen.UserDelegateDoneScreen { route, header ->
-                        requireHeaderFooter = header
-                        host.navigate(route)
-                    }
-                }
                 composable("confirmScreen/{recruitmentId}",
                     arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })) {
                     EstraderScreen.UserConfirmScreen(it.arguments!!.getLong("recruitmentId")) { route, header ->
                         requireHeaderFooter = header
                         host.navigate(route)
                     }
-                }
-                composable(
-                    route = "webview?url={url}",
-                    arguments = listOf(navArgument("url") { type = NavType.StringType })
-                ) {
-                    WebViewScreen(mUrl = it.arguments?.getString("url") ?: "")
                 }
             }
             if (requireHeaderFooter) {
