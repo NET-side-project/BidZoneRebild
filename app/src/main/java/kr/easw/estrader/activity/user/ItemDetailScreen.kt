@@ -148,7 +148,6 @@ fun ItemDetailScreenInternal(
             }
             Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
             Divider(color = AppColors.LINE_COLOR, thickness = 10.dp)
-            Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
             Text(
                 text = "해당 경매에 관심이 있으신가요?",
                 fontSize = 20.sp,
@@ -159,7 +158,6 @@ fun ItemDetailScreenInternal(
                     .wrapContentHeight()
                     .align(Alignment.Start)
             )
-            Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceAround,
