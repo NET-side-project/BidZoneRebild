@@ -210,9 +210,15 @@ class UserMainActivity : AppCompatActivity() {
                     }
                 }
             }
+            //requireHeaderFooter 변동 고정
             if (requireHeaderFooter) {
                 EstraderScreen.Component.TitleFooterComponent(destinationProvider = {
-                    currentRoute?.destination?.route ?: ""
+                    val route = currentRoute?.destination?.route ?: ""
+                    if (route == "home" || route == "list" || route.startsWith("itemDetail/") || route == "map" || route == "profile") {
+                        route
+                    } else {
+                        ""
+                    }
                 }) {
                     host.navigate(it)
                 }
