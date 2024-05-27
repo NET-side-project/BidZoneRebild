@@ -8,6 +8,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -22,6 +23,7 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -174,14 +176,14 @@ private fun RowScope.UserListScreenItemRowDescription(item: EstateListFetchRespo
             verticalAlignment = Alignment.Top
         ) {
             Column {
-                WrappedText(item.caseId, 14.sp, weight = FontWeight.Light)
-                WrappedText(item.court, 14.sp, weight = FontWeight.Light)
+                WrappedText(item.caseId, 15.sp, weight = FontWeight.Light)
+                WrappedText(item.court, 15.sp, weight = FontWeight.Light)
             }
             Spacer(modifier = Modifier.weight(1f))
             HeartIcon()
         }
-        WrappedText(item.address, 14.sp, weight = FontWeight.Light)
-        WrappedText("최저입찰가 : " + PRICE_FORMAT.format(item.pricing), 14.sp, weight = FontWeight.Light)
+        WrappedText(item.address, 15.sp, weight = FontWeight.Light)
+        WrappedText("최저입찰가 : " + PRICE_FORMAT.format(item.pricing), 15.sp, weight = FontWeight.Light)
     }
 }
 
@@ -209,20 +211,23 @@ fun HeartIcon() {
             }
         }
     }
-    Icon(
-        imageVector = if (isLiked) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
-        contentDescription = if (isLiked) "Liked" else "Not Liked",
-        tint = tint,
+    IconButton(
+        onClick = {
+            coroutineScope.launch {
+                isLiked = !isLiked
+                scale.animateTo(1.2f, animationSpec = tween(200))
+                scale.animateTo(1f, animationSpec = tween(200))
+            }
+        },
         modifier = Modifier
             .size(24.dp * scale.value)
-            .clickable {
-                coroutineScope.launch {
-                    isLiked = !isLiked
-                    scale.animateTo(1.2f, animationSpec = tween(200))
-                    scale.animateTo(1f, animationSpec = tween(200))
-                }
-            }
-    )
+    ) {
+        Icon(
+            imageVector = if (isLiked) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+            contentDescription = if (isLiked) "Liked" else "Not Liked",
+            tint = tint
+        )
+    }
 }
 
 @Composable
