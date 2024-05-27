@@ -140,9 +140,11 @@ class UserMainActivity : AppCompatActivity() {
                     WebViewScreen(mUrl = it.arguments?.getString("url") ?: "")
                 }
                 composable("profile") {
-
+                    EstraderScreen.UserProfileScreen(router)
                 }
-
+                composable("userinfochange") {
+                    EstraderScreen.UserProfileChangeScreen(router)
+                }
                 composable(
                     "itemDetail/{itemId}",
                     arguments = listOf(navArgument("itemId") { type = NavType.LongType })
