@@ -198,13 +198,13 @@ private fun SignInToolBar(navigator: UserScreenNavigator, loadingState: State<Bo
         horizontalArrangement = Arrangement.SpaceEvenly
     ) {
         Text(text = "회원가입", color = Color.Black, modifier = Modifier.clickable {
-            if (!isLoading) navigator("signup", true)
+            if (!isLoading) navigator("signup", false)
         })
         Text(text = "아이디 찾기", color = Color.Black, modifier = Modifier.clickable {
-            navigator("findId", true)
+            navigator("findId", false)
         })
         Text(text = "비밀번호 찾기", color = Color.Black, modifier = Modifier.clickable {
-            navigator("resetPassword", true)
+            navigator("resetPassword", false)
         })
     }
 }
