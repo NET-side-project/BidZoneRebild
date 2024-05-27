@@ -9,9 +9,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Divider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -28,11 +29,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -73,56 +78,123 @@ fun ItemDetailScreenInternal(
             .verticalScroll(rememberScrollState())
             .wrapContentHeight()
             .fillMaxWidth()
-            .padding(20.dp)
         Column(
             modifier = columnModifier, horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING * 2))
             Image(
                 painter = rememberAsyncImagePainter(
-                    model = data.images ?: "about:blank", placeholder = rememberVectorPainter(
+                    model = data.images[0], placeholder = rememberVectorPainter(
                         image = Icons.Outlined.Image
                     )
                 ),
                 contentDescription = null,
+                contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .padding(10.dp)
                     .fillMaxWidth()
                     .wrapContentHeight()
-                    .border(1.dp, Color.Black),
             )
             Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
             Row(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp),
-                verticalAlignment = Alignment.CenterVertically
+                    .padding(horizontal = 20.dp)
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.Start
             ) {
-                Text(
-                    text = data.caseId,
-                    fontSize = 20.sp,
-                    color = AppColors.DEFAULT_COLOR,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier
-                        .width(150.dp)
-                        .fillMaxWidth()
-                        .border(1.dp, AppColors.DEFAULT_COLOR, shape = RoundedCornerShape(3.dp)),
-                    textAlign = TextAlign.Center
-                )
+                Row(
+                    modifier = Modifier.border(1.dp, AppColors.DEFAULT_COLOR, shape = RoundedCornerShape(3.dp)),
+                ) {
+                    Text(
+                        text = data.caseId,
+                        fontSize = 20.sp,
+                        color = AppColors.DEFAULT_COLOR,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 15.dp),
+                        textAlign = TextAlign.Center
+                    )
+                }
             }
             Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
             ItemDetailTable(data, navigator)
-            Button(
-                onClick = { navigator("suggestPrice/${itemId}", true) },
+            Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
+            Text(
+                text = "관련 이미지",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
                 modifier = Modifier
+                    .padding(20.dp)
                     .fillMaxWidth()
                     .wrapContentHeight()
-                    .padding(20.dp),
-                colors = ButtonDefaults.buttonColors(AppColors.MAIN_COLOR),
-                shape = RoundedCornerShape(10.dp)
-            ) {
-                Text(text = "위임 신청")
+                    .align(Alignment.Start)
+            )
+            // images
+            for (image in data.images) {
+                Image(
+                    painter = rememberAsyncImagePainter(
+                        model = image, placeholder = rememberVectorPainter(
+                            image = Icons.Outlined.Image
+                        )
+                    ),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .padding(10.dp)
+                        .fillMaxWidth()
+                        .wrapContentHeight()
+                        .clip(RoundedCornerShape(5.dp)),
+                )
             }
+            Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
+            Divider(color = AppColors.LINE_COLOR, thickness = 10.dp)
+            Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
+            Text(
+                text = "해당 경매에 관심이 있으신가요?",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .padding(20.dp)
+                    .fillMaxWidth()
+                    .wrapContentHeight()
+                    .align(Alignment.Start)
+            )
+            Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceAround,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = "취소하기",
+                    color = Color.Gray,
+                    fontSize = 20.sp,
+                    style = TextStyle(
+                        fontWeight = FontWeight.Bold,
+                        textDecoration = TextDecoration.Underline
+                    ),
+                    modifier = Modifier
+                        .clickable { navigator("list", true) }
+                        .wrapContentWidth()
+                        .wrapContentHeight()
+                        .padding(10.dp)
+                )
+
+                Button(
+                    onClick = { navigator("suggestPrice/${itemId}", true) },
+                    modifier = Modifier
+                        .wrapContentWidth()
+                        .wrapContentHeight()
+                        .padding(10.dp),
+                    colors = ButtonDefaults.buttonColors(AppColors.MAIN_COLOR),
+                    shape = RoundedCornerShape(10.dp)
+                ) {
+                    Text(
+                        text = "대리 위임 요청하기",
+                        fontSize = 10.sp
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
+            Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
         }
     } else {
         Column(
@@ -171,6 +243,10 @@ fun ItemDetailTable(item: EstateFetchResponse.DetailedEstateData, navigator: Use
                 )
                 WrappedText(value, 15.sp, weight = FontWeight.Light)
             }
+            if (key == "매각 기일") {
+                Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
+                Divider(color = AppColors.LINE_COLOR, thickness = 1.dp)
+            }
         }
         Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING))
         Text(
@@ -183,24 +259,28 @@ fun ItemDetailTable(item: EstateFetchResponse.DetailedEstateData, navigator: Use
 
 private fun constructMetadataFrom(item: EstateFetchResponse.DetailedEstateData): Map<String, String> {
     return mapOf(
+        "위치" to item.address,
+        "종류" to "Type",
+        "최저입찰가" to item.pricing.toString(),
         "사건 번호" to item.caseId,
         "관할 법원" to item.court,
-        "주소" to item.address,
-        "가격" to item.pricing.toString(),
-        "비고" to item.description
+        "매각 기일" to "date sold",
+        "비고" to item.description,
+        "상세 정보" to "눌러서 자세히 보기"
     )
 }
-
+//url 맞게끔 수정해야댐
 fun modifyUrl(jiwonNm: String, caseNumber: String): String {
     val encodedJiwonNm = URLEncoder.encode(jiwonNm, "EUC-KR")
 
     val caseYear = caseNumber.substring(0, 4)
-    val caseSer = caseNumber.substring(6)
+    val caseSer = caseNumber.substring(4)  // 사건번호 형식에 맞춰 인덱스 수정
 
     return "https://www.courtauction.go.kr/RetrieveRealEstMulDetailInfo.laf?" +
             "jiwonNm=$encodedJiwonNm&saYear=$caseYear&saSer=$caseSer" +
             "&_CUR_SRNID=PNO102014&_CUR_CMD=InitMulSrch.laf&_SRCH_SRNID=PNO102014&_NEXT_CMD=RetrieveRealEstMulDetailInfo.laf"
 }
+
 private fun siteurl(item: EstateFetchResponse.DetailedEstateData, navigator: UserScreenNavigator) {
     val jiwonNmValue = item.court
     val textViewText = item.caseId
@@ -208,6 +288,7 @@ private fun siteurl(item: EstateFetchResponse.DetailedEstateData, navigator: Use
     val newUrl = modifyUrl(jiwonNmValue, textViewText)
     navigator("webview?url=$newUrl", true)
 }
+
 @Composable
 fun EstraderScreen.Companion.ItemDetailScreen(itemId: Long, navigator: UserScreenNavigator) =
     ItemDetailScreenInternal(itemId, navigator)
