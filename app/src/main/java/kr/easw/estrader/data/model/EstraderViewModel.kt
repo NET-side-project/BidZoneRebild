@@ -22,8 +22,7 @@ class EstraderViewModel : ViewModel() {
     private val mainScope = MainScope()
 
     //    val requester = Requester("https://estrader.easw.trinarywolf.net/")
-//    val requester = Requester("http://fixed.trinarywolf.net:1883/")
-    val requester = Requester("https://df89-203-255-93-2.ngrok-free.app")
+    val requester = Requester("http://fixed.trinarywolf.net:1883/")
 
     val authenticator = Authenticator(requester, this)
 
