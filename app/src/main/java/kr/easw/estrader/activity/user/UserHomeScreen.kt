@@ -2,6 +2,13 @@ package kr.easw.estrader.activity.user
 
 import android.content.Context
 import android.widget.Toast
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandIn
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -28,14 +35,12 @@ import androidx.compose.material.icons.outlined.CheckCircleOutline
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.NewLabel
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.YoutubeSearchedFor
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -72,7 +77,6 @@ import kr.easw.estrader.util.containerContents
 import kr.easw.estrader.util.containerScrollable
 import kr.easw.estrader.util.defaultColumn
 import kr.easw.estrader.util.pressClickEffect
-
 @Composable
 @Preview
 fun UserHomeScreenInternal(navigator: UserScreenNavigator = { _, _ -> }) {
@@ -115,8 +119,7 @@ fun UserHomeScreenInternal(navigator: UserScreenNavigator = { _, _ -> }) {
         )
     }
 }
-// 로그인 후에 null님을 유저 이름으로 변경
-// 물건 정보는 볼 수 있는데 위임신청하면 로그인 해달라고 하기
+
 @Composable
 private fun UserInfo(
     context: Context,
@@ -133,7 +136,7 @@ private fun UserInfo(
             .clip(RoundedCornerShape(12.dp))
             .border(1.dp, AppColors.LINE_COLOR, RoundedCornerShape(12.dp))
             .background(Color.White)
-            .padding(16.dp)
+            .padding(15.dp)
     ) {
         WrappedText(
             modifier = Modifier.clickable {
@@ -163,6 +166,7 @@ private fun UserInfo(
         )
     }
 }
+
 @Composable
 private fun HorizontalEstateList(viewModel: EstraderViewModel, navigator: UserScreenNavigator) {
     Column(
@@ -174,12 +178,12 @@ private fun HorizontalEstateList(viewModel: EstraderViewModel, navigator: UserSc
         WrappedText(
             Modifier.fillMaxWidth(),
             text = "새로운 매물",
-            size = 15.sp,
+            size = 16.sp,
             color = Color(84, 147, 255),
             weight = FontWeight.Bold,
             align = TextAlign.Center
         )
-// 더미 데이터 넣음 가격 옆에 최저 입찰가랑 가격 차이 100000(70%)이런식으로 넣어야 해서 나중에 String으로 값 넣어야댐
+
         val sampleData = mapOf(
             1L to EstateListFetchResponse.SimpleEstateData(
                 photo = "https://via.placeholder.com/150",
@@ -342,7 +346,6 @@ private fun PressablePanelIconButton(
             .widthIn(120.dp)
             .heightIn(120.dp)
             .padding(10.dp)
-//            .border(1.dp, color = Color.Gray, shape = RoundedCornerShape(2.dp))
             .pressClickEffect(onClick),
     ) {
         Icon(
@@ -361,82 +364,70 @@ private fun FrequentlyAskedQuestionsComponent() {
         WrappedText(Modifier.fillMaxWidth(), "자주 묻는 질문", 25.sp, weight = FontWeight.Bold)
         VerticalSpacer(REGULAR_ELEMENT_PADDING)
         val texts = listOf("매물 등록 방법", "입찰 전 분석 사항의 개관 방법", "매물 등록시 주의 사항", "문의 사항이 있는 경우")
+        val explanations = listOf(
+            "테스트테스트테스트\nㅀㅀㅀㅀ",
+            "테스트테스트테스트",
+            "테스트테스트테스트",
+            "테스트테스트테스트"
+        )
+        var expandedIndex by remember { mutableStateOf(-1) }
+
         Column(
             modifier = Modifier
                 .shadow(1.dp, RoundedCornerShape(2.dp))
                 .containerContents()
         ) {
-            for (x in texts) {
-                VerticalSpacer(10.dp)
-                WrappedText(Modifier.padding(start = 20.dp), x, 15.sp, weight = FontWeight.Light)
-                VerticalSpacer(10.dp)
-                HorizontalDivider()
+            texts.forEachIndexed { index, text ->
+                Column {
+                    VerticalSpacer(10.dp)
+                    WrappedText(
+                        Modifier
+                            .padding(start = 20.dp)
+                            .clickable {
+                                expandedIndex = if (expandedIndex == index) -1 else index
+                            },
+                        text,
+                        16.sp,
+                        weight = FontWeight.Light
+                    )
+                    AnimatedVisibility(
+                        visible = expandedIndex == index,
+                        enter = expandIn(
+                            expandFrom = Alignment.TopStart,
+                            animationSpec = tween(durationMillis = 300)
+                        ) + fadeIn(
+                            initialAlpha = 0.3f,
+                            animationSpec = tween(durationMillis = 300)
+                        ),
+                        exit = shrinkOut(
+                            shrinkTowards = Alignment.TopStart,
+                            animationSpec = tween(durationMillis = 300)
+                        ) + fadeOut(
+                            targetAlpha = 0.3f,
+                            animationSpec = tween(durationMillis = 300)
+                        )
+                    ) {
+                        Card(
+                            modifier = Modifier
+                                .padding(start = 20.dp)
+                                .animateContentSize(),
+                            shape = RoundedCornerShape(4.dp),
+                            elevation = CardDefaults.cardElevation(2.dp),
+                            colors = CardDefaults.cardColors(containerColor = Color.White)
+                        ) {
+                            Text(
+                                text = explanations[index],
+                                fontSize = 16.sp,
+                                modifier = Modifier.padding(16.dp)
+                            )
+                        }
+
+                    }
+                    VerticalSpacer(10.dp)
+                    HorizontalDivider()
+                }
             }
         }
-    }
-}
-
-@Composable
-private fun ItemSearchComponent(
-    context: Context,
-    navigator: UserScreenNavigator,
-    model: EstraderViewModel = viewModel()
-) {
-    HorizontalAlignedColumn(
-        modifier = Modifier.defaultColumn(background = Color.White),
-    ) {
-        var searchMeta by remember { mutableStateOf("") }
-        VerticalSpacer(REGULAR_ELEMENT_PADDING)
-        WrappedText(Modifier.fillMaxWidth(), "부동산 경매 물건 검색", 25.sp, weight = FontWeight.Bold)
-        VerticalSpacer(REGULAR_ELEMENT_PADDING)
-        TextField(
-            value = searchMeta,
-            onValueChange = { searchMeta = it },
-            label = { WrappedText("아파트, 지역, 지하철역, 지역 검색", 14.sp) },
-            trailingIcon = {
-                IconButton(onClick = {
-                    if (model.isLoggedIn.value) {
-                        Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
-                    } else {
-                        Toast.makeText(context, "로그인을 해주세요", Toast.LENGTH_SHORT).show()
-                        navigator("sign", false)
-                    }
-                }) {
-                    Icon(
-                        imageVector = Icons.Outlined.Search,
-                        contentDescription = "검색",
-                        modifier = Modifier.size(30.dp)
-                    )
-                }
-            },
-            colors = TextFieldDefaults.colors(
-                focusedContainerColor = Color.White,
-                unfocusedContainerColor = Color.White,
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 5.dp)
-        )
-        VerticalSpacer(REGULAR_ELEMENT_PADDING)
-        WrappedText(Modifier.fillMaxWidth(), "최근 검색 > ", 15.sp, align = TextAlign.End)
-    }
-}
-
-@Composable
-private fun ItemSearchComponent2(
-    context: Context,
-    navigator: UserScreenNavigator,
-    model: EstraderViewModel = viewModel()
-) {
-    HorizontalAlignedColumn(
-        modifier = Modifier.defaultColumn(background = Color.White),
-    ) {
-        var searchMeta by remember { mutableStateOf("") }
-        VerticalSpacer(REGULAR_ELEMENT_PADDING)
-        WrappedText(Modifier.fillMaxWidth(), "부동산 경매 O2O 서비스", 25.sp, weight = FontWeight.Bold)
-        VerticalSpacer(REGULAR_ELEMENT_PADDING)
-        VerticalSpacer(REGULAR_ELEMENT_PADDING)
-        WrappedText(Modifier.fillMaxWidth(), "최근 검색 > ", 15.sp, align = TextAlign.End)
     }
 }
 
