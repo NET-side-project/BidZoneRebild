@@ -36,9 +36,11 @@ import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
 import kr.easw.estrader.activity.ErrorScreen
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.activity.SignInScreen
+import kr.easw.estrader.activity.SignUpScreen
 import kr.easw.estrader.activity.component.SimpleLoadingPanel
-import kr.easw.estrader.activity.user.component.TitleBarComponent
 import kr.easw.estrader.activity.user.component.TitleFooterComponent
+import kr.easw.estrader.activity.user.component.WebViewScreen
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.util.LoadingPanelToggle
 import kr.easw.estrader.util.UserScreenNavigator
@@ -95,6 +97,8 @@ class UserMainActivity : AppCompatActivity() {
         var loading by loadingState
         val host = rememberNavController()
         val currentRoute by host.currentBackStackEntryAsState()
+        val navController = rememberNavController()
+
         var requireHeaderFooter by remember { mutableStateOf(true) }
         val router: UserScreenNavigator = { route, header ->
             requireHeaderFooter = header
@@ -107,7 +111,6 @@ class UserMainActivity : AppCompatActivity() {
                 .fillMaxSize()
                 .background(AppColors.WHITE)
         ) {
-            if (requireHeaderFooter) EstraderScreen.Component.TitleBarComponent()
             NavHost(
                 navController = host,
                 startDestination = "home",
@@ -125,10 +128,26 @@ class UserMainActivity : AppCompatActivity() {
                 composable("map") {
                     EstraderScreen.UserMapScreen(router)
                 }
-                composable("profile") {
-
+                composable(
+                    route = "signin",
+                    deepLinks = listOf(navDeepLink {
+                        uriPattern = "android-app://androidx.navigation/sign"
+                    })
+                ) {
+                    EstraderScreen.SignInScreen(router)
                 }
-
+                composable(
+                    route = "webview?url={url}",
+                    arguments = listOf(navArgument("url") { type = NavType.StringType })
+                ) {
+                    WebViewScreen(mUrl = it.arguments?.getString("url") ?: "")
+                }
+                composable("profile") {
+                    EstraderScreen.UserProfileScreen(router)
+                }
+                composable("userinfochange") {
+                    EstraderScreen.UserProfileChangeScreen(router)
+                }
                 composable(
                     "itemDetail/{itemId}",
                     arguments = listOf(navArgument("itemId") { type = NavType.LongType })
@@ -188,23 +207,29 @@ class UserMainActivity : AppCompatActivity() {
                 composable("contractFailed") {
                     EstraderScreen.UserDelegateFailedScreen(router)
                 }
-                composable("contractComplete") {
-                    EstraderScreen.UserDelegateDoneScreen { route, header ->
-                        requireHeaderFooter = header
-                        host.navigate(route)
-                    }
-                }
-                composable("confirmScreen/{recruitmentId}",
-                    arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })) {
+                composable(
+                    "confirmScreen/{recruitmentId}",
+                    arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
+                ) {
                     EstraderScreen.UserConfirmScreen(it.arguments!!.getLong("recruitmentId")) { route, header ->
                         requireHeaderFooter = header
                         host.navigate(route)
                     }
                 }
+                composable("signup") {
+                    EstraderScreen.SignUpScreen { navController.navigate(it) }
+                }
             }
+
+            //requireHeaderFooter 변동 고정
             if (requireHeaderFooter) {
                 EstraderScreen.Component.TitleFooterComponent(destinationProvider = {
-                    currentRoute?.destination?.route ?: ""
+                    val route = currentRoute?.destination?.route ?: ""
+                    if (route == "home" || route == "list" || route.startsWith("itemDetail/") || route == "map" || route == "profile") {
+                        route
+                    } else {
+                        ""
+                    }
                 }) {
                     host.navigate(it)
                 }

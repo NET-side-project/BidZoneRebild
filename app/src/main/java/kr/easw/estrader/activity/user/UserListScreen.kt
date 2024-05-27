@@ -1,28 +1,43 @@
 package kr.easw.estrader.activity.user
 
 import android.widget.Toast
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Image
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -31,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
+import kotlinx.coroutines.launch
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.common.requests.EstateListFetchResponse
 import kr.easw.estrader.data.enumeration.NetworkCommunicationState
@@ -94,7 +110,7 @@ private fun UserListScreenHeader() {
         WrappedText(
             Modifier.fillMaxWidth(),
             "최근 등록 매물",
-            15.sp,
+            16.sp,
             Color.White,
             FontWeight.Bold,
             TextAlign.Center
@@ -128,7 +144,7 @@ private fun UserListScreenItemRow(
             .clickable {
                 navigator("itemDetail/${key}", true)
             },
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.Top,
     ) {
         Image(
             painter = rememberAsyncImagePainter(
@@ -137,10 +153,11 @@ private fun UserListScreenItemRow(
                 )
             ),
             contentDescription = null,
+            contentScale = ContentScale.Crop,
             modifier = Modifier
                 .padding(10.dp)
                 .size(128.dp)
-                .border(1.dp, Color.DarkGray),
+                .clip(RoundedCornerShape(5.dp))
         )
         UserListScreenItemRowDescription(item)
     }
@@ -149,15 +166,67 @@ private fun UserListScreenItemRow(
 @Composable
 private fun RowScope.UserListScreenItemRowDescription(item: EstateListFetchResponse.SimpleEstateData) {
     Column(
-        verticalArrangement = Arrangement.Center,
         modifier = Modifier
             .fillMaxWidth()
             .weight(1f)
-            .padding(start = 20.dp)
+            .padding(start = 20.dp, top = 10.dp)
     ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Top
+        ) {
+            Column {
+                WrappedText(item.caseId, 15.sp, weight = FontWeight.Light)
+                WrappedText(item.court, 15.sp, weight = FontWeight.Light)
+            }
+            Spacer(modifier = Modifier.weight(1f))
+            HeartIcon()
+        }
         WrappedText(item.address, 15.sp, weight = FontWeight.Light)
-        WrappedText(item.court, 15.sp, weight = FontWeight.Light)
-        WrappedText(PRICE_FORMAT.format(item.pricing), 15.sp, weight = FontWeight.Light)
+        WrappedText("최저입찰가 : " + PRICE_FORMAT.format(item.pricing), 15.sp, weight = FontWeight.Light)
+    }
+}
+
+
+@Composable
+fun HeartIcon() {
+    var isLiked by remember { mutableStateOf(false) }
+    val coroutineScope = rememberCoroutineScope()
+    val scale = remember { Animatable(1f) }
+    var firstLaunch by remember { mutableStateOf(true) }
+
+    // Define animated values
+    val tint by animateColorAsState(
+        targetValue = if (isLiked) Color.Red else Color.Gray,
+        animationSpec = tween(durationMillis = 300)
+    )
+
+    LaunchedEffect(isLiked) {
+        if (firstLaunch) {
+            firstLaunch = false
+        } else {
+            coroutineScope.launch {
+                scale.animateTo(1.2f, animationSpec = tween(200))
+                scale.animateTo(1f, animationSpec = tween(200))
+            }
+        }
+    }
+    IconButton(
+        onClick = {
+            coroutineScope.launch {
+                isLiked = !isLiked
+                scale.animateTo(1.2f, animationSpec = tween(200))
+                scale.animateTo(1f, animationSpec = tween(200))
+            }
+        },
+        modifier = Modifier
+            .size(24.dp * scale.value)
+    ) {
+        Icon(
+            imageVector = if (isLiked) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+            contentDescription = if (isLiked) "Liked" else "Not Liked",
+            tint = tint
+        )
     }
 }
 

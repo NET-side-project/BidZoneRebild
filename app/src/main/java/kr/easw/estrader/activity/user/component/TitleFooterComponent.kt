@@ -47,7 +47,7 @@ fun TitleFooterComponentInternal(
         NavigationIconButton(
             icon = Icons.AutoMirrored.Outlined.List,
             label = "리스트",
-            isSelected = destinationProvider() == "list",
+            isSelected = destinationProvider() == "list" || destinationProvider() == "itemDetail/{itemId}" ,
             onClick = { navigator("list") }
         )
 

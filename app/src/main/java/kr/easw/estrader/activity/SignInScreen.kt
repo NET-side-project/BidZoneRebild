@@ -52,17 +52,18 @@ import kr.easw.estrader.activity.user.UserMainActivity
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.HorizontalAlignedColumn
+import kr.easw.estrader.util.UserScreenNavigator
 import kr.easw.estrader.util.VerticalSpacer
 import kr.easw.estrader.util.WrappedText
 import kr.easw.estrader.util.containerContents
 import kr.easw.estrader.util.toastShort
 
-
 @Composable
 @Preview
-fun SignInScreenInternal(navigator: (String) -> Unit = {}, model: EstraderViewModel = viewModel()) {
+fun SignInScreenInternal(navigator: UserScreenNavigator = { _, _ -> }, model: EstraderViewModel = viewModel()) {
     val context = LocalContext.current
     val isLoading = remember { mutableStateOf(false) }
+    val isLoggedIn = remember { mutableStateOf(false) }
     HorizontalAlignedColumn(
         modifier = Modifier
             .background(Color(255, 255, 255))
@@ -92,7 +93,7 @@ fun SignInScreenInternal(navigator: (String) -> Unit = {}, model: EstraderViewMo
 @Composable
 private fun SignInLoginBox(
     context: Context,
-    navigator: (String) -> Unit,
+    navigator: UserScreenNavigator,
     loadingState: MutableState<Boolean>,
     model: EstraderViewModel
 ) {
@@ -146,7 +147,7 @@ private fun SignInPasswordField(passwordState: MutableState<String>, isLoading: 
 private fun SignInButton(
     context: Context,
     model: EstraderViewModel,
-    navigator: (String) -> Unit,
+    navigator: UserScreenNavigator,
     loadingState: MutableState<Boolean>,
     idState: State<String>,
     pwState: State<String>
@@ -155,7 +156,7 @@ private fun SignInButton(
     Button(
         onClick = {
             processLogin(
-                context, model, navigator, loadingState, idState.value, pwState.value
+                context, model, { route -> navigator(route, true) }, loadingState, idState.value, pwState.value
             )
         },
         enabled = !isLoading,
@@ -188,7 +189,7 @@ private fun LoginButtonBox(isLoading: Boolean) {
 }
 
 @Composable
-private fun SignInToolBar(navigator: (String) -> Unit, loadingState: State<Boolean>) {
+private fun SignInToolBar(navigator: UserScreenNavigator, loadingState: State<Boolean>) {
     val isLoading by loadingState
     Row(
         modifier = Modifier
@@ -197,10 +198,14 @@ private fun SignInToolBar(navigator: (String) -> Unit, loadingState: State<Boole
         horizontalArrangement = Arrangement.SpaceEvenly
     ) {
         Text(text = "회원가입", color = Color.Black, modifier = Modifier.clickable {
-            if (!isLoading) navigator("signup")
+            if (!isLoading) navigator("signup", false)
         })
-        Text(text = "아이디 찾기", color = Color.Black, modifier = Modifier.clickable { })
-        Text(text = "비밀번호 찾기", color = Color.Black, modifier = Modifier.clickable {})
+        Text(text = "아이디 찾기", color = Color.Black, modifier = Modifier.clickable {
+            navigator("findId", false)
+        })
+        Text(text = "비밀번호 찾기", color = Color.Black, modifier = Modifier.clickable {
+            navigator("resetPassword", false)
+        })
     }
 }
 
@@ -234,5 +239,5 @@ private fun processLogin(
 }
 
 @Composable
-fun EstraderScreen.Companion.SignInScreen(navigator: (String) -> Unit) =
+fun EstraderScreen.Companion.SignInScreen(navigator: UserScreenNavigator) =
     SignInScreenInternal(navigator)

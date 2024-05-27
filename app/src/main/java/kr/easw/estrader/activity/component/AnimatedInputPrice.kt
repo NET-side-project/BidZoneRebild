@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -38,27 +39,29 @@ fun AnimatedInputPrice(
     var oldPrice by remember { mutableStateOf(price) }
     SideEffect { oldPrice = price }
     val priceString = priceFormat.format(price)
-    Row(modifier = modifier) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         priceString.forEachIndexed { index, char ->
             if ((!char.isDigit() && char.toString() != "원") || (index == priceString.length - 2 && price >= oldPrice)) {
                 AnimatedContent(
                     targetState = "$char$index",
                     transitionSpec = {
-                        if (char.toString() != ","){
-                            slideInVertically { it } + fadeIn(tween(800)) with slideOutVertically { -it } + fadeOut(tween(800))
+                        if (char.toString() != ",") {
+                            slideInVertically { -it } + fadeIn(tween(800)) with slideOutVertically { -it } + fadeOut(tween(800))
                         } else {
-                            slideInHorizontally { it } + fadeIn(tween(800)) with slideOutHorizontally { -it } + fadeOut(tween(800))
+                            slideInHorizontally { -it } + fadeIn(tween(800)) with slideOutHorizontally { -it } + fadeOut(tween(800))
                         }
                     }
-                ) {state ->
+                ) { state ->
                     Text(
                         text = state.first().toString(),
                         fontSize = 35.sp,
                         color = Color.Black,
                         fontWeight = FontWeight.ExtraBold,
                         modifier = Modifier
-                            .padding(top = REGULAR_ELEMENT_PADDING)
-                            .padding(bottom = 30.dp),
+                            .padding(bottom = 15.dp/2),
                         textAlign = TextAlign.Center,
                         softWrap = false
                     )
