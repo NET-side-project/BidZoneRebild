@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
@@ -87,7 +86,7 @@ fun SignUpInternalPhase1(
     ) {
         var isLoading by remember { mutableStateOf(false) }
         val information by remember { mutableStateOf("회원가입") }
-        var phase by remember { mutableIntStateOf(0) }
+        var phase by remember { mutableIntStateOf(3) }
         var name by remember { mutableStateOf("") }
         var phoneNumber by remember { mutableStateOf("") }
         var id by remember { mutableStateOf("") }
@@ -100,8 +99,6 @@ fun SignUpInternalPhase1(
         var violations by remember { mutableStateOf(emptyList<String>()) }
 
         Text(text = information, fontSize = 20.sp)
-
-        Spacer(modifier = Modifier.heightIn(20.dp))
 
         AnimatedVisibility(visible = phase >= 3, enter = expandIn()) {
             Column {
@@ -121,8 +118,14 @@ fun SignUpInternalPhase1(
                         }
                     },
                 )
-                Spacer(modifier = Modifier.heightIn(20.dp))
-                OutlinedTextField(value = passwordCheck,
+                Text(
+                    text = "비밀번호는 영어, 숫자, 특수문자를\n 이용해 8~16글자 이내로 설정해주세요.",
+                    fontSize = 12.sp,
+                    color = Color.Gray,
+                    modifier = Modifier.padding(start = 16.dp, top = 4.dp)
+                )
+                OutlinedTextField(
+                    value = passwordCheck,
                     onValueChange = { passwordCheck = it },
                     label = { Text("비밀번호 확인") },
                     singleLine = true,
@@ -136,14 +139,14 @@ fun SignUpInternalPhase1(
                             )
                         }
                     })
-            }
-        }
+            }}
+
 
         AnimatedVisibility(visible = phase >= 2, enter = expandIn()) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 45.dp, vertical = 8.dp),
+                    .padding(horizontal = 36.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 OutlinedTextField(
@@ -189,9 +192,8 @@ fun SignUpInternalPhase1(
             }
         }
 
-
         AnimatedVisibility(visible = phase >= 1, enter = expandIn()) {
-            Column {
+            Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
                 OutlinedTextField(
                     value = phoneNumber,
                     onValueChange = { phoneNumber = it },
@@ -200,12 +202,11 @@ fun SignUpInternalPhase1(
                     enabled = !isLoading,
                     keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Phone)
                 )
-                Spacer(modifier = Modifier.heightIn(20.dp))
             }
         }
 
         AnimatedVisibility(visible = true, enter = expandIn()) {
-            Column {
+            Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
@@ -213,7 +214,6 @@ fun SignUpInternalPhase1(
                     singleLine = true,
                     enabled = !isLoading
                 )
-                Spacer(modifier = Modifier.heightIn(20.dp))
             }
         }
 
