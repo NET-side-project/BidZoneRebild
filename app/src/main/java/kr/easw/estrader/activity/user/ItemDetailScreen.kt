@@ -1,32 +1,15 @@
-package kr.easw.estrader.activity.user
-
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Divider
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,10 +33,7 @@ import kr.easw.estrader.common.requests.EstateFetchResponse
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 import kr.easw.estrader.data.model.EstraderViewModel
-import kr.easw.estrader.util.REGULAR_ELEMENT_PADDING
-import kr.easw.estrader.util.UserScreenNavigator
-import kr.easw.estrader.util.VerticalSpacer
-import kr.easw.estrader.util.WrappedText
+import kr.easw.estrader.util.*
 import java.net.URLEncoder
 
 @Preview
@@ -221,6 +201,7 @@ fun ItemDetailScreenInternal(
         }
     }
 }
+
 @Composable
 fun ItemDetailTable(item: EstateFetchResponse.DetailedEstateData, navigator: UserScreenNavigator) {
     Column(
@@ -269,26 +250,25 @@ private fun constructMetadataFrom(item: EstateFetchResponse.DetailedEstateData):
         "상세 정보" to "눌러서 자세히 보기"
     )
 }
-//url 맞게끔 수정해야댐
-fun modifyUrl(jiwonNm: String, caseNumber: String): String {
-    val encodedJiwonNm = URLEncoder.encode(jiwonNm, "EUC-KR")
-
-    val caseYear = caseNumber.substring(0, 4)
-    val caseSer = caseNumber.substring(4)  // 사건번호 형식에 맞춰 인덱스 수정
-
-    return "https://www.courtauction.go.kr/RetrieveRealEstMulDetailInfo.laf?" +
-            "jiwonNm=$encodedJiwonNm&saYear=$caseYear&saSer=$caseSer" +
-            "&_CUR_SRNID=PNO102014&_CUR_CMD=InitMulSrch.laf&_SRCH_SRNID=PNO102014&_NEXT_CMD=RetrieveRealEstMulDetailInfo.laf"
+// 컴퓨터로는 링크가 뜨는데 웹뷰에서는 안뜸 경매 매물에 무조건 타경만 들어가서 타경으로 변경
+fun goAuction(bub_cd2: String, sn: String, pn: String, key: Int): String {
+    val encodedJiwonNm = URLEncoder.encode(bub_cd2, "EUC-KR").replace("+", "%20")
+    val caseNo = sn.replace("타경", "01300").trim()
+    return when (key) {
+        4 -> "https://www.courtauction.go.kr/RetrieveRealEstDetailInqSaList.laf?jiwonNm=$encodedJiwonNm&saNo=$caseNo&mvSaNo=&maemulSer=$pn&_NAVI_CMD=&_NAVI_SRNID=PNO102014&_SRCH_SRNID=PNO102014&_CUR_CMD=InitMulSrch.laf&_CUR_SRNID=PNO102014&_NEXT_CMD=&_NEXT_SRNI=&_PRE_SRNID=&_LOGOUT_CHK=&_FORM_YN="
+        22 -> "https://www.courtauction.go.kr/RetrieveRealEstSaDetailInqMungunSongdalList.laf?jiwonNm=$encodedJiwonNm&saNo=$caseNo&mvSaNo=&maemulSer=$pn&_NAVI_CMD=PNO102014&_NAVI_SRNID=&_SRCH_SRNID=PNO102014&_CUR_CMD=InitMulSrch.laf&_CUR_SRNID=PNO102014&_NEXT_CMD=&_NEXT_SRNI=&_PRE_SRNID=&_LOGOUT_CHK=&_FORM_YN="
+        else -> throw IllegalArgumentException("Invalid key value")
+    }
 }
 
 private fun siteurl(item: EstateFetchResponse.DetailedEstateData, navigator: UserScreenNavigator) {
     val jiwonNmValue = item.court
     val textViewText = item.caseId
-
-    val newUrl = modifyUrl(jiwonNmValue, textViewText)
+    val key = 4
+    val newUrl = goAuction(jiwonNmValue, textViewText, "1", key)
+    Log.d("URL", newUrl)
     navigator("webview?url=$newUrl", true)
 }
-
 @Composable
 fun EstraderScreen.Companion.ItemDetailScreen(itemId: Long, navigator: UserScreenNavigator) =
     ItemDetailScreenInternal(itemId, navigator)
