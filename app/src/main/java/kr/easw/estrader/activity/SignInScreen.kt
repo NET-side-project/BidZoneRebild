@@ -204,7 +204,7 @@ private fun SignInToolBar(navigator: UserScreenNavigator, loadingState: State<Bo
             navigator("findId", false)
         })
         Text(text = "비밀번호 찾기", color = Color.Black, modifier = Modifier.clickable {
-            navigator("resetPassword", false)
+            navigator("findpw", false)
         })
     }
 }
