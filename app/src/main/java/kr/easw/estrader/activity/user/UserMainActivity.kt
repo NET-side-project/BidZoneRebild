@@ -1,6 +1,7 @@
 package kr.easw.estrader.activity.user
 
 import ItemDetailScreen
+import SignUpScreen
 import android.app.Activity
 import android.os.Bundle
 import androidx.activity.compose.BackHandler
@@ -40,7 +41,6 @@ import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.activity.FindIDScreen
 import kr.easw.estrader.activity.FindPWScreen
 import kr.easw.estrader.activity.SignInScreen
-import kr.easw.estrader.activity.SignUpScreen
 import kr.easw.estrader.activity.component.SimpleLoadingPanel
 import kr.easw.estrader.activity.user.component.TitleFooterComponent
 import kr.easw.estrader.activity.user.component.WebViewScreen
