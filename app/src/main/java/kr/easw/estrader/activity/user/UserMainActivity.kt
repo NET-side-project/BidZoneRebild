@@ -37,7 +37,10 @@ import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
 import kr.easw.estrader.activity.ErrorScreen
 import kr.easw.estrader.activity.EstraderScreen
+import kr.easw.estrader.activity.FindIDScreen
+import kr.easw.estrader.activity.FindPWScreen
 import kr.easw.estrader.activity.SignInScreen
+import kr.easw.estrader.activity.SignUpScreen
 import kr.easw.estrader.activity.component.SimpleLoadingPanel
 import kr.easw.estrader.activity.user.component.TitleFooterComponent
 import kr.easw.estrader.activity.user.component.WebViewScreen
@@ -128,12 +131,7 @@ class UserMainActivity : AppCompatActivity() {
                 composable("map") {
                     EstraderScreen.UserMapScreen(router)
                 }
-                composable(
-                    route = "signin",
-                    deepLinks = listOf(navDeepLink { uriPattern = "android-app://androidx.navigation/sign" })
-                ) {
-                    EstraderScreen.SignInScreen(router)
-                }
+
                 composable(
                     route = "webview?url={url}",
                     arguments = listOf(navArgument("url") { type = NavType.StringType })
@@ -205,14 +203,34 @@ class UserMainActivity : AppCompatActivity() {
                 composable("contractFailed") {
                     EstraderScreen.UserDelegateFailedScreen(router)
                 }
-                composable("confirmScreen/{recruitmentId}",
-                    arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })) {
+                composable(
+                    "confirmScreen/{recruitmentId}",
+                    arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
+                ) {
                     EstraderScreen.UserConfirmScreen(it.arguments!!.getLong("recruitmentId")) { route, header ->
                         requireHeaderFooter = header
                         host.navigate(route)
                     }
                 }
+                composable("signup") {
+                    EstraderScreen.SignUpScreen { navController.navigate(it) }
+                }
+                composable("findid") {
+                    EstraderScreen.FindIDScreen { navController.navigate(it) }
+                }
+                composable("findpw") {
+                    EstraderScreen.FindPWScreen { navController.navigate(it) }
+                }
+                composable(
+                    route = "signin",
+                    deepLinks = listOf(navDeepLink {
+                        uriPattern = "android-app://androidx.navigation/sign"
+                    })
+                ) {
+                    EstraderScreen.SignInScreen(router)
+                }
             }
+
             //requireHeaderFooter 변동 고정
             if (requireHeaderFooter) {
                 EstraderScreen.Component.TitleFooterComponent(destinationProvider = {
