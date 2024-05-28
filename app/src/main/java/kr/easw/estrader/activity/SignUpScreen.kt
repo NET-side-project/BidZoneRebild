@@ -1,10 +1,8 @@
-package kr.easw.estrader.activity
-
 import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandIn
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -29,6 +27,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -36,8 +35,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -49,12 +51,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.activity.realtor.RealtorMainPanelActivity
 import kr.easw.estrader.activity.user.UserMainActivity
 import kr.easw.estrader.common.requests.RegisterRequest
 import kr.easw.estrader.data.AppColors
 import kr.easw.estrader.data.model.EstraderViewModel
-
 
 @Composable
 fun SignUpInternal(model: EstraderViewModel = viewModel(), navigator: (String) -> Unit) {
@@ -76,6 +78,14 @@ fun SignUpInternalPhase1(
     navigator: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
+    val focusManager = LocalFocusManager.current
+
+    // Create FocusRequesters for each phase
+    val nameFocusRequester = remember { FocusRequester() }
+    val phoneNumberFocusRequester = remember { FocusRequester() }
+    val idFocusRequester = remember { FocusRequester() }
+    val passwordFocusRequester = remember { FocusRequester() }
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -86,7 +96,7 @@ fun SignUpInternalPhase1(
     ) {
         var isLoading by remember { mutableStateOf(false) }
         val information by remember { mutableStateOf("회원가입") }
-        var phase by remember { mutableIntStateOf(3) }
+        var phase by remember { mutableIntStateOf(1) }
         var name by remember { mutableStateOf("") }
         var phoneNumber by remember { mutableStateOf("") }
         var id by remember { mutableStateOf("") }
@@ -100,53 +110,49 @@ fun SignUpInternalPhase1(
 
         Text(text = information, fontSize = 20.sp)
 
-        AnimatedVisibility(visible = phase >= 3, enter = expandIn()) {
-            Column {
+        DisposableEffect(phase) {
+            when (phase) {
+                1 -> nameFocusRequester.requestFocus()
+                2 -> phoneNumberFocusRequester.requestFocus()
+                3 -> idFocusRequester.requestFocus()
+                4 -> passwordFocusRequester.requestFocus()
+            }
+            onDispose { }
+        }
+
+        AnimatedVisibility(visible = phase >= 1, enter = expandVertically()) {
+            Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
                 OutlinedTextField(
-                    value = password,
-                    onValueChange = { password = it },
-                    label = { Text("비밀번호") },
+                    value = name,
+                    onValueChange = { name = it },
+                    label = { Text("이름") },
                     singleLine = true,
                     enabled = !isLoading,
-                    visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                    trailingIcon = {
-                        IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                            Icon(
-                                imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
-                                if (passwordVisible) "비밀번호 숨기기" else "비밀번호 보이기"
-                            )
-                        }
-                    },
+                    modifier = Modifier.focusRequester(nameFocusRequester)
                 )
-                Text(
-                    text = "비밀번호는 영어, 숫자, 특수문자를\n 이용해 8~16글자 이내로 설정해주세요.",
-                    fontSize = 12.sp,
-                    color = Color.Gray,
-                    modifier = Modifier.padding(start = 16.dp, top = 4.dp)
-                )
+            }
+        }
+
+        AnimatedVisibility(visible = phase >= 2, enter = expandVertically()) {
+            Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
                 OutlinedTextField(
-                    value = passwordCheck,
-                    onValueChange = { passwordCheck = it },
-                    label = { Text("비밀번호 확인") },
+                    value = phoneNumber,
+                    onValueChange = { phoneNumber = it },
+                    label = { Text("전화번호") },
                     singleLine = true,
                     enabled = !isLoading,
-                    visualTransformation = if (passwordCheckVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                    trailingIcon = {
-                        IconButton(onClick = { passwordCheckVisible = !passwordCheckVisible }) {
-                            Icon(
-                                imageVector = if (passwordCheckVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
-                                if (passwordCheckVisible) "비밀번호 숨기기" else "비밀번호 보이기"
-                            )
-                        }
-                    })
-            }}
+                    keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Phone),
+                    visualTransformation = PhoneNumberTransformation(),
+                    modifier = Modifier.focusRequester(phoneNumberFocusRequester)
+                )
+            }
+        }
 
-
-        AnimatedVisibility(visible = phase >= 2, enter = expandIn()) {
+        AnimatedVisibility(visible = phase >= 3, enter = expandVertically()) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 36.dp),
+                    .padding(horizontal = 45.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 OutlinedTextField(
@@ -155,7 +161,9 @@ fun SignUpInternalPhase1(
                     label = { Text("ID") },
                     singleLine = true,
                     enabled = !isLoading,
-                    modifier = Modifier.weight(3f)
+                    modifier = Modifier
+                        .weight(3f)
+                        .focusRequester(idFocusRequester)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Button(
@@ -179,7 +187,6 @@ fun SignUpInternalPhase1(
                         .height(60.dp),
                     colors = ButtonDefaults.buttonColors(AppColors.MAIN_COLOR),
                     shape = RoundedCornerShape(10.dp),
-                    //버튼 내부 패딩 조정
                     contentPadding = PaddingValues(
                         start = 0.dp,
                         top = 0.dp,
@@ -192,35 +199,53 @@ fun SignUpInternalPhase1(
             }
         }
 
-        AnimatedVisibility(visible = phase >= 1, enter = expandIn()) {
-            Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
+        AnimatedVisibility(visible = phase >= 4, enter = expandVertically()) {
+            Column {
                 OutlinedTextField(
-                    value = phoneNumber,
-                    onValueChange = { phoneNumber = it },
-                    label = { Text("전화번호") },
+                    value = password,
+                    onValueChange = { password = it },
+                    label = { Text("비밀번호") },
                     singleLine = true,
                     enabled = !isLoading,
-                    keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Phone)
+                    visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                    trailingIcon = {
+                        IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                            Icon(
+                                imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
+                                if (passwordVisible) "비밀번호 숨기기" else "비밀번호 보이기"
+                            )
+                        }
+                    },
+                    modifier = Modifier.focusRequester(passwordFocusRequester)
                 )
-            }
-        }
-
-        AnimatedVisibility(visible = true, enter = expandIn()) {
-            Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                Text(
+                    text = "비밀번호는 영어, 숫자, 특수문자를\n 이용해 8~16글자 이내로 설정해주세요.",
+                    fontSize = 12.sp,
+                    color = Color.Gray,
+                    modifier = Modifier.padding(start = 16.dp, top = 4.dp)
+                )
                 OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text("이름") },
+                    value = passwordCheck,
+                    onValueChange = { passwordCheck = it },
+                    label = { Text("비밀번호 확인") },
                     singleLine = true,
-                    enabled = !isLoading
-                )
+                    enabled = !isLoading,
+                    visualTransformation = if (passwordCheckVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                    trailingIcon = {
+                        IconButton(onClick = { passwordCheckVisible = !passwordCheckVisible }) {
+                            Icon(
+                                imageVector = if (passwordCheckVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
+                                if (passwordCheckVisible) "비밀번호 숨기기" else "비밀번호 보이기"
+                            )
+                        }
+                    })
             }
         }
 
         AnimatedVisibility(
             visible = violations.isNotEmpty(),
-            enter = slideInHorizontally(initialOffsetX = { -300 }),
-            exit = slideOutHorizontally(targetOffsetX = { -300 })
+            enter = slideInVertically(initialOffsetY = { -300 }),
+            exit = slideOutVertically(targetOffsetY = { -300 })
         ) {
             Column(modifier = Modifier.wrapContentSize()) {
                 for (violation in violations) {
@@ -237,17 +262,17 @@ fun SignUpInternalPhase1(
             shape = RoundedCornerShape(10.dp),
             onClick = {
                 violations = emptyList()
-                if (phase >= 0) {
+                if (phase >= 1) {
                     violations += RegisterRequest.nameValidator.validate(name).violations()
                 }
-                if (phase >= 1) {
+                if (phase >= 2) {
                     violations += RegisterRequest.phoneNumberValidator.validate(phoneNumber)
                         .violations()
                 }
-                if (phase >= 2) {
+                if (phase >= 3) {
                     violations += RegisterRequest.idValidator.validate(id).violations()
                 }
-                if (phase >= 3) {
+                if (phase >= 4) {
                     violations += RegisterRequest.passwordValidator.validate(password).violations()
                     if (violations.isEmpty()) {
                         if (password != passwordCheck) {
@@ -295,15 +320,11 @@ fun SignUpInternalPhase1(
                         }
                     }
                 }
-                if (violations.isEmpty()) phase++
+                if (violations.isEmpty()) {
+                    phase++
+                }
             }) { Text("다음") }
     }
-}
-
-fun onCheckViolations(
-
-) {
-
 }
 
 @Composable
