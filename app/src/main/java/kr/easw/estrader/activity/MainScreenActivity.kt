@@ -1,5 +1,6 @@
 package kr.easw.estrader.activity
 
+import SignUpScreen
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
