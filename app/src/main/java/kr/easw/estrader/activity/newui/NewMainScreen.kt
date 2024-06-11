@@ -26,12 +26,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.HeartBroken
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Boy
+import androidx.compose.material.icons.outlined.HeartBroken
 import androidx.compose.material.icons.outlined.Man
 import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.compose.material.icons.outlined.Map
@@ -198,6 +201,8 @@ private fun SearchScreen() {
                 onValueChange = { searchText = it },
                 colors = TextFieldDefaults.colors(
                     unfocusedContainerColor = Color.White,
+                    focusedContainerColor = Color.White,
+                    disabledContainerColor = Color.White,
                     unfocusedIndicatorColor = Color.Transparent,
                     focusedIndicatorColor = Color.Transparent,
                 ),
@@ -246,9 +251,9 @@ private fun HelloUserComponent() {
             .clip(RoundedCornerShape(20.dp))
     ) {
         VerticalSpacer(10.dp)
-        Text("오늘은 무슨", fontSize = 18.sp, color = Color.Black, fontWeight = FontWeight.ExtraBold)
-        VerticalSpacer(5.dp)
-        Text("매물이 기다릴까요?", fontSize = 18.sp, color = Color.Black, fontWeight = FontWeight.ExtraBold)
+        Text("오늘은 무슨 매물이 기다릴까요?", fontSize = 18.sp, color = Color.Black, fontWeight = FontWeight.ExtraBold)
+//        VerticalSpacer(5.dp)
+//        Text("매물이 기다릴까요?", fontSize = 18.sp, color = Color.Black, fontWeight = FontWeight.ExtraBold)
         SearchScreen()
     }
 }
@@ -262,9 +267,9 @@ private fun TrendingScreen() {
                 add(
                     EstateListFetchResponse.SimpleEstateData(
                         photo = "https://",
-                        address = "Sample Address ${x}",
+                        address = "경기도 성남시 분당구 미지로 113-4",
                         court = "Sample Court ${x}",
-                        pricing = 1000000,
+                        pricing = 18287738991,
                         caseId = "Sample CaseId ${x}",
                         itemId = 1
                     )
@@ -312,6 +317,7 @@ private fun TrendingScreen() {
                         .border(1.dp, Color.LightGray),
                     contentScale = ContentScale.FillBounds
                 )
+                Icon(Icons.Filled.Favorite, "Heart", modifier = Modifier.padding(top = 10.dp, end = 10.dp).size(32.dp).align(Alignment.TopEnd), tint = Color.Red.copy(0.7f))
                 Column(
                     Modifier
                         .padding(start = 10.dp, bottom = 10.dp)

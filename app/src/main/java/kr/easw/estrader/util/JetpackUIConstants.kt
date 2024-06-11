@@ -29,7 +29,6 @@ import java.text.DecimalFormat
 
 val REGULAR_ELEMENT_PADDING = 20.dp
 
-
 val PRICE_FORMAT = DecimalFormat("#,###원")
 
 @Composable

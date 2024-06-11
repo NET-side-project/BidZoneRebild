@@ -37,11 +37,9 @@ class ItemDataRequester(
             requester.request(
                 context,
                 HttpMethod.Get,
-                "/api/v1/estate/list",
+                "/api/v1/public/estate/list",
                 EstateListFetchRequest,
-                viewModel.authenticator
             ).onLeft {
-                onComplete(it.wrapHttpStatus().left())
                 viewModel.runAtUI {
                     estateData.postValue(emptyMap())
                     onComplete(it.wrapHttpStatus().left())
@@ -89,9 +87,8 @@ class ItemDataRequester(
             viewModel.requester.request(
                 context,
                 HttpMethod.Get,
-                "/api/v1/estate/data/${itemId}",
+                "/api/v1/public/estate/data/${itemId}",
                 EstateFetchRequest,
-                viewModel.authenticator
             ).onLeft {
                 viewModel.runAtUI { unit(it.wrapHttpStatus().left()) }
             }.onRight { response ->
