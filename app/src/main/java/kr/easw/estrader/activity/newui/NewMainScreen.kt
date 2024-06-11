@@ -27,15 +27,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.HeartBroken
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Boy
-import androidx.compose.material.icons.outlined.HeartBroken
-import androidx.compose.material.icons.outlined.Man
 import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Menu
@@ -48,7 +44,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -57,22 +55,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.estrader.R
 import kr.easw.estrader.common.requests.EstateListFetchResponse
+import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.HorizontalSpacer
 import kr.easw.estrader.util.PRICE_FORMAT
 import kr.easw.estrader.util.VerticalSpacer
 
 @Composable
 @Preview
-fun NewMainScreen() {
+fun NewMainScreen(redirector: (String) -> Unit = {}, model : EstraderViewModel = viewModel()) {
     val scrollState = rememberLazyListState()
     val sampleStatus = listOf<Triple<Color, String, @Composable () -> Unit>>(
         Triple(Color.Red, "5월 31일 오후 3시에 정기 정검이 예정되어 있습니다.") {
@@ -100,7 +101,7 @@ fun NewMainScreen() {
                 .weight(1f)
         ) {
             item {
-                TopAnchor()
+                TopAnchor(redirector)
                 Column(
                     Modifier.fillMaxWidth()
                 ) {
@@ -110,7 +111,7 @@ fun NewMainScreen() {
                     }
                     HelloUserComponent()
                     VerticalSpacer(5.dp)
-                    TrendingScreen()
+                    TrendingScreen(model)
                     VerticalSpacer(5.dp)
                     FrequencyAskComponent()
                 }
@@ -150,7 +151,7 @@ private fun StatusComponent(color: Color, text: String, icon: @Composable () -> 
 }
 
 @Composable
-private fun TopAnchor() {
+private fun TopAnchor(redirector: (String) -> Unit) {
     Box(
         Modifier
             .fillMaxWidth()
@@ -170,7 +171,7 @@ private fun TopAnchor() {
 
         Row(Modifier.align(Alignment.CenterEnd)) {
             IconButton(
-                onClick = { /*TODO*/ }, Modifier.size(50.dp)
+                onClick = { redirector("map") }, Modifier.size(50.dp)
             ) {
                 Icon(Icons.Outlined.Map, "Contract")
             }
@@ -260,20 +261,31 @@ private fun HelloUserComponent() {
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun TrendingScreen() {
-    val sampleItems = remember {
-        mutableListOf<EstateListFetchResponse.SimpleEstateData>().apply {
-            for (x in 1 until 10) {
-                add(
-                    EstateListFetchResponse.SimpleEstateData(
-                        photo = "https://",
-                        address = "경기도 성남시 분당구 미지로 113-4",
-                        court = "Sample Court ${x}",
-                        pricing = 18287738991,
-                        caseId = "Sample CaseId ${x}",
-                        itemId = 1
+private fun TrendingScreen(state: EstraderViewModel) {
+    val context = LocalContext.current
+    var sampleItems by remember {
+        mutableStateOf(
+            mutableListOf<EstateListFetchResponse.SimpleEstateData>().apply {
+                for (x in 1 until 10) {
+                    add(
+                        EstateListFetchResponse.SimpleEstateData(
+                            photo = "https://",
+                            address = "경기도 성남시 분당구 미지로 113-4",
+                            court = "Sample Court ${x}",
+                            pricing = 18287738991,
+                            caseId = "Sample CaseId ${x}",
+                            itemId = 1
+                        )
                     )
-                )
+                }
+            }.toList()
+        )
+    }
+
+    LaunchedEffect(key1 = Unit) {
+        state.data.requestItemData(context) {
+            it.onRight {
+                sampleItems  = it.estateData.value!!.values.toList()
             }
         }
     }
@@ -317,7 +329,10 @@ private fun TrendingScreen() {
                         .border(1.dp, Color.LightGray),
                     contentScale = ContentScale.FillBounds
                 )
-                Icon(Icons.Filled.Favorite, "Heart", modifier = Modifier.padding(top = 10.dp, end = 10.dp).size(32.dp).align(Alignment.TopEnd), tint = Color.Red.copy(0.7f))
+                Icon(Icons.Filled.Favorite, "Heart", modifier = Modifier
+                    .padding(top = 10.dp, end = 10.dp)
+                    .size(32.dp)
+                    .align(Alignment.TopEnd), tint = Color.Red.copy(0.7f))
                 Column(
                     Modifier
                         .padding(start = 10.dp, bottom = 10.dp)
