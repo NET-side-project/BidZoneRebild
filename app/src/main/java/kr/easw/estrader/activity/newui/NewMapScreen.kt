@@ -95,6 +95,9 @@ fun NewMapScreen(redirector: (String) -> Unit, id: Long, model: EstraderViewMode
     var data by remember {
         mutableStateOf<EstateFetchResponse.DetailedEstateData?>(null)
     }
+    var cameraPosition by remember {
+        mutableStateOf(CameraPositionState(CameraPosition(LatLng(36.6300312, 127.455085), 15.0)))
+    }
     Box(modifier = Modifier.fillMaxSize()) {
         NaverMap(
             modifier = Modifier
@@ -103,13 +106,7 @@ fun NewMapScreen(redirector: (String) -> Unit, id: Long, model: EstraderViewMode
             properties = MapProperties(
                 MapType.Basic,
             ),
-            cameraPositionState = remember {
-                CameraPositionState(
-                    position = CameraPosition(
-                        LatLng(36.6300312, 127.455085), 15.0
-                    )
-                )
-            },
+            cameraPositionState = cameraPosition,
             uiSettings = MapUiSettings(
                 isLocationButtonEnabled = false
             )
@@ -151,6 +148,7 @@ fun NewMapScreen(redirector: (String) -> Unit, id: Long, model: EstraderViewMode
             model.backend.opened.requestDataById(context, id) {
                 it.onRight { map ->
                     data = map
+                    cameraPosition = CameraPositionState(CameraPosition(LatLng(map.coordinateX, map.coordinateY), 15.0))
                 }
             }
         }
