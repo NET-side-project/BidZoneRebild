@@ -96,7 +96,6 @@ fun EstraderScreen.Animation.Companion.SpinningLoadingBar(
             style = Stroke(width = 6f, cap = StrokeCap.Round)
         )
     }
-
 }
 
 
