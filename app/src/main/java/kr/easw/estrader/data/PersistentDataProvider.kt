@@ -17,6 +17,8 @@ import kotlin.reflect.KClass
 import kotlin.reflect.KParameter
 import kotlin.reflect.KProperty
 import kotlin.reflect.full.memberProperties
+import kotlin.reflect.javaType
+import kotlin.reflect.jvm.javaType
 
 /**
  * 영속성 데이터 저장고를 통한 데이터 옵저버 제공자.
@@ -47,13 +49,13 @@ data class PersistentDataProvider<T : Any>(private val kls: KClass<T>) {
                 throw IllegalArgumentException("Cannot use ${kls.simpleName} as a data store class : it must have a constructor with only value parameters")
             }
             keys[x.name!!] = ReflectedDataStoreField(
-                key = when (x.type) {
+                key = when (x.type.javaType) {
                     String::class.java -> stringPreferencesKey("${kls.simpleName}_${x.name}")
                     Int::class.java -> intPreferencesKey("${kls.simpleName}_${x.name}")
                     Long::class.java -> longPreferencesKey("${kls.simpleName}_${x.name}")
                     Boolean::class.java -> booleanPreferencesKey("${kls.simpleName}_${x.name}")
                     Float::class.java -> floatPreferencesKey("${kls.simpleName}_${x.name}")
-                    else -> throw IllegalArgumentException("Cannot use ${kls.simpleName} as a data store class : Field is not primitive")
+                    else -> throw IllegalArgumentException("Cannot use ${kls.simpleName} as a data store class : Field is not primitive (${x.type})")
                 }, kls.memberProperties.find { it.name == x.name!! }!!
             )
         }
