@@ -6,7 +6,6 @@ import kr.easw.estrader.common.requests.EstateListFetchResponse
 import kr.easw.estrader.data.enumeration.NetworkCommunicationState
 
 typealias WrappedNetworkResult<T> = Either<NetworkCommunicationState, T>
-typealias EstateResponse = WrappedNetworkResult<EstateListFetchResponse.SimpleEstateData>
 typealias DetailedEstateResponse = WrappedNetworkResult<EstateFetchResponse.DetailedEstateData>
 typealias UserScreenNavigator = (String, Boolean) -> Unit
 typealias LoadingPanelToggle = (Boolean) -> Unit
