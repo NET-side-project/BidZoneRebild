@@ -131,6 +131,7 @@ dependencies {
 
     implementation libs.firebase.core
     implementation libs.firebase.messaging
+    implementation "org.jetbrains.kotlin:kotlin-reflect:1.9.22"
 }
 
 apply plugin: 'com.google.gms.google-services'

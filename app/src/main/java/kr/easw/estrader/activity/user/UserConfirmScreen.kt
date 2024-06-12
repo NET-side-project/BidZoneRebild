@@ -67,12 +67,12 @@ fun UserConfirmScreenScreenInternal(
         UserConfirmScreenLayout(navigator, snapshotRecruitment, snapshotItem)
     }
     LaunchedEffect(Unit) {
-        model.data.requestRecruitmentData(context, recruitmentId) {
+        model.backend.shared.requestRecruitmentData(context, recruitmentId) {
             it.onLeft {
                 navigator("error", false)
             }.onRight { response ->
                 recruitmentData = response.detail
-                model.data.requestDataById(context, response.detail.itemId) { estateResponse ->
+                model.backend.opened.requestDataById(context, response.detail.itemId) { estateResponse ->
                     estateResponse.onLeft {
                         navigator("error", false)
                     }.onRight { data ->

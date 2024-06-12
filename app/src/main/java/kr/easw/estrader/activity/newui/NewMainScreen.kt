@@ -46,7 +46,6 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -73,7 +72,7 @@ import kr.easw.estrader.util.VerticalSpacer
 
 @Composable
 @Preview
-fun NewMainScreen(redirector: (String) -> Unit = {}, model : EstraderViewModel = viewModel()) {
+fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewModel()) {
     val scrollState = rememberLazyListState()
     val sampleStatus = listOf<Triple<Color, String, @Composable () -> Unit>>(
         Triple(Color.Red, "5월 31일 오후 3시에 정기 정검이 예정되어 있습니다.") {
@@ -252,7 +251,12 @@ private fun HelloUserComponent() {
             .clip(RoundedCornerShape(20.dp))
     ) {
         VerticalSpacer(10.dp)
-        Text("오늘은 무슨 매물이 기다릴까요?", fontSize = 18.sp, color = Color.Black, fontWeight = FontWeight.ExtraBold)
+        Text(
+            "오늘은 무슨 매물이 기다릴까요?",
+            fontSize = 18.sp,
+            color = Color.Black,
+            fontWeight = FontWeight.ExtraBold
+        )
 //        VerticalSpacer(5.dp)
 //        Text("매물이 기다릴까요?", fontSize = 18.sp, color = Color.Black, fontWeight = FontWeight.ExtraBold)
         SearchScreen()
@@ -283,9 +287,9 @@ private fun TrendingScreen(state: EstraderViewModel) {
     }
 
     LaunchedEffect(key1 = Unit) {
-        state.data.requestItemData(context) {
+        state.backend.opened.requestItemData(context) {
             it.onRight {
-                sampleItems  = it.estateData.value!!.values.toList()
+                sampleItems = it.values.toList()
             }
         }
     }
@@ -329,10 +333,12 @@ private fun TrendingScreen(state: EstraderViewModel) {
                         .border(1.dp, Color.LightGray),
                     contentScale = ContentScale.FillBounds
                 )
-                Icon(Icons.Filled.Favorite, "Heart", modifier = Modifier
-                    .padding(top = 10.dp, end = 10.dp)
-                    .size(32.dp)
-                    .align(Alignment.TopEnd), tint = Color.Red.copy(0.7f))
+                Icon(
+                    Icons.Filled.Favorite, "Heart", modifier = Modifier
+                        .padding(top = 10.dp, end = 10.dp)
+                        .size(32.dp)
+                        .align(Alignment.TopEnd), tint = Color.Red.copy(0.7f)
+                )
                 Column(
                     Modifier
                         .padding(start = 10.dp, bottom = 10.dp)
@@ -414,12 +420,17 @@ private fun FrequencyAskComponent() {
             }
         }
         VerticalSpacer(5.dp)
-        Text(text = """
+        Text(
+            text = """
             "요즘 뜨는 매물"은 내 관심 위치 주위에서 가장 많은 조회수를 가진
             아직 성사되지 않은 매물을 기준으로 선정됩니다.
             요즘 뜨는 매물은 이 계약이 반드시 성사되는 것은 아니며,
             단순히 많은 관심을 받고 있는 매물을 의미합니다.
-        """.trimIndent(), fontSize = 10.sp, color = Color.DarkGray, modifier = Modifier.padding(start = 20.dp))
+        """.trimIndent(),
+            fontSize = 10.sp,
+            color = Color.DarkGray,
+            modifier = Modifier.padding(start = 20.dp)
+        )
         VerticalSpacer(10.dp)
         HorizontalDivider(color = Color.LightGray)
         VerticalSpacer(10.dp)

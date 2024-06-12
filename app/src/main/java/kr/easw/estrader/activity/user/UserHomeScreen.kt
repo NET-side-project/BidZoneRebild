@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AssuredWorkload
@@ -44,7 +43,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -169,10 +167,18 @@ private fun UserInfo(
 
 @Composable
 private fun HorizontalEstateList(viewModel: EstraderViewModel, navigator: UserScreenNavigator) {
-    val newItems by viewModel.data.estateData.observeAsState()
+    var newItems by remember {
+        mutableStateOf<Map<Long, EstateListFetchResponse.SimpleEstateData>>(emptyMap())
+    }
     val context = LocalContext.current
     LaunchedEffect(Unit) {
-        viewModel.data.requestItemData(context)
+        viewModel.backend.opened.requestItemData(context) {
+            it.onRight {
+                newItems = it
+            }.onLeft {
+                newItems = emptyMap()
+            }
+        }
     }
     Column(
         modifier = Modifier
@@ -192,8 +198,10 @@ private fun HorizontalEstateList(viewModel: EstraderViewModel, navigator: UserSc
         LazyRow(
             modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            items((newItems ?: emptyMap()).entries.toList()) { (key, item) ->
-                UserListScreenItemRow(key, item, navigator)
+            item {
+                for ((key, item) in newItems) {
+                    UserListScreenItemRow(key, item, navigator)
+                }
             }
         }
     }

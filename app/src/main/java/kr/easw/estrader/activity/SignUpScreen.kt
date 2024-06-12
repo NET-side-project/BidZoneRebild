@@ -141,7 +141,7 @@ fun SignUpInternalPhase1(
                     label = { Text("전화번호") },
                     singleLine = true,
                     enabled = !isLoading,
-                    keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Phone),
+//                    keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Phone),
                     visualTransformation = PhoneNumberTransformation(),
                     modifier = Modifier.focusRequester(phoneNumberFocusRequester)
                 )

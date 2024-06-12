@@ -82,13 +82,13 @@ private fun applyToRecruitment(
     model: EstraderViewModel,
     navigator: (String) -> Unit
 ) {
-    model.data.applyRecruitment(context, recruitmentId, offeringPrice) {
+    model.backend.realtor.applyRecruitment(context, recruitmentId, offeringPrice) {
         it.onLeft {
             context.toastShort("입찰에 실패했습니다.")
             navigator("realtorAwait")
         }.onRight {
             runBlocking {
-                model.recruitmentData.eraseLastData(context)
+                model.recruitmentData.erase(context)
             }
             context.toastShort("입찰에 참여하였습니다.\n제안자가 수락하는 대로, 알림이 도착합니다.")
             navigator("realtorWaitAccept")

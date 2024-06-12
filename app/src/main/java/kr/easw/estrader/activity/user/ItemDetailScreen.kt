@@ -194,7 +194,7 @@ fun ItemDetailScreenInternal(
         }
     }
     LaunchedEffect(Unit) {
-        viewModel.data.requestDataById(context, itemId) {
+        viewModel.backend.opened.requestDataById(context, itemId) {
             println("ItemDetailScreenInternal: $it")
             state = it
         }

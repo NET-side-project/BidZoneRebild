@@ -1,6 +1,5 @@
 package kr.easw.estrader.activity.user
 
-import android.os.Looper
 import android.widget.Toast
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -9,7 +8,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -29,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -68,7 +67,7 @@ fun UserListScreenInternal(
     val context = LocalContext.current
     LaunchedEffect(Unit) {
         loadingScreen(true)
-        viewModel.data.requestItemData(context) { result ->
+        viewModel.backend.opened.requestItemData(context) { result ->
             result.onLeft {
                 when (it) {
                     NetworkCommunicationState.NETWORK_FAILURE -> {
@@ -121,14 +120,24 @@ private fun UserListScreenHeader() {
 
 @Composable
 private fun UserListScreenContent(viewModel: EstraderViewModel, navigator: UserScreenNavigator) {
+    val context = LocalContext.current
     Column(
         modifier = Modifier.containerScrollable(),
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.Top
     ) {
-        val cacheSnapshot by viewModel.data.estateData.observeAsState(emptyMap())
-        for ((key, item) in cacheSnapshot) {
+        var data by remember {
+            mutableStateOf(mapOf<Long, EstateListFetchResponse.SimpleEstateData>())
+        }
+        for ((key, item) in data) {
             UserListScreenItemRow(key, item, navigator)
+        }
+        LaunchedEffect(key1 = Unit) {
+            viewModel.backend.opened.requestItemData(context) { result ->
+                result.onRight {
+                    data = it
+                }
+            }
         }
     }
 }

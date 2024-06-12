@@ -28,9 +28,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import arrow.core.some
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.estrader.activity.EstraderScreen
 import kr.easw.estrader.common.requests.EstateFetchResponse
+import kr.easw.estrader.common.requests.RecruitmentDataResponse
 import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.AlignedColumn
 import kr.easw.estrader.util.PRICE_FORMAT
@@ -47,18 +49,35 @@ fun UserSelectScreenInternal(
     model: EstraderViewModel = viewModel()
 ) {
     val context = LocalContext.current
-    val items by model.data.recruitmentData.observeAsState()
+    var items by remember {
+        mutableStateOf<RecruitmentDataResponse.RecruitmentDetail?>(null)
+    }
     var itemData by remember {
         mutableStateOf<EstateFetchResponse.DetailedEstateData?>(null)
     }
     LaunchedEffect(Unit) {
-        model.runAtIo {
-            model.data.requestRecruitmentData(context, recruitmentId) {
+        model.taskManager.runAtIo {
+            model.backend.shared.requestRecruitmentData(context, recruitmentId) {
                 it.onRight {
-                    model.runAtIo {
-                        model.data.requestDataById(context, it.detail.itemId) { response ->
+                    model.taskManager.runAtIo {
+                        model.backend.opened.requestDataById(context, it.detail.itemId) { response ->
                             response.onRight { data ->
                                 itemData = data
+                            }
+                        }
+                    }
+                }
+            }
+
+        }
+
+        model.taskManager.runAtIo {
+            model.backend.shared.requestRecruitmentData(context, recruitmentId) {
+                it.onRight {
+                    model.taskManager.runAtIo {
+                        model.backend.shared.requestRecruitmentData(context, recruitmentId) {
+                            it.onRight {
+                                items = it.detail
                             }
                         }
                     }
@@ -92,6 +111,7 @@ fun UserSelectScreenInternal(
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
         ) {
+
             val cacheSnapshot = items ?: // TODO : 로딩 중 화면 추가하기
             return
             for (target in cacheSnapshot.member) {
@@ -101,7 +121,7 @@ fun UserSelectScreenInternal(
                         .fillMaxWidth()
                         .wrapContentHeight()
                         .clickable {
-                            model.data.requestContractComplete(
+                            model.backend.client.requestContractComplete(
                                 context,
                                 recruitmentId,
                                 target.applicantId

@@ -22,6 +22,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.naver.maps.geometry.LatLng
 import com.naver.maps.map.CameraPosition
 import com.naver.maps.map.compose.CameraPositionState
@@ -30,11 +31,12 @@ import com.naver.maps.map.compose.MapProperties
 import com.naver.maps.map.compose.MapType
 import com.naver.maps.map.compose.MapUiSettings
 import com.naver.maps.map.compose.NaverMap
+import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.util.VerticalSpacer
 
 @OptIn(ExperimentalNaverMapApi::class)
 @Composable
-fun NewMapScreen(redirector: (String) -> Unit) {
+fun NewMapScreen(redirector: (String) -> Unit, id: Long, model: EstraderViewModel = viewModel()) {
     Box(modifier = Modifier.fillMaxSize()) {
 //        AndroidView(
 //            factory = { context ->
@@ -52,6 +54,7 @@ fun NewMapScreen(redirector: (String) -> Unit) {
 //                .fillMaxSize()
 //                .align(Alignment.TopCenter)
 //        )
+
         NaverMap(
             modifier = Modifier
                 .fillMaxSize()
@@ -60,9 +63,11 @@ fun NewMapScreen(redirector: (String) -> Unit) {
                 MapType.Basic,
             ),
             cameraPositionState = remember {
-                CameraPositionState(position = CameraPosition(
-                    LatLng(36.6300312, 127.455085), 15.0
-                ))
+                CameraPositionState(
+                    position = CameraPosition(
+                        LatLng(36.6300312, 127.455085), 15.0
+                    )
+                )
             },
             uiSettings = MapUiSettings(
                 isLocationButtonEnabled = false

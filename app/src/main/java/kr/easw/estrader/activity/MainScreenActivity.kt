@@ -26,7 +26,7 @@ class MainScreenActivity : AppCompatActivity() {
                 composable("intro") {
                     EstraderScreen.IntroScreen()
                     LaunchedEffect(Unit) {
-                        viewModel.runAtUI {
+                        viewModel.taskManager.runAtUI {
                             delay(3000)
                             println("Navigating Main")
                             this@MainScreenActivity.startActivity(Intent(this@MainScreenActivity, UserMainActivity::class.java))

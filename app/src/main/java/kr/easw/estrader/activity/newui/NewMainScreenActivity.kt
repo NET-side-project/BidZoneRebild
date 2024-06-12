@@ -20,7 +20,7 @@ class NewMainScreenActivity : AppCompatActivity() {
                     NewMainScreen(redirector)
                 }
                 composable("map") {
-                    NewMapScreen(redirector)
+                    NewMapScreen(redirector, id.toLong())
                 }
             }
         }
