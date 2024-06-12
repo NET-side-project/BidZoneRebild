@@ -4,6 +4,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
@@ -110,7 +111,7 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
                     }
                     HelloUserComponent()
                     VerticalSpacer(5.dp)
-                    TrendingScreen(model)
+                    TrendingScreen(model, redirector)
                     VerticalSpacer(5.dp)
                     FrequencyAskComponent()
                 }
@@ -175,7 +176,9 @@ private fun TopAnchor(redirector: (String) -> Unit) {
                 Icon(Icons.Outlined.Map, "Contract")
             }
             IconButton(
-                onClick = { /*TODO*/ }, Modifier.size(50.dp)
+                onClick = {
+
+                }, Modifier.size(50.dp)
             ) {
                 Icon(Icons.Outlined.ShoppingCart, "Contract")
             }
@@ -265,7 +268,7 @@ private fun HelloUserComponent() {
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun TrendingScreen(state: EstraderViewModel) {
+private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit) {
     val context = LocalContext.current
     var sampleItems by remember {
         mutableStateOf(
@@ -297,10 +300,9 @@ private fun TrendingScreen(state: EstraderViewModel) {
         Modifier
             .wrapContentHeight()
             .clip(RoundedCornerShape(10.dp))
-//            .background(Color(227, 140, 59))
             .padding(horizontal = 30.dp)
     ) {
-        val state = rememberPagerState {
+        val pagerState = rememberPagerState {
             sampleItems.size
         }
         Text(
@@ -309,7 +311,7 @@ private fun TrendingScreen(state: EstraderViewModel) {
         VerticalSpacer(15.dp)
         HorizontalPager(
             modifier = Modifier.fillMaxWidth(),
-            state = state,
+            state = pagerState,
             contentPadding = PaddingValues(end = 30.dp),
             pageSpacing = 20.dp
         ) {
@@ -318,7 +320,10 @@ private fun TrendingScreen(state: EstraderViewModel) {
                 Modifier
                     .clip(RoundedCornerShape(10.dp))
                     .fillMaxWidth()
-                    .height(200.dp),
+                    .height(200.dp)
+                    .clickable {
+                        navigator("map/${item.itemId}")
+                    },
             ) {
                 Image(
                     painter = rememberAsyncImagePainter(
@@ -371,8 +376,8 @@ private fun TrendingScreen(state: EstraderViewModel) {
                 .padding(bottom = 8.dp),
             horizontalArrangement = Arrangement.Center
         ) {
-            repeat(state.pageCount) { iteration ->
-                val color = if (state.currentPage == iteration) Color.Gray else Color.LightGray
+            repeat(pagerState.pageCount) { iteration ->
+                val color = if (pagerState.currentPage == iteration) Color.Gray else Color.LightGray
                 HorizontalSpacer(5.dp)
                 Box(
                     modifier = Modifier
