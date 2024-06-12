@@ -37,7 +37,7 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
         onResult: (Either<NetworkCommunicationState, PlainAuthResponse>) -> Unit
     ) {
         FirebaseMessaging.getInstance().token.addOnSuccessListener {
-            viewModel.runAtIo {
+            viewModel.taskManager.runAtIo {
                 println("Posting login request")
                 requester.request(
                     context,
@@ -45,20 +45,20 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
                     "/api/v1/auth/android/login",
                     AndroidAuthRequest(userName, password, Settings.Secure.ANDROID_ID, it)
                 ).onLeft {
-                    viewModel.runAtUI {
+                    viewModel.taskManager.runAtUI {
                         onResult(it.wrapHttpStatus().left())
                     }
                 }.onRight {
                     val data = SessionData(it.token, it.refreshToken)
                     updateAuthenticationData(context, data)
-                    viewModel.runAtUI {
+                    viewModel.taskManager.runAtUI {
                         onResult(it.right())
                     }
                 }
             }
         }.addOnFailureListener {
             it.printStackTrace()
-            viewModel.runAtUI { onResult(NetworkCommunicationState.UNKNOWN_ERROR.left()) }
+            viewModel.taskManager.runAtUI { onResult(NetworkCommunicationState.UNKNOWN_ERROR.left()) }
         }
     }
 
@@ -67,15 +67,15 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
         registerRequest: RegisterRequest,
         onResult: (Either<NetworkCommunicationState, Boolean>) -> Unit
     ) {
-        viewModel.runAtIo {
+        viewModel.taskManager.runAtIo {
             requester.request<GenericSuccessResponse>(
                 context, HttpMethod.Post,
                 "/api/v1/auth/register",
                 registerRequest
             ).onLeft {
-                viewModel.runAtUI { onResult(it.wrapHttpStatus().left()) }
+                viewModel.taskManager.runAtUI { onResult(it.wrapHttpStatus().left()) }
             }.onRight {
-                viewModel.runAtUI { onResult(true.right()) }
+                viewModel.taskManager.runAtUI { onResult(true.right()) }
             }
         }
     }
@@ -83,13 +83,13 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
     fun checkDuplication(
         context: Context, id: String, onResult: (Either<NetworkCommunicationState, Boolean>) -> Unit
     ) {
-        viewModel.runAtIo {
+        viewModel.taskManager.runAtIo {
             requester.request<GenericStatusResponse>(
                 context, HttpMethod.Get, "/api/v1/auth/exists", CheckIdExistsRequest(id)
             ).onLeft {
-                viewModel.runAtUI { onResult(it.wrapHttpStatus().left()) }
+                viewModel.taskManager.runAtUI { onResult(it.wrapHttpStatus().left()) }
             }.onRight {
-                viewModel.runAtUI { onResult(it.result.right()) }
+                viewModel.taskManager.runAtUI { onResult(it.result.right()) }
             }
         }
     }
