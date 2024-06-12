@@ -38,23 +38,6 @@ import kr.easw.estrader.util.VerticalSpacer
 @Composable
 fun NewMapScreen(redirector: (String) -> Unit, id: Long, model: EstraderViewModel = viewModel()) {
     Box(modifier = Modifier.fillMaxSize()) {
-//        AndroidView(
-//            factory = { context ->
-//                MapView(context).apply {
-//                    println("Mapview initializing")
-//                    getMapAsync {
-//                        println("Getmap Async.")
-//                        it.mapType = NaverMap.MapType.Basic
-//                        it.moveCamera(CameraUpdate.scrollTo(LatLng(36.6300312, 127.455085)))
-//                        it.uiSettings.isLocationButtonEnabled = false
-//                    }
-//                }
-//                LinearLayout(context)
-//            }, modifier = Modifier
-//                .fillMaxSize()
-//                .align(Alignment.TopCenter)
-//        )
-
         NaverMap(
             modifier = Modifier
                 .fillMaxSize()
