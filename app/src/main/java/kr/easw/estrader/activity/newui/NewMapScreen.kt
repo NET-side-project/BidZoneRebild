@@ -186,7 +186,7 @@ private fun BoxScope.MapTopAnchor(redirector: (String) -> Unit) {
             .padding(horizontal = 10.dp)
     ) {
         IconButton(
-            onClick = { redirector("main") },
+            onClick = { redirector("home") },
             modifier = Modifier
                 .clip(RoundedCornerShape(5.dp))
                 .size(50.dp)
