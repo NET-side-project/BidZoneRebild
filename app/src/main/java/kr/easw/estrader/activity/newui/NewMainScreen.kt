@@ -1,5 +1,8 @@
 package kr.easw.estrader.activity.newui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -7,6 +10,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.scrollable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -131,7 +135,8 @@ private fun StatusComponent(color: Color, text: String, icon: @Composable () -> 
             .background(
                 color
             )
-            .padding(horizontal = 10.dp, vertical = 10.dp), contentAlignment = Alignment.CenterStart
+            .padding(horizontal = 10.dp, vertical = 10.dp),
+        contentAlignment = Alignment.CenterStart
     ) {
         VerticalSpacer(20.dp)
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -339,10 +344,13 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
                     contentScale = ContentScale.FillBounds
                 )
                 Icon(
-                    Icons.Filled.Favorite, "Heart", modifier = Modifier
+                    Icons.Filled.Favorite,
+                    "Heart",
+                    modifier = Modifier
                         .padding(top = 10.dp, end = 10.dp)
                         .size(32.dp)
-                        .align(Alignment.TopEnd), tint = Color.Red.copy(0.7f)
+                        .align(Alignment.TopEnd),
+                    tint = Color.Red.copy(0.7f)
                 )
                 Column(
                     Modifier
@@ -407,95 +415,75 @@ private fun FrequencyAskComponent() {
             "많이 물어보는 질문", fontSize = 18.sp, color = Color.Black, fontWeight = FontWeight.ExtraBold
         )
         VerticalSpacer(15.dp)
-        HorizontalDivider(color = Color.LightGray)
-        VerticalSpacer(10.dp)
-        Box(Modifier.fillMaxWidth()) {
-            Text(
-                text = "Q. 요즘 뜨는 매물의 기준은 무엇인가요?",
-                fontSize = 12.sp,
-                color = Color.Black,
-                fontWeight = FontWeight.Bold
-            )
-            IconButton(
-                onClick = { /*TODO*/ }, modifier = Modifier
-                    .size(16.dp)
-                    .align(Alignment.CenterEnd)
-            ) {
-                Icon(Icons.Default.KeyboardArrowDown, "Forward")
-            }
-        }
-        VerticalSpacer(5.dp)
-        Text(
-            text = """
+        QnAComponent(
+            title = "Q. 요즘 뜨는 매물의 기준은 무엇인가요?", description = """
             "요즘 뜨는 매물"은 내 관심 위치 주위에서 가장 많은 조회수를 가진
             아직 성사되지 않은 매물을 기준으로 선정됩니다.
             요즘 뜨는 매물은 이 계약이 반드시 성사되는 것은 아니며,
             단순히 많은 관심을 받고 있는 매물을 의미합니다.
-        """.trimIndent(),
+        """
+        )
+        QnAComponent(
+            title = "Q. 중개사가 되려면 어떻게 해야하나요?", description = """
+            Estrader에서, 중개사는 공인 인증을 통해 검증된 중개사를 의미합니다.
+            중개사 자격을 얻고 싶으시다면, 공인중개사 자격증과 사업자 등록증을 준비하시고,
+            support@estrader.com으로 문의해주세요.
+        """
+        )
+        QnAComponent(
+            title = "Q. 계약이 성사되었지만, 취소하고 싶어요.", description = """
+            이미 성사된 계약은 Estrader을 넘어 중개 사무소와 법적 효력이 있는 계약이 맺어진 상태를 의미합니다.
+            따라서, 계약이 성사된 이후에는 중개사무소와 상의하셔야 합니다.
+            Estrader은 계약 성사 이후, 중개사무소와의 계약에 대한 책임을 지지 않습니다.
+            계약 전 중개사무소와의 충분한 상담을 통해 계약을 성사하시기 바랍니다.
+        """
+        )
+        QnAComponent(
+            title = "Q. 상대방이 계약을 어기면 어떻게 해야하나요?", description = """
+            중개 계약은 법적인 효력을 가집니다.
+            상대방이 계약을 어기는 경우, 법적 절차를 통해 소송을 제기하실 수 있습니다.
+        """
+        )
+    }
+}
+
+@Composable
+private fun QnAComponent(title: String, description: String) {
+    var display by remember {
+        mutableStateOf(false)
+    }
+    HorizontalDivider(color = Color.LightGray)
+    VerticalSpacer(10.dp)
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .clickable(remember {
+                MutableInteractionSource()
+            }, null) { display = !display }) {
+        Text(
+            text = title, fontSize = 12.sp, color = Color.Black, fontWeight = FontWeight.Bold
+        )
+        IconButton(
+            onClick = { }, modifier = Modifier
+                .size(16.dp)
+                .align(Alignment.CenterEnd)
+        ) {
+            Icon(Icons.Default.KeyboardArrowDown, "Forward")
+        }
+    }
+    AnimatedVisibility(
+        visible = display, enter = expandVertically(), exit = shrinkVertically()
+    ) {
+        VerticalSpacer(5.dp)
+        Text(
+            text = description.trimIndent(),
             fontSize = 10.sp,
             color = Color.DarkGray,
             modifier = Modifier.padding(start = 20.dp)
         )
-        VerticalSpacer(10.dp)
-        HorizontalDivider(color = Color.LightGray)
-        VerticalSpacer(10.dp)
 
-        Box(Modifier.fillMaxWidth()) {
-            Text(
-                text = "Q. 중개사가 되려면 어떻게 해야하나요?",
-                fontSize = 12.sp,
-                color = Color.Black,
-                fontWeight = FontWeight.Bold
-            )
-            IconButton(
-                onClick = { /*TODO*/ }, modifier = Modifier
-                    .size(16.dp)
-                    .align(Alignment.CenterEnd)
-            ) {
-                Icon(Icons.Default.KeyboardArrowDown, "Forward")
-            }
-        }
-        VerticalSpacer(10.dp)
-        HorizontalDivider(color = Color.LightGray)
-        VerticalSpacer(10.dp)
-
-        Box(Modifier.fillMaxWidth()) {
-            Text(
-                text = "Q. 계약이 성사되었지만, 취소하고 싶어요.",
-                fontSize = 12.sp,
-                color = Color.Black,
-                fontWeight = FontWeight.Bold
-            )
-            IconButton(
-                onClick = { /*TODO*/ }, modifier = Modifier
-                    .size(16.dp)
-                    .align(Alignment.CenterEnd)
-            ) {
-                Icon(Icons.Default.KeyboardArrowDown, "Forward")
-            }
-        }
-        VerticalSpacer(10.dp)
-        HorizontalDivider(color = Color.LightGray)
-        VerticalSpacer(10.dp)
-
-        Box(Modifier.fillMaxWidth()) {
-            Text(
-                text = "Q. 상대방이 계약을 어기면 어떻게 해야하나요?",
-                fontSize = 12.sp,
-                color = Color.Black,
-                fontWeight = FontWeight.Bold
-            )
-            IconButton(
-                onClick = { /*TODO*/ }, modifier = Modifier
-                    .size(16.dp)
-                    .align(Alignment.CenterEnd)
-            ) {
-                Icon(Icons.Default.KeyboardArrowDown, "Forward")
-            }
-        }
-        VerticalSpacer(10.dp)
-        HorizontalDivider(color = Color.LightGray)
     }
+    VerticalSpacer(10.dp)
 }
 
 @Composable
