@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.asLiveData
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kr.easw.estrader.data.model.dataStore
 import kotlin.reflect.KClass
@@ -62,14 +63,21 @@ data class PersistentDataProvider<T : Any>(private val kls: KClass<T>) {
     }
 
     fun fromPreference(preference: Preferences): T {
+        println("Mapping ${kls.simpleName} from preference")
+
         val params = keys.mapValues {
+            println("Getting ${it.value.key} as ${preference[it.value.key]}")
             preference[it.value.key]
         }
+        println("Keys: ${keys}")
+        println("Params: ${params}")
         return kls.constructors.first().call(*params.values.toTypedArray())
     }
 
+
     fun toPreference(preference: MutablePreferences, item: T) {
         for (x in keys) {
+            println("Setting ${x.value.key} to ${x.value.field.getter.call(item)}")
             preference[x.value.key as Preferences.Key<Any>] = x.value.field.getter.call(item) as Any
         }
     }
@@ -80,22 +88,30 @@ data class PersistentDataProvider<T : Any>(private val kls: KClass<T>) {
         }
     }
 
-    fun exists(preference: MutablePreferences): Boolean {
+    fun exists(preference: Preferences): Boolean {
         return keys.all {
             preference.contains(it.value.key)
         }
     }
 
-    fun fromPreference(context: Context): LiveData<T> {
+    fun fromPreference(context: Context): LiveData<T?> {
         return context.dataStore.data.map {
-            fromPreference(it)
+            if(!exists(it)) null else fromPreference(it)
         }.asLiveData()
+    }
+
+    suspend fun extractFromPreference(context: Context): T {
+        return context.dataStore.data.map { fromPreference(it) }.first()
     }
 
     suspend fun toPreference(context: Context, item: T) {
         context.dataStore.edit {
             toPreference(it, item)
         }
+    }
+
+    suspend fun exists(context: Context): Boolean {
+        return context.dataStore.data.map { exists(it) }.first()
     }
 
     suspend fun erase(context: Context) {
