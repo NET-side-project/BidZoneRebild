@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import kr.easw.estrader.data.Authenticator
 import kr.easw.estrader.data.ContractStorage
 import kr.easw.estrader.data.DealerData
+import kr.easw.estrader.data.LoginState
 import kr.easw.estrader.data.requester.BackendRequester
 import kr.easw.estrader.data.PersistentDataProvider
 import kr.easw.estrader.data.RecruitmentStorage
@@ -20,14 +21,6 @@ val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "se
 
 class EstraderViewModel : ViewModel() {
 
-    //    val requester = Requester("https://estrader.easw.trinarywolf.net/")
-    val requester = Requester("http://fixed.trinarywolf.net:1883/")
-
-    val authenticator = Authenticator(requester, this)
-
-    val taskManager = ScopeTaskManager(viewModelScope)
-
-    val backend = BackendRequester(requester, authenticator, taskManager)
 
 //    val dealerData = DealerData()
 
@@ -42,7 +35,20 @@ class EstraderViewModel : ViewModel() {
 
     val recruitmentData = PersistentDataProvider.create<RecruitmentStorage.RecruitmentData>()
 
+    val sessionData = PersistentDataProvider.create<LoginState>()
+
     val isLoggedIn = mutableStateOf(false)
+
+
+    //    val requester = Requester("https://estrader.easw.trinarywolf.net/")
+    val requester = Requester("http://fixed.trinarywolf.net:1883/")
+
+    val taskManager = ScopeTaskManager(viewModelScope)
+
+    val authenticator = Authenticator(requester, taskManager, sessionData)
+
+    val backend = BackendRequester(requester, authenticator, taskManager)
+
 
     fun logout() {
         isLoggedIn.value = false
