@@ -1,9 +1,12 @@
 package kr.easw.estrader.activity.newui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -16,11 +19,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -29,6 +35,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Favorite
@@ -75,6 +82,7 @@ import kr.easw.estrader.util.HorizontalSpacer
 import kr.easw.estrader.util.PRICE_FORMAT
 import kr.easw.estrader.util.VerticalSpacer
 
+
 @Composable
 @Preview
 fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewModel()) {
@@ -92,36 +100,175 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
             Icon(Icons.Outlined.Boy, "Warning", tint = Color.White, modifier = Modifier.size(16.dp))
         },
     )
-    Column(
+    var isMenuVisible by remember { mutableStateOf(false) }
+    Box(
         Modifier
             .background(Color(231, 225, 232))
             .fillMaxSize()
     ) {
-        LazyColumn(
-            state = scrollState,
-            modifier = Modifier
-                .scrollable(scrollState, Orientation.Vertical)
-                .fillMaxWidth()
-                .weight(1f)
-        ) {
-            item {
-                TopAnchor(redirector)
-                Column(
-                    Modifier.fillMaxWidth()
-                ) {
-                    sampleStatus.forEach {
-                        StatusComponent(it.first, it.second, it.third)
-                        VerticalSpacer(10.dp)
+        Column {
+            TopAnchor(redirector, isMenuVisible, onMenuToggle = { isMenuVisible = !isMenuVisible })
+            LazyColumn(
+                state = scrollState,
+                modifier = Modifier
+                    .scrollable(scrollState, Orientation.Vertical)
+                    .fillMaxWidth()
+                    .weight(1f)
+            ) {
+                item {
+                    Column(
+                        Modifier.fillMaxWidth()
+                    ) {
+                        sampleStatus.forEach {
+                            StatusComponent(it.first, it.second, it.third)
+                            VerticalSpacer(10.dp)
+                        }
+                        HelloUserComponent()
+                        VerticalSpacer(5.dp)
+                        TrendingScreen(model, redirector)
+                        VerticalSpacer(5.dp)
+                        FrequencyAskComponent()
                     }
-                    HelloUserComponent()
-                    VerticalSpacer(5.dp)
-                    TrendingScreen(model, redirector)
-                    VerticalSpacer(5.dp)
-                    FrequencyAskComponent()
                 }
             }
         }
-//        BottomAnchor()
+
+        AnimatedVisibility(
+            visible = isMenuVisible,
+            enter = slideInHorizontally(initialOffsetX = { -it }) + expandHorizontally(),
+            exit = slideOutHorizontally(targetOffsetX = { -it }) + shrinkHorizontally()
+        ) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .noIndicationClickable { isMenuVisible = false }
+            ) {
+                Column(
+                    Modifier
+                        .width(250.dp)
+                        .fillMaxHeight()
+                        .background(Color.White)
+                        .padding(16.dp)
+                        .noIndicationClickable { }
+                ) {
+                    Row(
+                        Modifier
+                            .fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Spacer(modifier = Modifier.width(24.dp))
+                        IconButton(onClick = { isMenuVisible = false }) {
+                            Icon(Icons.Default.Clear, contentDescription = "Close")
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Text(
+                        "나의 정보",
+                        Modifier
+                            .noIndicationClickable { redirector("profile") }
+                            .padding(vertical = 16.dp),
+                        fontSize = 16.sp
+                    )
+                    Text(
+                        "물건 보기",
+                        Modifier
+                            .noIndicationClickable { /*TODO*/ }
+                            .padding(vertical = 16.dp),
+                        fontSize = 16.sp
+                    )
+                    Text(
+                        "지도",
+                        Modifier
+                            .noIndicationClickable { /*TODO*/ }
+                            .padding(vertical = 16.dp),
+                        fontSize = 16.sp
+                    )
+                    Text(
+                        "이벤트",
+                        Modifier
+                            .noIndicationClickable { /*TODO*/ }
+                            .padding(vertical = 16.dp),
+                        fontSize = 16.sp
+                    )
+                    Text(
+                        "문의하기",
+                        Modifier
+                            .noIndicationClickable { /*TODO*/ }
+                            .padding(vertical = 16.dp),
+                        fontSize = 16.sp
+                    )
+                    Spacer(modifier = Modifier.weight(1f))
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 16.dp)
+                            .align(Alignment.CenterHorizontally)
+                            .noIndicationClickable { /*TODO*/ },
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Outlined.Logout,
+                            contentDescription = "Logout Icon",
+                            tint = Color(255, 70, 0),
+                            modifier = Modifier.padding(end = 8.dp)
+                        )
+                        Text(
+                            "로그아웃",
+                            fontSize = 16.sp,
+                            color = Color(255, 70, 0)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+@Composable
+fun Modifier.noIndicationClickable(onClick: () -> Unit) = clickable(
+    interactionSource = remember { MutableInteractionSource() },
+    indication = null,
+    onClick = onClick
+)
+@Composable
+private fun TopAnchor(
+    redirector: (String) -> Unit,
+    isMenuVisible: Boolean,
+    onMenuToggle: () -> Unit
+) {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .wrapContentHeight()
+            .padding(horizontal = 15.dp, vertical = 10.dp)
+    ) {
+        IconButton(
+            onClick = { onMenuToggle() },
+            Modifier
+                .align(Alignment.CenterStart)
+                .size(50.dp)
+        ) {
+            Icon(Icons.Outlined.Menu, "Menu")
+        }
+        Row(Modifier.align(Alignment.CenterEnd)) {
+            IconButton(
+                onClick = { redirector("map") }, Modifier.size(50.dp)
+            ) {
+                Icon(Icons.Outlined.Map, "Contract")
+            }
+            IconButton(
+                onClick = { }, Modifier.size(50.dp)
+            ) {
+                Icon(Icons.Outlined.ShoppingCart, "Contract")
+            }
+            IconButton(
+                onClick = { redirector("profile") }, Modifier.size(50.dp)
+            ) {
+                Icon(Icons.Outlined.ManageAccounts, "Contract")
+            }
+        }
     }
 }
 
@@ -132,9 +279,7 @@ private fun StatusComponent(color: Color, text: String, icon: @Composable () -> 
             .fillMaxWidth()
             .padding(horizontal = 20.dp)
             .clip(RoundedCornerShape(20.dp))
-            .background(
-                color
-            )
+            .background(color)
             .padding(horizontal = 10.dp, vertical = 10.dp),
         contentAlignment = Alignment.CenterStart
     ) {
@@ -156,51 +301,9 @@ private fun StatusComponent(color: Color, text: String, icon: @Composable () -> 
 }
 
 @Composable
-private fun TopAnchor(redirector: (String) -> Unit) {
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .wrapContentHeight()
-//            .background(Color(47, 173, 161))
-            .padding(horizontal = 15.dp, vertical = 10.dp)
-
-    ) {
-        IconButton(
-            onClick = { /*TODO*/ },
-            Modifier
-                .align(Alignment.CenterStart)
-                .size(50.dp)
-        ) {
-            Icon(Icons.Outlined.Menu, "Menu")
-        }
-
-        Row(Modifier.align(Alignment.CenterEnd)) {
-            IconButton(
-                onClick = { redirector("map") }, Modifier.size(50.dp)
-            ) {
-                Icon(Icons.Outlined.Map, "Contract")
-            }
-            IconButton(
-                onClick = {
-
-                }, Modifier.size(50.dp)
-            ) {
-                Icon(Icons.Outlined.ShoppingCart, "Contract")
-            }
-            IconButton(
-                onClick = { /*TODO*/ }, Modifier.size(50.dp)
-            ) {
-                Icon(Icons.Outlined.ManageAccounts, "Contract")
-            }
-        }
-    }
-}
-
-@Composable
 private fun SearchScreen() {
-    var searchText by remember {
-        mutableStateOf("")
-    }
+    var searchText by remember { mutableStateOf("") }
+
     Column {
         VerticalSpacer(20.dp)
         Box(Modifier.fillMaxWidth()) {
@@ -228,7 +331,6 @@ private fun SearchScreen() {
                         color = Color.Gray
                     )
                 },
-
                 leadingIcon = {
                     Icon(Icons.Default.Search, "Search")
                 },
@@ -244,7 +346,6 @@ private fun SearchScreen() {
             ) {
                 Icon(Icons.Default.ArrowForward, "Cart", tint = Color.White)
             }
-
         }
         VerticalSpacer(20.dp)
     }
@@ -265,13 +366,10 @@ private fun HelloUserComponent() {
             color = Color.Black,
             fontWeight = FontWeight.ExtraBold
         )
-//        VerticalSpacer(5.dp)
-//        Text("매물이 기다릴까요?", fontSize = 18.sp, color = Color.Black, fontWeight = FontWeight.ExtraBold)
         SearchScreen()
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit) {
     val context = LocalContext.current
@@ -373,7 +471,6 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
                         lineHeight = 8.sp
                     )
                 }
-
             }
         }
         VerticalSpacer(5.dp)
@@ -397,11 +494,6 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
             }
         }
     }
-}
-
-@Composable
-private fun NewsScreen() {
-
 }
 
 @Composable
@@ -449,9 +541,8 @@ private fun FrequencyAskComponent() {
 
 @Composable
 private fun QnAComponent(title: String, description: String) {
-    var display by remember {
-        mutableStateOf(false)
-    }
+    var display by remember { mutableStateOf(false) }
+
     HorizontalDivider(color = Color.LightGray)
     VerticalSpacer(10.dp)
     Box(
@@ -481,7 +572,6 @@ private fun QnAComponent(title: String, description: String) {
             color = Color.DarkGray,
             modifier = Modifier.padding(start = 20.dp)
         )
-
     }
     VerticalSpacer(10.dp)
 }
