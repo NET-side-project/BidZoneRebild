@@ -467,7 +467,6 @@ private fun ItemInfoTitle(
             IconButton(
                 onClick = {
                     model.taskManager.runAtIo {
-                        println("Session: ${model.sessionData.exists(context)}")
                         if (model.sessionData.exists(context)) {
                             model.taskManager.runAtUI { overlayUpdater(1) }
                         } else {
