@@ -22,7 +22,7 @@ dependencyResolutionManagement {
         maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
         // 네이버 JFrog 레포지토리
         maven {
-            url 'https://naver.jfrog.io/artifactory/maven/'
+            url 'https://repository.map.naver.com/archive/maven'
         }
         maven {
             url repository_url

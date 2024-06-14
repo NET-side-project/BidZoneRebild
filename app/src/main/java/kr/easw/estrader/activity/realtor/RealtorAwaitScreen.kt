@@ -54,9 +54,8 @@ private val format = DecimalFormat("#,###원")
 fun RealtorWaitScreenInternal(
     navigator: (String) -> Unit = {}, viewModel: EstraderViewModel = viewModel()
 ) {
-
     val context = LocalContext.current
-    val dataReceived by viewModel.dealerData.acquireLastData(context).observeAsState()
+    val dataReceived by viewModel.dealerData.fromPreference(context).observeAsState()
     val snapshot = dataReceived
 //    val contractReceived by viewModel.contractData.acquireLastData(context).observeAsState()
 //    val contract = contractReceived
@@ -70,7 +69,7 @@ fun RealtorWaitScreenInternal(
     }
     LaunchedEffect(Unit) {
         while (true) {
-            viewModel.data.heartBeat(context)
+            viewModel.backend.realtor.heartBeat(context)
             delay(3000L)
         }
     }
@@ -117,9 +116,9 @@ private fun RealtorWaitScreenWithContents(
                     .wrapContentHeight()
                     .border(2.dp, Color.White)
                     .clickable {
-                        model.runAtIo {
-                            model.dealerData.eraseLastData(context)
-                            model.runAtUI {
+                        model.taskManager.runAtIo {
+                            model.dealerData.erase(context)
+                            model.taskManager.runAtUI {
                                 navigator("realtorItemDetail/${snapshot.itemId}/${snapshot.recruitmentId}")
                             }
                         }

@@ -107,6 +107,8 @@ dependencies {
 
     // 네이버 지도 라이브러리
     implementation libs.naver.map.sdk
+    implementation 'io.github.fornewid:naver-map-compose:1.7.2'
+    implementation 'io.github.fornewid:naver-map-location:21.0.1'
 
     // PDF 뷰어 라이브러리
     // MIT 라이선스로, 라이선스 문제가 발생하지 않습니다.
@@ -129,6 +131,7 @@ dependencies {
 
     implementation libs.firebase.core
     implementation libs.firebase.messaging
+    implementation "org.jetbrains.kotlin:kotlin-reflect:1.9.22"
 }
 
 apply plugin: 'com.google.gms.google-services'

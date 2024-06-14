@@ -41,7 +41,7 @@ fun UserAwaitScreenInternal(
 ) {
     val context = LocalContext.current
     var count by remember { mutableIntStateOf(0) }
-    val dataReceived by model.recruitmentData.acquireLastData(context).observeAsState()
+    val dataReceived by model.recruitmentData.fromPreference(context).observeAsState()
     var lastData by remember { mutableStateOf<RecruitmentStorage.RecruitmentData?>(null) }
     var leftTime by remember { mutableIntStateOf(10) }
     if (dataReceived != null && lastData != dataReceived) {
@@ -50,7 +50,7 @@ fun UserAwaitScreenInternal(
     }
     UserAwaitScreenLayout(count, leftTime)
     LaunchedEffect(Unit) {
-        model.recruitmentData.eraseLastData(context)
+        model.recruitmentData.erase(context)
         count = 0
         while (leftTime > 0) {
             delay(1000L)

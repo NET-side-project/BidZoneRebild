@@ -1,5 +1,6 @@
 package kr.easw.estrader.activity
 
+import SignUpScreen
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
@@ -25,7 +26,7 @@ class MainScreenActivity : AppCompatActivity() {
                 composable("intro") {
                     EstraderScreen.IntroScreen()
                     LaunchedEffect(Unit) {
-                        viewModel.runAtUI {
+                        viewModel.taskManager.runAtUI {
                             delay(3000)
                             println("Navigating Main")
                             this@MainScreenActivity.startActivity(Intent(this@MainScreenActivity, UserMainActivity::class.java))

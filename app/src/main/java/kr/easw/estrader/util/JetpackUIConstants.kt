@@ -29,7 +29,6 @@ import java.text.DecimalFormat
 
 val REGULAR_ELEMENT_PADDING = 20.dp
 
-
 val PRICE_FORMAT = DecimalFormat("#,###원")
 
 @Composable
@@ -151,21 +150,25 @@ fun AlignedColumn(
 @Composable
 fun VerticalSpacer(
     size: Dp = Dp.Unspecified,
+    color: Color = Color.Transparent
 ) {
     Spacer(
         modifier = Modifier
             .heightIn(min = size)
             .fillMaxWidth()
+            .background(color)
     )
 }
 
 @Composable
 fun HorizontalSpacer(
-    size: Dp = Dp.Unspecified
+    size: Dp = Dp.Unspecified,
+    color: Color = Color.Transparent
 ) {
     Spacer(
         modifier = Modifier
             .widthIn(min = size)
+            .background(color),
     )
 }
 

@@ -38,7 +38,7 @@ fun RealtorSelectAwaitScreenInternal(
     model: EstraderViewModel = viewModel()
 ) {
     val context = LocalContext.current
-    val contractReceived by model.contractData.acquireLastData(context).observeAsState()
+    val contractReceived by model.contractData.fromPreference(context).observeAsState()
     val contract = contractReceived
     if (contract != null) {
         if (contract.isSuccess)

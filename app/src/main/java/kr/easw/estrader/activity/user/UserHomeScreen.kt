@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AssuredWorkload
@@ -42,6 +41,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -77,6 +77,7 @@ import kr.easw.estrader.util.containerContents
 import kr.easw.estrader.util.containerScrollable
 import kr.easw.estrader.util.defaultColumn
 import kr.easw.estrader.util.pressClickEffect
+
 @Composable
 @Preview
 fun UserHomeScreenInternal(navigator: UserScreenNavigator = { _, _ -> }) {
@@ -88,8 +89,7 @@ fun UserHomeScreenInternal(navigator: UserScreenNavigator = { _, _ -> }) {
             .containerScrollable(AppColors.MAIN_COLOR_BUTTON)
     ) {
         Column(
-            horizontalAlignment = Alignment.Start,
-            verticalArrangement = Arrangement.Top
+            horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.Top
         ) {
             WrappedText(
                 modifier = Modifier
@@ -151,8 +151,7 @@ private fun UserInfo(
             size = 20.sp,
             weight = FontWeight.Bold
         )
-        WrappedText(
-            text = if (isLoggedIn) "로그아웃" else "부동산 경매 O2O 서비스에 오신것을 환영합니다.",
+        WrappedText(text = if (isLoggedIn) "로그아웃" else "부동산 경매 O2O 서비스에 오신것을 환영합니다.",
             size = 16.sp,
             weight = FontWeight.Normal,
             modifier = Modifier.clickable {
@@ -162,13 +161,25 @@ private fun UserInfo(
                 } else {
                     navigator("sign", false)
                 }
-            }
-        )
+            })
     }
 }
 
 @Composable
 private fun HorizontalEstateList(viewModel: EstraderViewModel, navigator: UserScreenNavigator) {
+    var newItems by remember {
+        mutableStateOf<Map<Long, EstateListFetchResponse.SimpleEstateData>>(emptyMap())
+    }
+    val context = LocalContext.current
+    LaunchedEffect(Unit) {
+        viewModel.backend.opened.requestItemData(context) {
+            it.onRight {
+                newItems = it
+            }.onLeft {
+                newItems = emptyMap()
+            }
+        }
+    }
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -184,56 +195,13 @@ private fun HorizontalEstateList(viewModel: EstraderViewModel, navigator: UserSc
             align = TextAlign.Center
         )
 
-        val sampleData = mapOf(
-            1L to EstateListFetchResponse.SimpleEstateData(
-                photo = "https://via.placeholder.com/150",
-                address = "Sample Address 1",
-                court = "Sample Court 1",
-                pricing = 1000000,
-                caseId = "Sample CaseId 1",
-                itemId = 1
-            ),
-            2L to EstateListFetchResponse.SimpleEstateData(
-                photo = "https://via.placeholder.com/150",
-                address = "Sample Address 2",
-                court = "Sample Court 2",
-                pricing = 2000000,
-                caseId = "Sample CaseId 2",
-                itemId = 2
-            ),
-            3L to EstateListFetchResponse.SimpleEstateData(
-                photo = "https://via.placeholder.com/150",
-                address = "Sample Address 3",
-                court = "Sample Court 3",
-                pricing = 3000000,
-                caseId = "Sample CaseId 3",
-                itemId = 3
-            ),
-            4L to EstateListFetchResponse.SimpleEstateData(
-                photo = "https://via.placeholder.com/150",
-                address = "Sample Address 4",
-                court = "Sample Court 4",
-                pricing = 4000000,
-                caseId = "Sample CaseId 4",
-                itemId = 4
-            ),
-            5L to EstateListFetchResponse.SimpleEstateData(
-                photo = "https://via.placeholder.com/150",
-                address = "Sample Address 5",
-                court = "Sample Court 5",
-                pricing = 5000000,
-                caseId = "Sample CaseId 5",
-                itemId = 5
-            )
-        )
-        val cacheSnapshot by remember { mutableStateOf(sampleData) }
-
         LazyRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+            modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            items(cacheSnapshot.entries.toList()) { (key, item) ->
-                UserListScreenItemRow(key, item, navigator)
+            item {
+                for ((key, item) in newItems) {
+                    UserListScreenItemRow(key, item, navigator)
+                }
             }
         }
     }
@@ -261,15 +229,13 @@ private fun UserListScreenItemRow(
             painter = rememberAsyncImagePainter(
                 model = item.photo, placeholder = rememberVectorPainter(
                     image = Icons.Outlined.Image
-                ),
-
-                ),
+                )
+            ),
             contentDescription = null,
             modifier = Modifier
                 .padding(5.dp)
                 .size(100.dp)
-                .border(1.dp, Color.DarkGray)
-            ,
+                .border(1.dp, Color.DarkGray),
 
             )
         UserListScreenItemRowDescription(item)
@@ -300,9 +266,7 @@ private fun IconNavigationComponent(navigator: UserScreenNavigator, context: Con
     ) {
         VerticalSpacer(REGULAR_ELEMENT_PADDING)
         Row(
-            modifier = Modifier
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+            modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween
         ) {
 
 
@@ -320,10 +284,7 @@ private fun IconNavigationComponent(navigator: UserScreenNavigator, context: Con
             }
         }
         Row(
-            modifier = Modifier
-
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.Start
+            modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center
         ) {
             PressablePanelIconButton(image = Icons.Outlined.Map, text = "지도 보기") {
                 navigator("map", true)
@@ -365,10 +326,7 @@ private fun FrequentlyAskedQuestionsComponent() {
         VerticalSpacer(REGULAR_ELEMENT_PADDING)
         val texts = listOf("매물 등록 방법", "입찰 전 분석 사항의 개관 방법", "매물 등록시 주의 사항", "문의 사항이 있는 경우")
         val explanations = listOf(
-            "테스트테스트테스트\nㅀㅀㅀㅀ",
-            "테스트테스트테스트",
-            "테스트테스트테스트",
-            "테스트테스트테스트"
+            "테스트테스트테스트\nㅀㅀㅀㅀ", "테스트테스트테스트", "테스트테스트테스트", "테스트테스트테스트"
         )
         var expandedIndex by remember { mutableStateOf(-1) }
 
@@ -385,26 +343,19 @@ private fun FrequentlyAskedQuestionsComponent() {
                             .padding(start = 20.dp)
                             .clickable {
                                 expandedIndex = if (expandedIndex == index) -1 else index
-                            },
-                        text,
-                        16.sp,
-                        weight = FontWeight.Light
+                            }, text, 16.sp, weight = FontWeight.Light
                     )
                     AnimatedVisibility(
-                        visible = expandedIndex == index,
-                        enter = expandIn(
+                        visible = expandedIndex == index, enter = expandIn(
                             expandFrom = Alignment.TopStart,
                             animationSpec = tween(durationMillis = 300)
                         ) + fadeIn(
-                            initialAlpha = 0.3f,
-                            animationSpec = tween(durationMillis = 300)
-                        ),
-                        exit = shrinkOut(
+                            initialAlpha = 0.3f, animationSpec = tween(durationMillis = 300)
+                        ), exit = shrinkOut(
                             shrinkTowards = Alignment.TopStart,
                             animationSpec = tween(durationMillis = 300)
                         ) + fadeOut(
-                            targetAlpha = 0.3f,
-                            animationSpec = tween(durationMillis = 300)
+                            targetAlpha = 0.3f, animationSpec = tween(durationMillis = 300)
                         )
                     ) {
                         Card(

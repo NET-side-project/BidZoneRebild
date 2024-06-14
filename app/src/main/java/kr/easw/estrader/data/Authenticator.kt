@@ -19,16 +19,15 @@ import kr.easw.estrader.common.requests.GenericSuccessResponse
 import kr.easw.estrader.common.requests.PlainAuthResponse
 import kr.easw.estrader.common.requests.RegisterRequest
 import kr.easw.estrader.data.enumeration.NetworkCommunicationState
-import kr.easw.estrader.data.model.EstraderViewModel
 import kr.easw.estrader.data.model.dataStore
+import kr.easw.estrader.util.ScopeTaskManager
 import kr.easw.estrader.util.wrapHttpStatus
 
-class Authenticator(private val requester: Requester, private val viewModel: EstraderViewModel) :
-    ConnectionInterceptor {
-
-    private val tokenKey = stringPreferencesKey("token")
-
-    private val refreshTokenKey = stringPreferencesKey("refreshToken")
+class Authenticator(
+    private val requester: Requester,
+    private val taskManager: ScopeTaskManager,
+    private val sessionData: PersistentDataProvider<LoginState>
+) : ConnectionInterceptor {
 
     fun processLogin(
         context: Context,
@@ -37,7 +36,7 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
         onResult: (Either<NetworkCommunicationState, PlainAuthResponse>) -> Unit
     ) {
         FirebaseMessaging.getInstance().token.addOnSuccessListener {
-            viewModel.runAtIo {
+            taskManager.runAtIo {
                 println("Posting login request")
                 requester.request(
                     context,
@@ -45,20 +44,20 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
                     "/api/v1/auth/android/login",
                     AndroidAuthRequest(userName, password, Settings.Secure.ANDROID_ID, it)
                 ).onLeft {
-                    viewModel.runAtUI {
+                    taskManager.runAtUI {
                         onResult(it.wrapHttpStatus().left())
                     }
                 }.onRight {
-                    val data = SessionData(it.token, it.refreshToken)
+                    val data = LoginState(it.token, it.refreshToken)
                     updateAuthenticationData(context, data)
-                    viewModel.runAtUI {
+                    taskManager.runAtUI {
                         onResult(it.right())
                     }
                 }
             }
         }.addOnFailureListener {
             it.printStackTrace()
-            viewModel.runAtUI { onResult(NetworkCommunicationState.UNKNOWN_ERROR.left()) }
+            taskManager.runAtUI { onResult(NetworkCommunicationState.UNKNOWN_ERROR.left()) }
         }
     }
 
@@ -67,15 +66,15 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
         registerRequest: RegisterRequest,
         onResult: (Either<NetworkCommunicationState, Boolean>) -> Unit
     ) {
-        viewModel.runAtIo {
+        taskManager.runAtIo {
             requester.request<GenericSuccessResponse>(
                 context, HttpMethod.Post,
                 "/api/v1/auth/register",
                 registerRequest
             ).onLeft {
-                viewModel.runAtUI { onResult(it.wrapHttpStatus().left()) }
+                taskManager.runAtUI { onResult(it.wrapHttpStatus().left()) }
             }.onRight {
-                viewModel.runAtUI { onResult(true.right()) }
+                taskManager.runAtUI { onResult(true.right()) }
             }
         }
     }
@@ -83,28 +82,26 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
     fun checkDuplication(
         context: Context, id: String, onResult: (Either<NetworkCommunicationState, Boolean>) -> Unit
     ) {
-        viewModel.runAtIo {
+        taskManager.runAtIo {
             requester.request<GenericStatusResponse>(
                 context, HttpMethod.Get, "/api/v1/auth/exists", CheckIdExistsRequest(id)
             ).onLeft {
-                viewModel.runAtUI { onResult(it.wrapHttpStatus().left()) }
+                taskManager.runAtUI { onResult(it.wrapHttpStatus().left()) }
             }.onRight {
-                viewModel.runAtUI { onResult(it.result.right()) }
+                taskManager.runAtUI { onResult(it.result.right()) }
             }
         }
     }
 
-    suspend fun acquireAuthenticationData(context: Context): SessionData? {
-        val key = context.dataStore.data.map { it[tokenKey] to it[refreshTokenKey] }.first()
-        if (key.first == null || key.second == null) return null
-        return SessionData(key.first!!, key.second!!)
+    suspend fun acquireAuthenticationData(context: Context): LoginState? {
+        if (!sessionData.exists(context)) {
+            return null
+        }
+        return sessionData.extractFromPreference(context)
     }
 
-    suspend fun updateAuthenticationData(context: Context, sessionData: SessionData) {
-        context.dataStore.edit {
-            it[tokenKey] = sessionData.token
-            it[refreshTokenKey] = sessionData.refreshToken
-        }
+    suspend fun updateAuthenticationData(context: Context, sessionData: LoginState) {
+        this.sessionData.toPreference(context, sessionData)
     }
 
     override suspend fun intercept(
@@ -112,8 +109,8 @@ class Authenticator(private val requester: Requester, private val viewModel: Est
         body: Any,
         header: MutableMap<String, String>
     ) {
-        header["Authorization"] =
-            viewModel.authenticator.acquireAuthenticationData(context)?.token ?: ""
+        val session = acquireAuthenticationData(context) ?: return
+        header["Authorization"] = session.token
         println("Intercepted; ${header["Authorization"]}")
     }
 

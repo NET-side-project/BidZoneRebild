@@ -55,14 +55,14 @@ fun RealtorItemDetailScreenInternal(
     var state by remember { mutableStateOf<EstateFetchResponse.DetailedEstateData?>(null) }
     var recruitment by remember { mutableStateOf<RecruitmentDataResponse.RecruitmentDetail?>(null) }
     LaunchedEffect(Unit) {
-        viewModel.data.requestDataById(context, itemId) { response ->
+        viewModel.backend.opened.requestDataById(context, itemId) { response ->
             response.onLeft {
                 navigator("error")
             }.onRight {
                 state = it
             }
         }
-        viewModel.data.requestRecruitmentData(context, recruitmentId) { response ->
+        viewModel.backend.shared.requestRecruitmentData(context, recruitmentId) { response ->
             response.onLeft {
                 navigator("error")
             }.onRight {
