@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "435692492421",
-    "project_id": "estrader-b3864",
-    "storage_bucket": "estrader-b3864.appspot.com"
+    "project_number": "826813786379",
+    "project_id": "bidzone-314c5",
+    "storage_bucket": "bidzone-314c5.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:435692492421:android:51cfa2c637f9b0a05fbbec",
+        "mobilesdk_app_id": "1:826813786379:android:6f4f5f2a62d8ef3c4cda0e",
         "android_client_info": {
-          "package_name": "kr.easw.estrader"
+          "package_name": "kr.easw.bidzone"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDr5FPePqH9ks0MvL-QFY6hJnSeDeS9-24"
+          "current_key": "AIzaSyALjzET7a2goM5aoOx6iCCTdyA55EgjyRo"
         }
       ],
       "services": {

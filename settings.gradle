@@ -34,5 +34,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Estrader-Frontend-Latest"
+rootProject.name = "Bidzone-Frontend"
 include ':app'

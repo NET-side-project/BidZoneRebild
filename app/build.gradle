@@ -19,11 +19,12 @@ android {
 //            substitutions.substitute(module('org.hamcrest:hamcrest-core:1.1').with { module('junit:junit:4.10') })
 //        }
 //    }
-    namespace 'kr.easw.estrader'
+    //패키지명 변경후 이거는 수동으로 변경
+    namespace 'kr.easw.bidzone'
     compileSdk 34
 
     defaultConfig {
-        applicationId "kr.easw.estrader"
+        applicationId "kr.easw.bidzone"
         minSdk 24
         targetSdk 34
         versionCode 1
@@ -55,6 +56,8 @@ android {
 }
 
 dependencies {
+    implementation 'androidx.multidex:multidex:2.0.1'
+
     // =======================================
     //               코어 디펜던시
     // =======================================
