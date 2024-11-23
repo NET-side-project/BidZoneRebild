@@ -82,6 +82,7 @@ import kr.easw.bidzone.util.HorizontalSpacer
 import kr.easw.bidzone.util.PRICE_FORMAT
 import kr.easw.bidzone.util.VerticalSpacer
 import kr.easw.bidzone.R
+import kr.easw.bidzone.data.AppColors
 import kr.easw.estrader.common.requests.EstateListFetchResponse
 import okhttp3.internal.wait
 
@@ -90,23 +91,24 @@ import okhttp3.internal.wait
 @Preview
 fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewModel()) {
     val scrollState = rememberLazyListState()
+    // 사이드 알림탭으로 통일 예정
     val sampleStatus = listOf<Triple<Color, String, @Composable () -> Unit>>(
-        Triple(Color.Red, "5월 31일 오후 3시에 정기 정검이 예정되어 있습니다.") {
-            Icon(
-                Icons.Outlined.Warning,
-                "Warning",
-                tint = Color.White,
-                modifier = Modifier.size(16.dp)
-            )
-        },
-        Triple(Color(119, 191, 146), "2명의 중개사가 당신의 매물에 관심을 보이고 있습니다.") {
-            Icon(Icons.Outlined.Boy, "Warning", tint = Color.White, modifier = Modifier.size(16.dp))
-        },
+//        Triple(Color.Red, "5월 31일 오후 3시에 정기 정검이 예정되어 있습니다.") {
+//            Icon(
+//                Icons.Outlined.Warning,
+//                "Warning",
+//                tint = Color.White,
+//                modifier = Modifier.size(16.dp)
+//            )
+//        },
+//        Triple(Color(119, 191, 146), "2명의 중개사가 당신의 매물에 관심을 보이고 있습니다.") {
+//            Icon(Icons.Outlined.Boy, "Warning", tint = Color.White, modifier = Modifier.size(16.dp))
+//        },
     )
     var isMenuVisible by remember { mutableStateOf(false) }
     Box(
         Modifier
-            .background(Color.White)
+            .background(AppColors.NAVER_BACKGROUND)
             .fillMaxSize()
     ) {
         Column {
@@ -229,12 +231,14 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
         }
     }
 }
+
 @Composable
 fun Modifier.noIndicationClickable(onClick: () -> Unit) = clickable(
     interactionSource = remember { MutableInteractionSource() },
     indication = null,
     onClick = onClick
 )
+
 @Composable
 private fun TopAnchor(
     redirector: (String) -> Unit,
@@ -303,63 +307,62 @@ private fun StatusComponent(color: Color, text: String, icon: @Composable () -> 
     }
 }
 
-/*검색기능 구현 안되있어서 임시로 제거*/
-//@Composable
-//private fun SearchScreen() {
-//    var searchText by remember { mutableStateOf("") }
-//
-//    Column {
-//        VerticalSpacer(20.dp)
-//        Box(Modifier.fillMaxWidth()
-//            .border( width = 1.dp,
-//                 color = Color.Black,
-//                 shape = RoundedCornerShape(20.dp)
-//             )
-//        ) {
-//            TextField(
-//
-//                value = searchText,
-//                onValueChange = { searchText = it },
-//                colors = TextFieldDefaults.colors(
-//                    unfocusedContainerColor = Color.White,
-//                    focusedContainerColor = Color.White,
-//                    disabledContainerColor = Color.White,
-//                    unfocusedIndicatorColor = Color.Transparent,
-//                    focusedIndicatorColor = Color.Transparent,
-//                ),
-//                shape = RoundedCornerShape(10.dp),
-//                modifier = Modifier
-//                    .fillMaxWidth()
-//                    .height(50.dp)
-//                    .padding(end = 60.dp),
-//                singleLine = true,
-//                placeholder = {
-//                    Text(
-//                        "경기도 성남시 분당구 미지로 113-4",
-//                        fontSize = 12.sp,
-//                        lineHeight = 12.sp,
-//                        color = Color.Gray
-//                    )
-//                },
-//                leadingIcon = {
-//                    Icon(Icons.Default.Search, "Search")
-//                },
-//                textStyle = TextStyle.Default.copy(fontSize = 12.sp, lineHeight = 12.sp)
-//            )
-//            IconButton(
-//                onClick = { /*TODO*/ },
-//                modifier = Modifier
-//                    .align(Alignment.CenterEnd)
-//                    .clip(RoundedCornerShape(5.dp))
-//                    .size(50.dp)
-//                    .background(Color(36, 36, 36))
-//            ) {
-//                Icon(Icons.Default.ArrowForward, "Cart", tint = Color.White)
-//            }
-//        }
-//        VerticalSpacer(20.dp)
-//    }
-//}
+@Composable
+private fun SearchScreen() {
+    var searchText by remember { mutableStateOf("") }
+
+    Column {
+        VerticalSpacer(20.dp)
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .border(
+                    width = 1.dp,
+                    color = AppColors.DEFAULT_COLOR,
+                    shape = RoundedCornerShape(10.dp)
+                )
+        ) {
+            TextField(
+
+                value = searchText,
+                onValueChange = { searchText = it },
+                colors = TextFieldDefaults.colors(
+                    unfocusedContainerColor = Color.White,
+                    focusedContainerColor = Color.White,
+                    disabledContainerColor = Color.White,
+                    unfocusedIndicatorColor = Color.Transparent,
+                    focusedIndicatorColor = Color.Transparent,
+                ),
+                shape = RoundedCornerShape(10.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp)
+                    .background(AppColors.WHITE)
+                ,
+
+                singleLine = true,
+                placeholder = {
+                    Text(
+                        "검색어를 입력해주세요.",
+                        fontSize = 12.sp,
+                        lineHeight = 12.sp,
+                        color = Color.Gray
+                    )
+                },
+                textStyle = TextStyle.Default.copy(fontSize = 12.sp, lineHeight = 12.sp)
+            )
+            IconButton(
+                onClick = { /*TODO*/ },
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .background(AppColors.WHITE)
+            ) {
+                Icon(Icons.Default.Search, "Search",Modifier.background(AppColors.WHITE)             )
+            }
+        }
+        VerticalSpacer(20.dp)
+    }
+}
 
 @Composable
 private fun HelloUserComponent() {
@@ -371,12 +374,12 @@ private fun HelloUserComponent() {
     ) {
         VerticalSpacer(10.dp)
         Text(
-            "오늘은 무슨 매물이 기다릴까요?",
+            "부동산 경매의 든든한 파트너, 지금 만나보세요.",
             fontSize = 18.sp,
             color = Color.Black,
             fontWeight = FontWeight.ExtraBold
         )
-//        SearchScreen()
+        SearchScreen()
     }
 }
 
