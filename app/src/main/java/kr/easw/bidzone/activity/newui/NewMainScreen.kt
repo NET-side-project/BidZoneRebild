@@ -36,6 +36,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.ArrowDropUp
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
@@ -65,6 +67,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -124,6 +127,8 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
                         }
                         HelloUserComponent()
                         VerticalSpacer(5.dp)
+                        WeeklyItemStats()
+                        VerticalSpacer(20.dp)
                         TrendingScreen(model, redirector)
                         VerticalSpacer(5.dp)
                         FrequencyAskComponent()
@@ -225,7 +230,129 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
         }
     }
 }
+@Composable
+private fun WeeklyItemStats() {
+    val dummyData = 10
+    Column(
+        Modifier
+            .padding(horizontal = 30.dp)
+    ) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+            ,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(
+                Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(color = Color.White)
+                    .border(0.dp, Color.White, RoundedCornerShape(12.dp))
+                    .padding(10.dp)
+                    .align(alignment = Alignment.CenterVertically)
+                    .weight(1f)
+            ) {
+                Column {
+                    Text(
+                        "지난 거래 물건 대비",
+                        fontSize = 12.sp,
+                        color = AppColors.Gray700,
+                        fontWeight = FontWeight.Normal,
+                    )
+                    Row(
+                        Modifier.padding(top = 5.dp, bottom = 10.dp)
+                    )
+                    {
+                        Icon(
+                            Icons.Default.ArrowDropUp,
+                            "ArrowDropUp",
+                            modifier = Modifier
+                                .size(24.dp),
+                            tint = AppColors.ArrowRed
 
+                        )
+                        Text(
+                            "추가 물건",
+                            fontSize = 14.sp,
+                            color = AppColors.ArrowRed,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    }
+                    Row {
+                        Text(
+                            text = "$dummyData",
+                            fontSize = 24.sp,
+                            color = AppColors.Gray700,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = " 건",
+                            fontSize = 12.sp,
+                            color = AppColors.Gray700,
+                            fontWeight = FontWeight.Normal,
+                            modifier = Modifier.padding(top = 10.dp)
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.width(10.dp))
+
+            Row(
+                Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(color = Color.White)
+                    .border(0.dp, Color.White, RoundedCornerShape(12.dp))
+                    .padding(10.dp)
+                    .align(alignment = Alignment.CenterVertically)
+                    .weight(1f)
+            ) {
+                Column {
+                    Text(
+                        "지난 거래 물건 대비",
+                        fontSize = 12.sp,
+                        color = AppColors.Gray700,
+                        fontWeight = FontWeight.Normal,
+                    )
+                    Row(
+                        Modifier.padding(top = 5.dp, bottom = 10.dp)
+                    )
+                    {
+                        Icon(
+                            Icons.Default.ArrowDropDown,
+                            "ArrowDropUp",
+                            modifier = Modifier
+                                .size(24.dp),
+                            tint = AppColors.ArrowBlue
+
+                        )
+                        Text(
+                            "마감된 물건",
+                            fontSize = 14.sp,
+                            color = AppColors.ArrowBlue,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    }
+                    Row {
+                        Text(
+                            text = "$dummyData",
+                            fontSize = 24.sp,
+                            color = AppColors.Gray700,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = " 건",
+                            fontSize = 12.sp,
+                            color = AppColors.Gray700,
+                            fontWeight = FontWeight.Normal,
+                            modifier = Modifier.padding(top = 10.dp)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
 @Composable
 fun Modifier.noIndicationClickable(onClick: () -> Unit) = clickable(
     interactionSource = remember { MutableInteractionSource() },
@@ -380,6 +507,10 @@ private fun HelloUserComponent() {
 @Composable
 private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit) {
     val context = LocalContext.current
+    var isFavorited by remember { mutableStateOf(false) }
+    val onIconClick: () -> Unit = {
+        isFavorited = !isFavorited //추후 찜 목록 API 구성
+    }
     var sampleItems by remember {
         mutableStateOf(
             mutableListOf<EstateSummary>().apply {
@@ -453,12 +584,13 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
                 )
                 Icon(
                     Icons.Filled.Favorite,
-                    "Heart",
+                    contentDescription = if (isFavorited) "Favorited" else "Unfavorite",
                     modifier = Modifier
                         .padding(top = 10.dp, end = 10.dp)
                         .size(32.dp)
-                        .align(Alignment.TopEnd),
-                    tint = Color.Red.copy(0.7f)
+                        .align(Alignment.TopEnd)
+                        .clickable { onIconClick() },
+                    tint = if (isFavorited) Color.Red else Color.Gray
                 )
                 Column(
                     Modifier
