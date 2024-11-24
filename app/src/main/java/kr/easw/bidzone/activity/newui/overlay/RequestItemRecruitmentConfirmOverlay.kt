@@ -30,14 +30,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kr.easw.bidzone.data.requests.EstateDetail
 import kr.easw.bidzone.util.AlignedColumn
 import kr.easw.bidzone.util.VerticalSpacer
-import kr.easw.estrader.common.requests.EstateFetchResponse
 
 
 @Composable
 fun RequestItemRecruitmentConfirmOverlay(
-    visible: Boolean, itemId: Long, data: EstateFetchResponse.DetailedEstateData, redirector: (String) -> Unit, closeAction: () -> Unit
+    visible: Boolean, itemId: Long, data: EstateDetail, redirector: (String) -> Unit, closeAction: () -> Unit
 ) {
     AnimatedVisibility(
         visible = visible,
@@ -63,7 +63,7 @@ fun RequestItemRecruitmentConfirmOverlay(
                 ) {
                 Text(buildAnnotatedString {
                     withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-                        append(data.caseId)
+                        append(data.summary.caseNumber)
                     }
                     append(" 매물에 접수 신청을 하시겠습니까?")
                 }, fontSize = 19.sp, lineHeight = 19.sp)

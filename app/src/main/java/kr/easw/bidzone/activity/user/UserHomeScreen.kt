@@ -65,6 +65,7 @@ import coil.compose.rememberAsyncImagePainter
 import kr.easw.bidzone.activity.EstraderScreen
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
+import kr.easw.bidzone.data.requests.EstateSummary
 import kr.easw.bidzone.util.AlignedColumn
 import kr.easw.bidzone.util.HorizontalAlignedColumn
 import kr.easw.bidzone.util.PRICE_FORMAT
@@ -76,7 +77,6 @@ import kr.easw.bidzone.util.containerContents
 import kr.easw.bidzone.util.containerScrollable
 import kr.easw.bidzone.util.defaultColumn
 import kr.easw.bidzone.util.pressClickEffect
-import kr.easw.estrader.common.requests.EstateListFetchResponse
 
 
 @Composable
@@ -169,7 +169,7 @@ private fun UserInfo(
 @Composable
 private fun HorizontalEstateList(viewModel: EstraderViewModel, navigator: UserScreenNavigator) {
     var newItems by remember {
-        mutableStateOf<Map<Long, EstateListFetchResponse.SimpleEstateData>>(emptyMap())
+        mutableStateOf<Map<Long, EstateSummary>>(emptyMap())
     }
     val context = LocalContext.current
     LaunchedEffect(Unit) {
@@ -210,7 +210,7 @@ private fun HorizontalEstateList(viewModel: EstraderViewModel, navigator: UserSc
 
 @Composable
 private fun UserListScreenItemRow(
-    key: Long, item: EstateListFetchResponse.SimpleEstateData, navigator: UserScreenNavigator
+    key: Long, item: EstateSummary, navigator: UserScreenNavigator
 ) {
     Column(
         modifier = Modifier
@@ -228,7 +228,7 @@ private fun UserListScreenItemRow(
     ) {
         Image(
             painter = rememberAsyncImagePainter(
-                model = item.photo, placeholder = rememberVectorPainter(
+                model = item.photos[0], placeholder = rememberVectorPainter(
                     image = Icons.Outlined.Image
                 )
             ),
@@ -244,7 +244,7 @@ private fun UserListScreenItemRow(
 }
 
 @Composable
-private fun UserListScreenItemRowDescription(item: EstateListFetchResponse.SimpleEstateData) {
+private fun UserListScreenItemRowDescription(item: EstateSummary) {
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -254,7 +254,7 @@ private fun UserListScreenItemRowDescription(item: EstateListFetchResponse.Simpl
     ) {
         WrappedText(item.address, 13.sp, weight = FontWeight.Light)
         WrappedText(item.court, 13.sp, weight = FontWeight.Light)
-        WrappedText(PRICE_FORMAT.format(item.pricing), 13.sp, weight = FontWeight.Light)
+        WrappedText(PRICE_FORMAT.format(item.appraisalValue), 13.sp, weight = FontWeight.Light)
     }
 }
 

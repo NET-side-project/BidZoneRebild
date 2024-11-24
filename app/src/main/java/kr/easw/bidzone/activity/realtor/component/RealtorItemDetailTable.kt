@@ -12,18 +12,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kr.easw.bidzone.activity.EstraderScreen
+import kr.easw.bidzone.data.requests.EstateDetail
+import kr.easw.bidzone.data.requests.RecruitmentDetail
 import kr.easw.bidzone.util.PRICE_FORMAT
 import kr.easw.bidzone.util.REGULAR_ELEMENT_PADDING
 import kr.easw.bidzone.util.VerticalSpacer
 import kr.easw.bidzone.util.WrappedText
-import kr.easw.estrader.common.requests.EstateFetchResponse
-import kr.easw.estrader.common.requests.RecruitmentDataResponse
 
 
 @Composable
 fun RealtorItemDetailTableInternal(
-    item: EstateFetchResponse.DetailedEstateData,
-    recruitmentDetail: RecruitmentDataResponse.RecruitmentDetail
+    item: EstateDetail,
+    recruitmentDetail: RecruitmentDetail
 ) {
     Column(
         modifier = Modifier
@@ -46,20 +46,20 @@ fun RealtorItemDetailTableInternal(
     }
 }
 
-private fun constructMetadataFrom(item: EstateFetchResponse.DetailedEstateData, recruitmentDetail: RecruitmentDataResponse.RecruitmentDetail): Map<String, String> {
+private fun constructMetadataFrom(item: EstateDetail, recruitmentDetail: RecruitmentDetail): Map<String, String> {
     return mapOf(
-        "사건 번호" to item.caseId,
-        "관할 법원" to item.court,
-        "주소" to item.address,
-        "최저매수가격" to item.pricing.toString(),
+        "사건 번호" to item.summary.caseNumber,
+        "관할 법원" to item.summary.court,
+        "주소" to item.summary.address,
+        "최저매수가격" to item.bid.minimumSellValue.toString(),
         "입찰희망가" to PRICE_FORMAT.format(recruitmentDetail.offeringPrice),
-        "비고" to item.description
+        "비고" to item.note
     )
 }
 
 @Composable
 fun EstraderScreen.Component.Companion.RealtorItemDetailTable(
-    item: EstateFetchResponse.DetailedEstateData,
-    recruitmentDetail: RecruitmentDataResponse.RecruitmentDetail
+    item: EstateDetail,
+    recruitmentDetail: RecruitmentDetail
 ) =
     RealtorItemDetailTableInternal(item, recruitmentDetail)

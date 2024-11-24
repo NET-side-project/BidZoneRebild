@@ -35,13 +35,13 @@ import kr.easw.bidzone.activity.EstraderScreen
 import kr.easw.bidzone.activity.realtor.component.RealtorItemDetailTable
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
+import kr.easw.bidzone.data.requests.EstateDetail
+import kr.easw.bidzone.data.requests.RecruitmentDetail
 import kr.easw.bidzone.util.HorizontalAlignedColumn
 import kr.easw.bidzone.util.REGULAR_ELEMENT_PADDING
 import kr.easw.bidzone.util.VerticalSpacer
 import kr.easw.bidzone.util.containerContents
 import kr.easw.bidzone.util.containerScrollable
-import kr.easw.estrader.common.requests.EstateFetchResponse
-import kr.easw.estrader.common.requests.RecruitmentDataResponse
 
 
 @Composable
@@ -52,8 +52,8 @@ fun RealtorItemDetailScreenInternal(
     viewModel: EstraderViewModel = viewModel()
 ) {
     val context = LocalContext.current
-    var state by remember { mutableStateOf<EstateFetchResponse.DetailedEstateData?>(null) }
-    var recruitment by remember { mutableStateOf<RecruitmentDataResponse.RecruitmentDetail?>(null) }
+    var state by remember { mutableStateOf<EstateDetail?>(null) }
+    var recruitment by remember { mutableStateOf<RecruitmentDetail?>(null) }
     LaunchedEffect(Unit) {
         viewModel.backend.opened.requestDataById(context, itemId) { response ->
             response.onLeft {
@@ -83,8 +83,8 @@ fun RealtorItemDetailScreenInternal(
 private fun RealtorItemDetail(
     itemId: Long,
     recruitmentId: Long,
-    item: EstateFetchResponse.DetailedEstateData,
-    recruitmentDetail: RecruitmentDataResponse.RecruitmentDetail,
+    item: EstateDetail,
+    recruitmentDetail: RecruitmentDetail,
     navigator: (String) -> Unit
 ) {
     HorizontalAlignedColumn(
@@ -95,7 +95,7 @@ private fun RealtorItemDetail(
         VerticalSpacer(REGULAR_ELEMENT_PADDING * 2)
         Image(
             painter = rememberAsyncImagePainter(
-                model = item.images, placeholder = rememberVectorPainter(
+                model = item.summary.photos[0], placeholder = rememberVectorPainter(
                     image = Icons.Outlined.Image
                 )
             ),
@@ -113,7 +113,7 @@ private fun RealtorItemDetail(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = item.caseId,
+                text = item.summary.caseNumber,
                 fontSize = 20.sp,
                 color = AppColors.DEFAULT_COLOR,
                 fontWeight = FontWeight.Bold,

@@ -32,11 +32,11 @@ import kr.easw.bidzone.activity.EstraderScreen
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.enumeration.NetworkCommunicationState
 import kr.easw.bidzone.data.model.EstraderViewModel
+import kr.easw.bidzone.data.requests.EstateDetail
 import kr.easw.bidzone.util.REGULAR_ELEMENT_PADDING
 import kr.easw.bidzone.util.UserScreenNavigator
 import kr.easw.bidzone.util.VerticalSpacer
 import kr.easw.bidzone.util.WrappedText
-import kr.easw.estrader.common.requests.EstateFetchResponse
 
 import java.net.URLEncoder
 
@@ -49,7 +49,7 @@ fun ItemDetailScreenInternal(
 ) {
     val context = LocalContext.current
     var state by remember {
-        mutableStateOf<Either<NetworkCommunicationState, EstateFetchResponse.DetailedEstateData>?>(
+        mutableStateOf<Either<NetworkCommunicationState, EstateDetail>?>(
             null
         )
     }
@@ -68,7 +68,7 @@ fun ItemDetailScreenInternal(
             Spacer(modifier = Modifier.padding(top = REGULAR_ELEMENT_PADDING * 2))
             Image(
                 painter = rememberAsyncImagePainter(
-                    model = data.images[0], placeholder = rememberVectorPainter(
+                    model = data.summary.photos[0], placeholder = rememberVectorPainter(
                         image = Icons.Outlined.Image
                     )
                 ),
@@ -89,7 +89,7 @@ fun ItemDetailScreenInternal(
                     modifier = Modifier.border(1.dp, AppColors.DEFAULT_COLOR, shape = RoundedCornerShape(3.dp)),
                 ) {
                     Text(
-                        text = data.caseId,
+                        text = data.summary.caseNumber,
                         fontSize = 20.sp,
                         color = AppColors.DEFAULT_COLOR,
                         fontWeight = FontWeight.Bold,
@@ -112,7 +112,7 @@ fun ItemDetailScreenInternal(
                     .align(Alignment.Start)
             )
             // images
-            for (image in data.images) {
+            for (image in data.summary.photos) {
                 Image(
                     painter = rememberAsyncImagePainter(
                         model = image, placeholder = rememberVectorPainter(
@@ -206,7 +206,7 @@ fun ItemDetailScreenInternal(
 }
 
 @Composable
-fun ItemDetailTable(item: EstateFetchResponse.DetailedEstateData, navigator: UserScreenNavigator) {
+fun ItemDetailTable(item: EstateDetail, navigator: UserScreenNavigator) {
     Column(
         modifier = Modifier
             .padding(horizontal = 20.dp)
@@ -241,15 +241,15 @@ fun ItemDetailTable(item: EstateFetchResponse.DetailedEstateData, navigator: Use
     }
 }
 
-private fun constructMetadataFrom(item: EstateFetchResponse.DetailedEstateData): Map<String, String> {
+private fun constructMetadataFrom(item: EstateDetail): Map<String, String> {
     return mapOf(
-        "위치" to item.address,
+        "위치" to item.summary.address,
         "종류" to "Type",
-        "최저입찰가" to item.pricing.toString(),
-        "사건 번호" to item.caseId,
-        "관할 법원" to item.court,
+        "최저입찰가" to item.bid.minimumSellValue.toString(),
+        "사건 번호" to item.summary.caseNumber,
+        "관할 법원" to item.summary.court,
         "매각 기일" to "date sold",
-        "비고" to item.description,
+        "비고" to item.note,
         "상세 정보" to "눌러서 자세히 보기"
     )
 }
@@ -264,9 +264,9 @@ fun goAuction(bub_cd2: String, sn: String, pn: String, key: Int): String {
     }
 }
 
-private fun siteurl(item: EstateFetchResponse.DetailedEstateData, navigator: UserScreenNavigator) {
-    val jiwonNmValue = item.court
-    val textViewText = item.caseId
+private fun siteurl(item: EstateDetail, navigator: UserScreenNavigator) {
+    val jiwonNmValue = item.summary.court
+    val textViewText = item.summary.caseNumber
     val key = 4
     val newUrl = goAuction(jiwonNmValue, textViewText, "1", key)
     Log.d("URL", newUrl)

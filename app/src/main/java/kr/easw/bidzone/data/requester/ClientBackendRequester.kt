@@ -7,11 +7,11 @@ import io.ktor.http.HttpMethod
 import kr.easw.bidzone.data.Authenticator
 import kr.easw.bidzone.data.Requester
 import kr.easw.bidzone.data.enumeration.NetworkCommunicationState
+import kr.easw.bidzone.data.requests.CompleteContractRequest
+import kr.easw.bidzone.data.requests.CreateRecruitmentRequest
 import kr.easw.bidzone.util.ScopeTaskManager
 import kr.easw.bidzone.util.WrappedNetworkResult
 import kr.easw.bidzone.util.wrapHttpStatus
-import kr.easw.estrader.common.requests.CompleteContractRequest
-import kr.easw.estrader.common.requests.CreateRecruitmentRequest
 
 
 class ClientBackendRequester(

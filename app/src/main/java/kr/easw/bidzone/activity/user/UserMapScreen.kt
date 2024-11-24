@@ -66,7 +66,6 @@ fun UserMapScreenInternal(navigator: UserScreenNavigator = { _, _ -> }) {
                         it.uiSettings.isLocationButtonEnabled = true
                     }
                 }
-                LinearLayout(context)
             }, modifier = Modifier
                 .fillMaxSize()
         )

@@ -26,8 +26,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -50,6 +48,7 @@ import kotlinx.coroutines.launch
 import kr.easw.bidzone.activity.EstraderScreen
 import kr.easw.bidzone.data.enumeration.NetworkCommunicationState
 import kr.easw.bidzone.data.model.EstraderViewModel
+import kr.easw.bidzone.data.requests.EstateSummary
 import kr.easw.bidzone.util.LoadingPanelToggle
 import kr.easw.bidzone.util.PRICE_FORMAT
 import kr.easw.bidzone.util.REGULAR_ELEMENT_PADDING
@@ -57,7 +56,6 @@ import kr.easw.bidzone.util.UserScreenNavigator
 import kr.easw.bidzone.util.VerticalSpacer
 import kr.easw.bidzone.util.WrappedText
 import kr.easw.bidzone.util.containerScrollable
-import kr.easw.estrader.common.requests.EstateListFetchResponse
 
 
 @Composable
@@ -128,7 +126,7 @@ private fun UserListScreenContent(viewModel: EstraderViewModel, navigator: UserS
         verticalArrangement = Arrangement.Top
     ) {
         var data by remember {
-            mutableStateOf(mapOf<Long, EstateListFetchResponse.SimpleEstateData>())
+            mutableStateOf(mapOf<Long, EstateSummary>())
         }
         for ((key, item) in data) {
             UserListScreenItemRow(key, item, navigator)
@@ -145,7 +143,7 @@ private fun UserListScreenContent(viewModel: EstraderViewModel, navigator: UserS
 
 @Composable
 private fun UserListScreenItemRow(
-    key: Long, item: EstateListFetchResponse.SimpleEstateData, navigator: UserScreenNavigator
+    key: Long, item: EstateSummary, navigator: UserScreenNavigator
 ) {
     Row(
         modifier = Modifier
@@ -159,7 +157,7 @@ private fun UserListScreenItemRow(
     ) {
         Image(
             painter = rememberAsyncImagePainter(
-                model = item.photo, placeholder = rememberVectorPainter(
+                model = item.photos[0], placeholder = rememberVectorPainter(
                     image = Icons.Outlined.Image
                 )
             ),
@@ -175,7 +173,7 @@ private fun UserListScreenItemRow(
 }
 
 @Composable
-private fun RowScope.UserListScreenItemRowDescription(item: EstateListFetchResponse.SimpleEstateData) {
+private fun RowScope.UserListScreenItemRowDescription(item: EstateSummary) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -187,14 +185,14 @@ private fun RowScope.UserListScreenItemRowDescription(item: EstateListFetchRespo
             verticalAlignment = Alignment.Top
         ) {
             Column {
-                WrappedText(item.caseId, 15.sp, weight = FontWeight.Light)
+                WrappedText(item.caseNumber, 15.sp, weight = FontWeight.Light)
                 WrappedText(item.court, 15.sp, weight = FontWeight.Light)
             }
             Spacer(modifier = Modifier.weight(1f))
             HeartIcon()
         }
         WrappedText(item.address, 15.sp, weight = FontWeight.Light)
-        WrappedText("최저입찰가 : " + PRICE_FORMAT.format(item.pricing), 15.sp, weight = FontWeight.Light)
+        WrappedText("최저입찰가 : " + PRICE_FORMAT.format(item.appraisalValue), 15.sp, weight = FontWeight.Light)
     }
 }
 
