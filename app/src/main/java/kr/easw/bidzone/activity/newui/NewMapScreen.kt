@@ -86,7 +86,7 @@ import kr.easw.bidzone.util.HorizontalSpacer
 import kr.easw.bidzone.util.PRICE_FORMAT
 import kr.easw.bidzone.util.VerticalSpacer
 import kr.easw.bidzone.R
-import kr.easw.estrader.common.requests.EstateFetchResponse
+import kr.easw.bidzone.data.requests.EstateDetail
 
 import kotlin.math.ceil
 
@@ -95,7 +95,7 @@ import kotlin.math.ceil
 fun NewMapScreen(redirector: (String) -> Unit, id: Long, model: EstraderViewModel = viewModel()) {
     val context = LocalContext.current
     var data by remember {
-        mutableStateOf<EstateFetchResponse.DetailedEstateData?>(null)
+        mutableStateOf<EstateDetail?>(null)
     }
     var cameraPosition by remember {
         mutableStateOf(CameraPositionState(CameraPosition(LatLng(36.6300312, 127.455085), 15.0)))
@@ -142,11 +142,11 @@ fun NewMapScreen(redirector: (String) -> Unit, id: Long, model: EstraderViewMode
                         data = map
                         cameraPosition = CameraPositionState(
                             CameraPosition(
-                                LatLng(map.coordinateX, map.coordinateY), 18.0
+                                LatLng(map.summary.coordinateX, map.summary.coordinateY), 18.0
                             )
                         )
                         marker = Marker().apply {
-                            position = LatLng(map.coordinateX, map.coordinateY)
+                            position = LatLng(map.summary.coordinateX, map.summary.coordinateY)
                         }
                     }
                 }
@@ -207,7 +207,7 @@ private fun BoxScope.MapTopAnchor(redirector: (String) -> Unit) {
 
 @Composable
 private fun BoxScope.ItemDrawer(
-    data: EstateFetchResponse.DetailedEstateData?,
+    data: EstateDetail?,
     model: EstraderViewModel,
     overlayUpdater: (Int) -> Unit
 ) {
@@ -262,7 +262,7 @@ private fun MapInfoLoadingDrawer() {
 
 @Composable
 private fun MapItemInfoDrawer(
-    data: EstateFetchResponse.DetailedEstateData,
+    data: EstateDetail,
     model: EstraderViewModel,
     height: MutableState<Dp>,
     maxHeight: Dp,
@@ -298,8 +298,8 @@ private fun MapItemInfoDrawer(
             HorizontalSpacer(10.dp)
             Column {
                 Text(text = "감정가", fontWeight = FontWeight.Bold)
-                Text(text = PRICE_FORMAT.format(data.pricing))
-                Text(text = convertNumberToKorean(data.pricing), color = Color.Gray)
+                Text(text = PRICE_FORMAT.format(data.summary.appraisalValue))
+                Text(text = convertNumberToKorean(data.summary.appraisalValue), color = Color.Gray)
             }
         }
         VerticalSpacer(20.dp)
@@ -312,7 +312,7 @@ private fun MapItemInfoDrawer(
             HorizontalSpacer(10.dp)
             Column {
                 Text(text = "주소", fontWeight = FontWeight.Bold)
-                Text(text = data.address)
+                Text(text = data.summary.address)
             }
         }
         VerticalSpacer(20.dp)
@@ -325,7 +325,7 @@ private fun MapItemInfoDrawer(
             HorizontalSpacer(10.dp)
             Column {
                 Text(text = "관할 법원", fontWeight = FontWeight.Bold)
-                Text(text = data.court)
+                Text(text = data.summary.court)
             }
         }
 
@@ -345,12 +345,12 @@ private fun MapItemInfoDrawer(
 
         Column(
             Modifier
-                .height(ceil(data.images.size / 3.0).toFloat() * 100.dp)
+                .height(ceil(data.summary.photos.size / 3.0).toFloat() * 100.dp)
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(5.dp))
         ) {
             LazyVerticalGrid(columns = GridCells.Fixed(3)) {
-                items(data.images.size) {
+                items(data.summary.photos.size) {
                     Box(
                         Modifier
                             .size(100.dp)
@@ -360,7 +360,7 @@ private fun MapItemInfoDrawer(
                     ) {
                         Image(
                             painter = rememberAsyncImagePainter(
-                                data.images[it],
+                                data.summary.photos[it],
                                 placeholder = painterResource(id = R.drawable.background_temp),
                                 error = painterResource(id = R.drawable.background_temp)
                             ),
@@ -447,7 +447,7 @@ private fun DraggableButton(height: MutableState<Dp>, maxHeight: Dp) {
 
 @Composable
 private fun ItemInfoTitle(
-    data: EstateFetchResponse.DetailedEstateData,
+    data: EstateDetail,
     model: EstraderViewModel,
     overlayUpdater: (Int) -> Unit
 ) {
@@ -456,7 +456,7 @@ private fun ItemInfoTitle(
         Modifier.fillMaxWidth()
     ) {
         Text(
-            text = data.caseId,
+            text = data.summary.caseNumber,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             modifier = Modifier

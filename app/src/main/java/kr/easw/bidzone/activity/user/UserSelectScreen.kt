@@ -15,7 +15,6 @@ import androidx.compose.material.icons.outlined.Image
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -28,18 +27,17 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import arrow.core.some
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.bidzone.activity.EstraderScreen
 import kr.easw.bidzone.data.model.EstraderViewModel
+import kr.easw.bidzone.data.requests.EstateDetail
+import kr.easw.bidzone.data.requests.RecruitmentDetail
 import kr.easw.bidzone.util.AlignedColumn
 import kr.easw.bidzone.util.PRICE_FORMAT
 import kr.easw.bidzone.util.UserScreenNavigator
 import kr.easw.bidzone.util.VerticalAlignedColumn
 import kr.easw.bidzone.util.WrappedText
 import kr.easw.bidzone.util.toastShort
-import kr.easw.estrader.common.requests.EstateFetchResponse
-import kr.easw.estrader.common.requests.RecruitmentDataResponse
 
 
 @Composable
@@ -51,10 +49,10 @@ fun UserSelectScreenInternal(
 ) {
     val context = LocalContext.current
     var items by remember {
-        mutableStateOf<RecruitmentDataResponse.RecruitmentDetail?>(null)
+        mutableStateOf<RecruitmentDetail?>(null)
     }
     var itemData by remember {
-        mutableStateOf<EstateFetchResponse.DetailedEstateData?>(null)
+        mutableStateOf<EstateDetail?>(null)
     }
     LaunchedEffect(Unit) {
         model.taskManager.runAtIo {
@@ -100,8 +98,8 @@ fun UserSelectScreenInternal(
                 .padding(25.dp)
 
         ) {
-            WrappedText("사건 번호: ${itemData!!.caseId}", 20.sp, weight = FontWeight.Bold)
-            WrappedText("관할 법원: ${itemData!!.court}", 20.sp, weight = FontWeight.Bold)
+            WrappedText("사건 번호: ${itemData!!.summary.caseNumber}", 20.sp, weight = FontWeight.Bold)
+            WrappedText("관할 법원: ${itemData!!.summary.court}", 20.sp, weight = FontWeight.Bold)
             WrappedText("유저가 입력한 가격: ${PRICE_FORMAT.format(items!!.offeringPrice)}", 20.sp, weight = FontWeight.Bold)
             WrappedText("입찰 대리를 희망(신청)한 대리인 리스트", 20.sp, weight = FontWeight.Bold)
         }

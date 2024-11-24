@@ -6,11 +6,11 @@ import arrow.core.right
 import io.ktor.http.HttpMethod
 import kr.easw.bidzone.data.Authenticator
 import kr.easw.bidzone.data.Requester
+import kr.easw.bidzone.data.requests.RecruitmentDataRequest
+import kr.easw.bidzone.data.requests.RecruitmentDataResponse
 import kr.easw.bidzone.util.ScopeTaskManager
 import kr.easw.bidzone.util.WrappedNetworkResult
 import kr.easw.bidzone.util.wrapHttpStatus
-import kr.easw.estrader.common.requests.RecruitmentDataRequest
-import kr.easw.estrader.common.requests.RecruitmentDataResponse
 
 
 class SharedBackendRequester (

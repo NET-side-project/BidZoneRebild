@@ -36,23 +36,19 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
-import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.outlined.Boy
 import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.material.icons.outlined.ShoppingCart
-import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -66,7 +62,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -77,14 +72,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
+import kr.easw.bidzone.R
+import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
+import kr.easw.bidzone.data.requests.EstateSummary
 import kr.easw.bidzone.util.HorizontalSpacer
 import kr.easw.bidzone.util.PRICE_FORMAT
 import kr.easw.bidzone.util.VerticalSpacer
-import kr.easw.bidzone.R
-import kr.easw.bidzone.data.AppColors
-import kr.easw.estrader.common.requests.EstateListFetchResponse
-import okhttp3.internal.wait
 
 
 @Composable
@@ -388,16 +382,19 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
     val context = LocalContext.current
     var sampleItems by remember {
         mutableStateOf(
-            mutableListOf<EstateListFetchResponse.SimpleEstateData>().apply {
+            mutableListOf<EstateSummary>().apply {
                 for (x in 1 until 10) {
                     add(
-                        EstateListFetchResponse.SimpleEstateData(
-                            photo = "https://",
+                        EstateSummary(
+                            photos = listOf("https://"),
                             address = "경기도 성남시 분당구 미지로 113-4",
                             court = "Sample Court ${x}",
-                            pricing = 18287738991,
-                            caseId = "Sample CaseId ${x}",
-                            itemId = 1
+                            appraisalValue = 18287738991,
+                            caseNumber = "Sample CaseId ${x}",
+                            type = "상가, 오피스텔, 근린시설",
+                            coordinateX = 35.1535741,
+                            coordinateY = 129.0540614,
+                            id = 1
                         )
                     )
                 }
@@ -438,12 +435,12 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
                     .fillMaxWidth()
                     .height(200.dp)
                     .clickable {
-                        navigator("map/${item.itemId}")
+                        navigator("map/${item.id}")
                     },
             ) {
                 Image(
                     painter = rememberAsyncImagePainter(
-                        item.photo,
+                        item.photos[0],
                         placeholder = painterResource(id = R.drawable.background_temp),
                         error = painterResource(id = R.drawable.background_temp)
                     ),
@@ -478,7 +475,7 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
                         lineHeight = 10.sp
                     )
                     Text(
-                        text = PRICE_FORMAT.format(item.pricing),
+                        text = PRICE_FORMAT.format(item.appraisalValue),
                         color = Color.LightGray,
                         fontSize = 8.sp,
                         lineHeight = 8.sp

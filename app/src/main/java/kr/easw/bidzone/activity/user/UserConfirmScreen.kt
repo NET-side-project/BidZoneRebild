@@ -31,6 +31,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kr.easw.bidzone.activity.EstraderScreen
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
+import kr.easw.bidzone.data.requests.EstateDetail
+import kr.easw.bidzone.data.requests.RecruitmentDetail
 import kr.easw.bidzone.util.AlignedColumn
 import kr.easw.bidzone.util.CenteredText
 import kr.easw.bidzone.util.PRICE_FORMAT
@@ -39,8 +41,6 @@ import kr.easw.bidzone.util.UserScreenNavigator
 import kr.easw.bidzone.util.VerticalSpacer
 import kr.easw.bidzone.util.WrappedText
 import kr.easw.bidzone.util.containerContents
-import kr.easw.estrader.common.requests.EstateFetchResponse
-import kr.easw.estrader.common.requests.RecruitmentDataResponse
 
 
 @Composable
@@ -52,11 +52,11 @@ fun UserConfirmScreenScreenInternal(
 ) {
     val context = LocalContext.current
     var recruitmentData by remember {
-        mutableStateOf<RecruitmentDataResponse.RecruitmentDetail?>(
+        mutableStateOf<RecruitmentDetail?>(
             null
         )
     }
-    var item by remember { mutableStateOf<EstateFetchResponse.DetailedEstateData?>(null) }
+    var item by remember { mutableStateOf<EstateDetail?>(null) }
     val snapshotRecruitment = recruitmentData
     val snapshotItem = item
     if (snapshotRecruitment == null || snapshotItem == null) {
@@ -88,8 +88,8 @@ fun UserConfirmScreenScreenInternal(
 @Composable
 private fun UserConfirmScreenLayout(
     navigator: UserScreenNavigator,
-    items: RecruitmentDataResponse.RecruitmentDetail,
-    itemData: EstateFetchResponse.DetailedEstateData
+    items: RecruitmentDetail,
+    itemData: EstateDetail
 ) {
     Column(
         modifier = Modifier
@@ -154,7 +154,7 @@ private fun UserConfirmScreenLayout(
                         .padding(bottom = 20.dp)
                 ) {
                     WrappedText(
-                        "사건 번호 : ${itemData.caseId}",
+                        "사건 번호 : ${itemData.summary.caseNumber}",
                         20.sp, AppColors.BLACK, FontWeight.Bold
                     )
                     // 해당 경매에 묶인 물건 개수 (이거 안적으면 입찰 무효, 부동산은 거의 1 고정)
@@ -164,11 +164,11 @@ private fun UserConfirmScreenLayout(
                     )
 
                     WrappedText(
-                        "최저매각가격 : ${PRICE_FORMAT.format(itemData.pricing)}",
+                        "최저매각가격 : ${PRICE_FORMAT.format(itemData.bid.minimumSellValue)}",
                         20.sp, AppColors.BLACK, FontWeight.Bold
                     )
                     WrappedText(
-                        "관할 법원 : ${itemData.court}",
+                        "관할 법원 : ${itemData.summary.court}",
                         20.sp, AppColors.BLACK, FontWeight.Bold
                     )
                     WrappedText(
@@ -176,7 +176,7 @@ private fun UserConfirmScreenLayout(
                         20.sp, AppColors.BLACK, FontWeight.Bold
                     )
                     WrappedText(
-                        "장소 : ${itemData.address}",
+                        "장소 : ${itemData.summary.address}",
                         20.sp, AppColors.BLACK, FontWeight.Bold
                     )
                     WrappedText(

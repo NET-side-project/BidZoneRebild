@@ -24,6 +24,7 @@ import kr.easw.bidzone.activity.EstraderScreen
 import kr.easw.bidzone.activity.component.PriceInputPanel
 import kr.easw.bidzone.activity.user.component.TitleBarComponentInternal
 import kr.easw.bidzone.data.AppColors
+import kr.easw.bidzone.data.DealerData
 import kr.easw.bidzone.data.model.EstraderViewModel
 import kr.easw.bidzone.util.AlignedColumn
 import kr.easw.bidzone.util.containerContents
@@ -89,6 +90,7 @@ private fun applyToRecruitment(
             navigator("realtorAwait")
         }.onRight {
             runBlocking {
+                model.dealerDataForContract.eraseLastData(context)
                 model.recruitmentData.erase(context)
             }
             context.toastShort("입찰에 참여하였습니다.\n제안자가 수락하는 대로, 알림이 도착합니다.")

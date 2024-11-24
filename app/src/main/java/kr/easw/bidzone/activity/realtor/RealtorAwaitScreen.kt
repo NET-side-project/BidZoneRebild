@@ -1,6 +1,7 @@
 package kr.easw.bidzone.activity.realtor
 
 import android.content.Context
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -56,8 +57,11 @@ fun RealtorWaitScreenInternal(
     navigator: (String) -> Unit = {}, viewModel: EstraderViewModel = viewModel()
 ) {
     val context = LocalContext.current
-    val dataReceived by viewModel.dealerData.fromPreference(context).observeAsState()
+    val dataReceived by viewModel.dealerDataForContract.acquireLastData(context).observeAsState()
     val snapshot = dataReceived
+
+    Log.d("X3 | dataReceived 값 확인", "X3 | dataReceived 값 확인 $dataReceived")
+
 //    val contractReceived by viewModel.contractData.acquireLastData(context).observeAsState()
 //    val contract = contractReceived
 //    if (contract != null) {

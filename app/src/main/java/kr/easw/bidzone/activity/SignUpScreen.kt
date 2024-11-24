@@ -56,7 +56,7 @@ import kr.easw.bidzone.activity.realtor.RealtorMainPanelActivity
 import kr.easw.bidzone.activity.user.UserMainActivity
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
-import kr.easw.estrader.common.requests.RegisterRequest
+import kr.easw.bidzone.data.requests.RegisterRequest
 
 
 @Composable

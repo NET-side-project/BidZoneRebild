@@ -18,8 +18,8 @@ import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
-import kr.easw.estrader.common.requests.Request
-import kr.easw.estrader.common.requests.Response
+import kr.easw.bidzone.data.requests.Request
+import kr.easw.bidzone.data.requests.Response
 
 class Requester(
     val baseUrl: String, val client: HttpClient = HttpClient(CIO) {

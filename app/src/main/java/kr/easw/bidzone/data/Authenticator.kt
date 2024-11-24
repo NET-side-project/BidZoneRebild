@@ -2,25 +2,21 @@ package kr.easw.bidzone.data
 
 import android.content.Context
 import android.provider.Settings
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringPreferencesKey
 import arrow.core.Either
 import arrow.core.left
 import arrow.core.right
 import com.google.firebase.messaging.FirebaseMessaging
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import kr.easw.bidzone.data.enumeration.NetworkCommunicationState
+import kr.easw.bidzone.data.requests.AndroidAuthRequest
+import kr.easw.bidzone.data.requests.CheckIdExistsRequest
+import kr.easw.bidzone.data.requests.GenericStatusResponse
+import kr.easw.bidzone.data.requests.GenericSuccessResponse
+import kr.easw.bidzone.data.requests.PlainAuthResponse
+import kr.easw.bidzone.data.requests.RegisterRequest
 import kr.easw.bidzone.util.ScopeTaskManager
 import kr.easw.bidzone.util.wrapHttpStatus
-import kr.easw.estrader.common.requests.AndroidAuthRequest
-import kr.easw.estrader.common.requests.CheckIdExistsRequest
-import kr.easw.estrader.common.requests.GenericStatusResponse
-import kr.easw.estrader.common.requests.GenericSuccessResponse
-import kr.easw.estrader.common.requests.PlainAuthResponse
-import kr.easw.estrader.common.requests.RegisterRequest
 
 class Authenticator(
     private val requester: Requester,

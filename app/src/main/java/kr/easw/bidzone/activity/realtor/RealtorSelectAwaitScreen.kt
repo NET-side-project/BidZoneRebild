@@ -73,7 +73,7 @@ private fun RealtorSelectAwaitScreenLayout(navigator: (String) -> Unit) {
                 AppColors.MAIN_COLOR_BUTTON
             ),
             shape = RoundedCornerShape(10.dp),
-            onClick = { navigator("home") }) {
+            onClick = { navigator("realtorAwait") }) {
             WrappedText("메인화면가기", 20.sp, Color.White, weight = FontWeight.ExtraBold)
         }
     }

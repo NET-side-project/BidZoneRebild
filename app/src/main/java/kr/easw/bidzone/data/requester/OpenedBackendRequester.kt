@@ -5,19 +5,19 @@ import arrow.core.left
 import arrow.core.right
 import io.ktor.http.HttpMethod
 import kr.easw.bidzone.data.Requester
+import kr.easw.bidzone.data.requests.EstateFetchRequest
+import kr.easw.bidzone.data.requests.EstateListFetchRequest
+import kr.easw.bidzone.data.requests.EstateSummary
 import kr.easw.bidzone.util.DetailedEstateResponse
 import kr.easw.bidzone.util.ScopeTaskManager
 import kr.easw.bidzone.util.WrappedNetworkResult
 import kr.easw.bidzone.util.wrapHttpStatus
-import kr.easw.estrader.common.requests.EstateFetchRequest
-import kr.easw.estrader.common.requests.EstateListFetchRequest
-import kr.easw.estrader.common.requests.EstateListFetchResponse
 
 
 class OpenedBackendRequester(private val taskManager: ScopeTaskManager, private val requester: Requester) {
     fun requestItemData(
         context: Context,
-        onComplete: (WrappedNetworkResult<Map<Long, EstateListFetchResponse.SimpleEstateData>>) -> Unit = {}
+        onComplete: (WrappedNetworkResult<Map<Long, EstateSummary>>) -> Unit = {}
     ) {
         taskManager.runAtIo {
             requester.request(
@@ -31,7 +31,7 @@ class OpenedBackendRequester(private val taskManager: ScopeTaskManager, private 
                 }
             }.onRight { response ->
                 taskManager.runAtUI {
-                    onComplete(response.list.associateBy { it.itemId }.right())
+                    onComplete(response.list.associateBy { it.id }.right())
                 }
             }
         }

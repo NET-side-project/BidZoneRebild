@@ -23,7 +23,7 @@ val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "se
 class EstraderViewModel : ViewModel() {
 
 
-//    val dealerData = DealerData()
+    val dealerDataForContract = DealerData()
 
 //    val contractData = ContractStorage()
 
@@ -42,7 +42,7 @@ class EstraderViewModel : ViewModel() {
 
 
     //    val requester = Requester("https://estrader.easw.trinarywolf.net/")
-    val requester = Requester("http://fixed.trinarywolf.net:1883/")
+    val requester = Requester("https://8625-203-255-93-2.ngrok-free.app/")
 
     val taskManager = ScopeTaskManager(viewModelScope)
 
