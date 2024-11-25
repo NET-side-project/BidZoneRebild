@@ -1,6 +1,7 @@
 package kr.easw.bidzone.activity.newui
 
 import ItemDetailScreen
+import SignUpScreen
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
@@ -15,6 +16,7 @@ import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
 import kr.easw.bidzone.activity.ErrorScreen
 import kr.easw.bidzone.activity.EstraderScreen
+import kr.easw.bidzone.activity.SignInScreen
 import kr.easw.bidzone.activity.user.UserAwaitScreen
 import kr.easw.bidzone.activity.user.UserConfirmScreen
 import kr.easw.bidzone.activity.user.UserDelegateDoneScreen
@@ -59,6 +61,9 @@ class NewMainScreenActivity : AppCompatActivity() {
                 }
                 // ---- LEGACY COMPONENTS ----
                 // TODO : Replace legacy components with new ones
+                composable("signin") {
+                    EstraderScreen.SignInScreen(router)
+                }
                 composable(
                     route = "webview?url={url}",
                     arguments = listOf(navArgument("url") { type = NavType.StringType })
