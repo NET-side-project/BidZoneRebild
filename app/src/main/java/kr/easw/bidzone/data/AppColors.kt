@@ -17,4 +17,7 @@ object AppColors {
     val LINE_COLOR = Color(0xFFCED4DA)
     val BUTTON_BACKGROUND_1 = Color(0xFFF3F4F6)
     val NAVER_BACKGROUND = Color(0xFFF4F6F8)
+    val ArrowRed = Color(0xFFEE3A3A)
+    val Gray700 = Color(0xFF6E6E6E)
+    val ArrowBlue = Color(0xFF3E8CE8)
 }
