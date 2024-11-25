@@ -1,5 +1,6 @@
 package kr.easw.bidzone.activity.newui
 
+import android.util.Log
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
@@ -44,10 +45,15 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material.icons.outlined.DensityMedium
+import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Menu
-import androidx.compose.material.icons.outlined.ShoppingCart
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.PinDrop
+import androidx.compose.material.icons.outlined.ShoppingBag
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -105,7 +111,8 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
     var isMenuVisible by remember { mutableStateOf(false) }
     Box(
         Modifier
-            .background(AppColors.NAVER_BACKGROUND)
+//            .background(AppColors.NAVER_BACKGROUND)
+            .background(AppColors.WHITE)
             .fillMaxSize()
     ) {
         Column {
@@ -246,7 +253,8 @@ private fun WeeklyItemStats() {
             Row(
                 Modifier
                     .clip(RoundedCornerShape(12.dp))
-                    .background(color = Color.White)
+//                  .background(color = Color.White)
+                    .background(AppColors.NAVER_BACKGROUND)
                     .border(0.dp, Color.White, RoundedCornerShape(12.dp))
                     .padding(10.dp)
                     .align(alignment = Alignment.CenterVertically)
@@ -301,7 +309,9 @@ private fun WeeklyItemStats() {
             Row(
                 Modifier
                     .clip(RoundedCornerShape(12.dp))
-                    .background(color = Color.White)
+//                  .background(color = Color.White)
+                    .background(AppColors.NAVER_BACKGROUND)
+
                     .border(0.dp, Color.White, RoundedCornerShape(12.dp))
                     .padding(10.dp)
                     .align(alignment = Alignment.CenterVertically)
@@ -378,23 +388,23 @@ private fun TopAnchor(
                 .align(Alignment.CenterStart)
                 .size(50.dp)
         ) {
-            Icon(Icons.Outlined.Menu, "Menu")
+            Icon(Icons.Outlined.DensityMedium, "Menu")
         }
         Row(Modifier.align(Alignment.CenterEnd)) {
             IconButton(
                 onClick = { redirector("map") }, Modifier.size(50.dp)
             ) {
-                Icon(Icons.Outlined.Map, "Contract")
+                Icon(Icons.Outlined.PinDrop, "Contract")
             }
             IconButton(
                 onClick = { }, Modifier.size(50.dp)
             ) {
-                Icon(Icons.Outlined.ShoppingCart, "Contract")
+                Icon(Icons.Outlined.ShoppingBag, "Contract")
             }
             IconButton(
                 onClick = { redirector("profile") }, Modifier.size(50.dp)
             ) {
-                Icon(Icons.Outlined.ManageAccounts, "Contract")
+                Icon(Icons.Outlined.Notifications, "Contract")
             }
         }
     }
@@ -506,6 +516,8 @@ private fun HelloUserComponent() {
 
 @Composable
 private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit) {
+    val isLoggedIn by state.isLoggedIn
+
     val context = LocalContext.current
     var isFavorited by remember { mutableStateOf(false) }
     val onIconClick: () -> Unit = {
@@ -566,7 +578,12 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
                     .fillMaxWidth()
                     .height(200.dp)
                     .clickable {
-                        navigator("map/${item.id}")
+//                        if(isLoggedIn == false){
+//                            navigator("signIn")
+//                        }
+//                        else{
+                            navigator("map/${item.id}")
+//                        }
                     },
             ) {
                 Image(
