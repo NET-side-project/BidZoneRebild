@@ -42,7 +42,7 @@ class EstraderViewModel : ViewModel() {
 
 
     //    val requester = Requester("https://estrader.easw.trinarywolf.net/")
-    val requester = Requester("https://8625-203-255-93-2.ngrok-free.app/")
+    val requester = Requester("https://7400-203-255-93-2.ngrok-free.app/")
 
     val taskManager = ScopeTaskManager(viewModelScope)
 
