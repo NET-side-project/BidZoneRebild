@@ -45,12 +45,8 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.DensityMedium
-import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.ManageAccounts
-import androidx.compose.material.icons.outlined.Map
-import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.PinDrop
 import androidx.compose.material.icons.outlined.ShoppingBag
@@ -63,6 +59,7 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -73,7 +70,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -516,9 +512,9 @@ private fun HelloUserComponent() {
 
 @Composable
 private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit) {
-    val isLoggedIn by state.isLoggedIn
-
     val context = LocalContext.current
+    val authData by state.authenticator.acquireAuthenticationLastData(context).observeAsState()
+
     var isFavorited by remember { mutableStateOf(false) }
     val onIconClick: () -> Unit = {
         isFavorited = !isFavorited //추후 찜 목록 API 구성
@@ -578,12 +574,12 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
                     .fillMaxWidth()
                     .height(200.dp)
                     .clickable {
-//                        if(isLoggedIn == false){
-//                            navigator("signIn")
-//                        }
-//                        else{
+                        if(authData?.isLoggedIn == true){
                             navigator("map/${item.id}")
-//                        }
+                        }
+                        else{
+                            navigator("signIn")
+                        }
                     },
             ) {
                 Image(
