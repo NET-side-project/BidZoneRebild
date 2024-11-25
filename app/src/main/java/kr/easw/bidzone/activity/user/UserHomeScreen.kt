@@ -1,6 +1,7 @@
 package kr.easw.bidzone.activity.user
 
 import android.content.Context
+import android.util.Log
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -43,6 +44,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -128,7 +130,7 @@ private fun UserInfo(
     navigator: UserScreenNavigator,
     modifier: Modifier = Modifier
 ) {
-    val isLoggedIn by model.isLoggedIn
+    val authData by model.authenticator.acquireAuthenticationLastData(context).observeAsState()
 
     Column(
         modifier = modifier
@@ -141,27 +143,28 @@ private fun UserInfo(
     ) {
         WrappedText(
             modifier = Modifier.clickable {
-                if (isLoggedIn) {
+                if (authData?.isLoggedIn == true) {
                     Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
                 } else {
                     Toast.makeText(context, "로그인을 해주세요", Toast.LENGTH_SHORT).show()
                     navigator("sign", false)
                 }
             },
-            text = if (isLoggedIn) "${"유저이름" ?: "알 수 없는 사용자"} 님" else "안녕하세요!",
+            text = if (authData?.isLoggedIn == true) "${"유저이름" ?: "알 수 없는 사용자"} 님" else "안녕하세요!",
             size = 20.sp,
             weight = FontWeight.Bold
         )
-        WrappedText(text = if (isLoggedIn) "로그아웃" else "부동산 경매 O2O 서비스에 오신것을 환영합니다.",
+        WrappedText(text = if (authData?.isLoggedIn == true) "로그아웃" else "부동산 경매 O2O 서비스에 오신것을 환영합니다.",
             size = 16.sp,
             weight = FontWeight.Normal,
             modifier = Modifier.clickable {
-                if (isLoggedIn) {
-                    model.logout()
-                    Toast.makeText(context, "로그아웃 되었습니다.", Toast.LENGTH_SHORT).show()
-                } else {
-                    navigator("sign", false)
+                if (authData?.isLoggedIn == true) {
+                    Toast.makeText(context, "구현 중 입니다.", Toast.LENGTH_SHORT).show()
                 }
+//                    Toast.makeText(context, "로그아웃 되었습니다.", Toast.LENGTH_SHORT).show()
+//                } else {
+//                    navigator("sign", false)
+//                }
             })
     }
 }

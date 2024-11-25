@@ -2,6 +2,7 @@ package kr.easw.bidzone.data
 
 import android.content.Context
 import android.provider.Settings
+import androidx.lifecycle.LiveData
 import arrow.core.Either
 import arrow.core.left
 import arrow.core.right
@@ -43,7 +44,7 @@ class Authenticator(
                         onResult(it.wrapHttpStatus().left())
                     }
                 }.onRight {
-                    val data = LoginState(it.token, it.refreshToken)
+                    val data = LoginState(it.token, it.refreshToken, true)
                     updateAuthenticationData(context, data)
                     taskManager.runAtUI {
                         onResult(it.right())
@@ -93,6 +94,10 @@ class Authenticator(
             return null
         }
         return sessionData.extractFromPreference(context)
+    }
+
+    fun acquireAuthenticationLastData(context: Context): LiveData<LoginState?> {
+        return sessionData.fromPreference(context)
     }
 
     suspend fun updateAuthenticationData(context: Context, sessionData: LoginState) {
