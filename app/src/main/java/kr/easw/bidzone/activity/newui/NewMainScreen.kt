@@ -50,6 +50,7 @@ import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.PinDrop
 import androidx.compose.material.icons.outlined.ShoppingBag
+import androidx.compose.material.icons.outlined.Web
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -387,6 +388,13 @@ private fun TopAnchor(
             Icon(Icons.Outlined.DensityMedium, "Menu")
         }
         Row(Modifier.align(Alignment.CenterEnd)) {
+            IconButton(
+                onClick = { redirector("webview?url=https://oncorp.kamco.or.kr:9449/program/courtauction-link.jsp") },
+                Modifier.size(50.dp)
+            ) {
+                Icon(Icons.Outlined.Web, "WebView")
+            }
+
             IconButton(
                 onClick = { redirector("map") }, Modifier.size(50.dp)
             ) {
