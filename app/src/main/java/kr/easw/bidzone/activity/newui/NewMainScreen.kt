@@ -59,6 +59,7 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
@@ -82,9 +83,11 @@ import kr.easw.bidzone.R
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
 import kr.easw.bidzone.data.requests.EstateSummary
+import kr.easw.bidzone.data.requests.RecruitmentDetail
 import kr.easw.bidzone.util.HorizontalSpacer
 import kr.easw.bidzone.util.PRICE_FORMAT
 import kr.easw.bidzone.util.VerticalSpacer
+import java.util.Calendar
 
 
 @Composable
@@ -234,8 +237,34 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
         }
     }
 }
+
+fun calculateWeeklyIncrease(recruitmentDetails: List<RecruitmentDetail>): Int {
+    val calendar = Calendar.getInstance()
+
+    val today = calendar.run {
+        get(Calendar.YEAR) * 10000 + (get(Calendar.MONTH) + 1) * 100 + get(Calendar.DATE)
+    }
+
+    calendar.add(Calendar.DATE, -7)
+    val oneWeekAgo = calendar.run {
+        get(Calendar.YEAR) * 10000 + (get(Calendar.MONTH) + 1) * 100 + get(Calendar.DATE)
+    }
+
+    val currentWeekCount = recruitmentDetails.filter {
+        it.recruitmentId >= today
+    }.size
+
+    val previousWeekCount = recruitmentDetails.filter {
+        it.recruitmentId in oneWeekAgo until today
+    }.size
+
+    return currentWeekCount - previousWeekCount
+}
+
 @Composable
-private fun WeeklyItemStats() {
+fun WeeklyItemStats(model: EstraderViewModel = viewModel()) {
+    val weeklyIncrease by model.weeklyIncrease.collectAsState(initial = 0)
+
     val dummyData = 10
     Column(
         Modifier
@@ -243,14 +272,12 @@ private fun WeeklyItemStats() {
     ) {
         Row(
             Modifier
-                .fillMaxWidth()
-            ,
+                .fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Row(
                 Modifier
                     .clip(RoundedCornerShape(12.dp))
-//                  .background(color = Color.White)
                     .background(AppColors.NAVER_BACKGROUND)
                     .border(0.dp, Color.White, RoundedCornerShape(12.dp))
                     .padding(10.dp)
@@ -285,7 +312,7 @@ private fun WeeklyItemStats() {
                     }
                     Row {
                         Text(
-                            text = "$dummyData",
+                            text = "$weeklyIncrease",
                             fontSize = 24.sp,
                             color = AppColors.Gray700,
                             fontWeight = FontWeight.Bold
@@ -306,7 +333,6 @@ private fun WeeklyItemStats() {
             Row(
                 Modifier
                     .clip(RoundedCornerShape(12.dp))
-//                  .background(color = Color.White)
                     .background(AppColors.NAVER_BACKGROUND)
 
                     .border(0.dp, Color.White, RoundedCornerShape(12.dp))
@@ -360,6 +386,7 @@ private fun WeeklyItemStats() {
         }
     }
 }
+
 @Composable
 fun Modifier.noIndicationClickable(onClick: () -> Unit) = clickable(
     interactionSource = remember { MutableInteractionSource() },
@@ -472,8 +499,7 @@ private fun SearchScreen() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp)
-                    .background(AppColors.WHITE)
-                ,
+                    .background(AppColors.WHITE),
 
                 singleLine = true,
                 placeholder = {
@@ -492,7 +518,7 @@ private fun SearchScreen() {
                     .align(Alignment.CenterEnd)
                     .background(AppColors.WHITE)
             ) {
-                Icon(Icons.Default.Search, "Search",Modifier.background(AppColors.WHITE)             )
+                Icon(Icons.Default.Search, "Search", Modifier.background(AppColors.WHITE))
             }
         }
         VerticalSpacer(20.dp)
@@ -582,10 +608,9 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
                     .fillMaxWidth()
                     .height(200.dp)
                     .clickable {
-                        if(authData?.isLoggedIn == true){
+                        if (authData?.isLoggedIn == true) {
                             navigator("map/${item.id}")
-                        }
-                        else{
+                        } else {
                             navigator("signIn")
                         }
                     },

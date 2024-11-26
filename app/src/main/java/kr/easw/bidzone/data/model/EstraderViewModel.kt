@@ -7,6 +7,10 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import kr.easw.bidzone.activity.newui.calculateWeeklyIncrease
 import kr.easw.bidzone.data.Authenticator
 import kr.easw.bidzone.data.ContractStorage
 import kr.easw.bidzone.data.DealerData
@@ -15,6 +19,7 @@ import kr.easw.bidzone.data.PersistentDataProvider
 import kr.easw.bidzone.data.RecruitmentStorage
 import kr.easw.bidzone.data.Requester
 import kr.easw.bidzone.data.requester.BackendRequester
+import kr.easw.bidzone.data.requests.RecruitmentDetail
 import kr.easw.bidzone.util.ScopeTaskManager
 
 
@@ -53,5 +58,39 @@ class EstraderViewModel : ViewModel() {
 
     fun logout() {
         isLoggedIn.value = false
+    }
+
+    private val _weeklyIncrease = MutableStateFlow(0)
+
+    val weeklyIncrease: StateFlow<Int> = _weeklyIncrease
+
+    init {
+        calculateWeeklyIncrease()
+    }
+
+    private fun calculateWeeklyIncrease() {
+        viewModelScope.launch {
+            val recruitmentDetails = getRecruitmentDetails()
+
+            val increase = calculateWeeklyIncrease(recruitmentDetails)
+            _weeklyIncrease.value = increase
+        }
+    }
+
+    private fun getRecruitmentDetails(): List<RecruitmentDetail> {
+        return listOf(
+            RecruitmentDetail(
+                recruitmentId = 20241120,
+                itemId = 101,
+                offeringPrice = 30000L,
+                member = emptyList()
+            ),
+            RecruitmentDetail(
+                recruitmentId = 20241127,
+                itemId = 102,
+                offeringPrice = 50000L,
+                member = emptyList()
+            )
+        )
     }
 }
