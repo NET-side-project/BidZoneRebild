@@ -2,6 +2,7 @@ package kr.easw.bidzone.activity.user
 
 import ItemDetailScreen
 import SignUpScreen
+import WebViewScreen
 import android.app.Activity
 import android.os.Bundle
 import androidx.activity.compose.BackHandler
@@ -43,7 +44,6 @@ import kr.easw.bidzone.activity.FindPWScreen
 import kr.easw.bidzone.activity.SignInScreen
 import kr.easw.bidzone.activity.component.SimpleLoadingPanel
 import kr.easw.bidzone.activity.user.component.TitleFooterComponent
-import kr.easw.bidzone.activity.user.component.WebViewScreen
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.util.LoadingPanelToggle
 import kr.easw.bidzone.util.UserScreenNavigator
