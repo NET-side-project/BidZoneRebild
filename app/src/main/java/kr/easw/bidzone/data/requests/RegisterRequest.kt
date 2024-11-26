@@ -29,7 +29,7 @@ class RegisterRequest(
             .withPatternWhitelist(Regex("[가-힣a-zA-Z0-9_]"), "이름은 한글, 영문, 숫자, 언더바만 사용할 수 있습니다.")
 
         val phoneNumberValidator =
-            Validator().withPatternMatchRule(Regex("[0-9]{3}-[0-9]{3,4}-[0-9]{4}"), "전화번호는 010-1234-5678 형식이어야 합니다.")
+            Validator().withPatternMatchRule(Regex("[0-9]{3}[0-9]{3,4}[0-9]{4}"), "전화번호는 010-1234-5678 형식이어야 합니다.")
 
 //        val addressValidator = Validator().withRangeRestriction(10..128, "주소는 최소 10자, 최대 128자여야 합니다.")
 
