@@ -2,6 +2,7 @@ package kr.easw.bidzone.activity.newui
 
 import ItemDetailScreen
 import SignUpScreen
+import WebViewScreen
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
@@ -25,7 +26,6 @@ import kr.easw.bidzone.activity.user.UserPriceInputScreen
 import kr.easw.bidzone.activity.user.UserProfileChangeScreen
 import kr.easw.bidzone.activity.user.UserProfileScreen
 import kr.easw.bidzone.activity.user.UserSelectScreen
-import kr.easw.bidzone.activity.user.component.WebViewScreen
 import kr.easw.bidzone.data.model.EstraderViewModel
 import kr.easw.bidzone.util.UserScreenNavigator
 
