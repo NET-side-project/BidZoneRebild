@@ -1,5 +1,3 @@
-package kr.easw.bidzone.activity.user.component
-
 import android.view.ViewGroup
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -14,7 +12,19 @@ fun WebViewScreen(mUrl: String) {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
             )
-            webViewClient = WebViewClient()
+            webViewClient = object : WebViewClient() {
+
+                override fun shouldOverrideUrlLoading(
+                    view: WebView?,
+                    request: android.webkit.WebResourceRequest?
+                ): Boolean {
+                    view?.loadUrl(request?.url.toString())
+                    return true
+                }
+            }
+            settings.javaScriptEnabled = true
+            settings.domStorageEnabled = true
+
         }
     }, update = {
         it.loadUrl(mUrl)
