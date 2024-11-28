@@ -1,6 +1,5 @@
 package kr.easw.bidzone.activity.newui
 
-import android.util.Log
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
@@ -567,7 +566,8 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
                             type = "상가, 오피스텔, 근린시설",
                             coordinateX = 35.1535741,
                             coordinateY = 129.0540614,
-                            id = 1
+                            id = 1,
+                            standardDate = "날짜"
                         )
                     )
                 }
