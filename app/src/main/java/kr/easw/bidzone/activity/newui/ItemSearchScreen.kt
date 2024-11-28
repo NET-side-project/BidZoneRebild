@@ -1,6 +1,6 @@
 package kr.easw.bidzone.activity.newui
 
-import WebViewExtractDataScreen
+import WebViewExtractDataBackground
 import WebViewScreen
 import android.util.Log
 import android.widget.Toast
@@ -38,6 +38,7 @@ import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
 import android.content.Context
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.platform.LocalContext
 
 
 @Composable
@@ -48,13 +49,13 @@ fun ItemSearchScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel
             .background(AppColors.WHITE)
             .fillMaxSize()
     ) {
-        Search()
+        Search(model)
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Search() {
+fun Search(model: EstraderViewModel) {
     var saYear by remember { mutableStateOf("") }
     var saSer by remember { mutableStateOf("") }
     var jiwonNm by remember { mutableStateOf("") }
@@ -224,18 +225,30 @@ fun Search() {
 
         }
     } else {
-        WebViewExtractDataScreen(url = webUrl!!, onDataExtracted = { data ->
-            extractedData = data
+        WebViewExtractDataBackground(
+            context = LocalContext.current,
+            url = webUrl!!,
+            onDataExtracted = { data ->            extractedData = data
+            model.saveExtractedData(extractedData)
+            Log.d("extractedData",model.extractedData.toString())
         })
     }
 }
+
+
 
 
 private fun generateUrl(saYear: String, saSer: String, jiwonNm: String): String {
     if (saYear.isBlank() || saSer.isBlank() || jiwonNm.isBlank()) {
         return ""
     }
+    val saNo = "${saYear}01300${saSer}"
+
     val encodedJiwonNm = java.net.URLEncoder.encode(jiwonNm, "EUC-KR")
-    return "https://www.courtauction.go.kr/RetrieveRealEstDetailInqSaList.laf?" + "jiwonNm=$encodedJiwonNm&saYear=$saYear&saSer=$saSer&_CUR_SRNID=PNO102014&_CUR_CMD=InitMulSrch.laf&_SRCH_SRNID=PNO102014&_NEXT_CMD=RetrieveRealEstDetailInqSaList.laf"
+
+    return "https://www.courtauction.go.kr/RetrieveRealEstCarHvyMachineMulDetailInfo.laf?" +
+            "jiwonNm=$encodedJiwonNm&saNo=$saNo" +
+            "&_CUR_SRNID=PNO102014&_CUR_CMD=InitMulSrch.laf" +
+            "&_SRCH_SRNID=PNO102001&_NEXT_CMD=%2FRetrieveRealEstCarHvyMachineMulDetailInfo.laf"
 }
 
