@@ -1,7 +1,6 @@
 package kr.easw.bidzone.activity.user
 
 import android.content.Context
-import android.util.Log
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -120,6 +119,40 @@ fun UserHomeScreenInternal(navigator: UserScreenNavigator = { _, _ -> }) {
                 .offset(y = 80.dp)
                 .zIndex(1f)
         )
+
+        // 사용자 매물 검색 후 매물 데이터 insert API
+//        model.backend.client.requestEstateTo(
+//            context,
+//            caseNumber = "2018타경9943",
+//            court = "부산지방법원",
+//            address = "부산광역시 부산진구 신천대로 122, 1층52호",
+//            type = "상가, 오피스텔, 근린시설",
+//            photos = listOf(
+//                "https://img1.daumcdn.net/thumb/R1280x0.fjpg/?fname=http://t1.daumcdn.net/brunch/service/user/8GO/image/cnF34EeBFxnWiBPfhsQl4H4sLjU"
+//            ),
+//            standardDate = "2024-11-28",
+//            appraisalValue = 3078000,
+//            minimumSellValue = 56000000,
+//            droppedCount = 13,
+//            note = "1.물건번호161(289호), 162(290호), 163(291호), 178(319호),203(347호), 229(375호),230(376호),231(377호),246(392호),247(393호) 상가 전부,물건번호 232(378호),245(391호)상가 50%가 점포(상호 :팔로스버디스커피숍)로 이용중임"
+//        ) { result ->
+//            result.onLeft {
+//                context.toastShort("실패했습니다.")
+//            }.onRight { isSuccess ->
+//                context.toastShort("$isSuccess 성공하였습니다.")
+//            }
+//        }
+
+        // 사용자 매물 리스트 API
+//        model.backend.client.requestItemsBySearcher(context) { result ->
+//            result.onLeft {
+//                context.toastShort("실패했습니다.")
+//            }.onRight { data ->
+//                data.values.forEach {
+//                    Log.d("받아온 매물 데이터 확인", "X3 | 받아온 매물 데이터 확인 ${it.address}")
+//                }
+//            }
+//        }
     }
 }
 
