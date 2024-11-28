@@ -1,7 +1,9 @@
 package kr.easw.bidzone.data.model
 
 import android.content.Context
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
@@ -75,6 +77,28 @@ class EstraderViewModel : ViewModel() {
             val increase = calculateWeeklyIncrease(recruitmentDetails)
             _weeklyIncrease.value = increase
         }
+    }
+    var saYear by mutableStateOf("")
+        private set
+    var saSer by mutableStateOf("")
+        private set
+    var jiwonNm by mutableStateOf("")
+        private set
+    var extractedData by mutableStateOf<Map<String, String>>(emptyMap())
+        private set
+    fun saveExtractedData(data: Map<String, String>) {
+        extractedData = data
+    }
+    fun updateSaYear(year: String) {
+        saYear = year
+    }
+
+    fun updateSaSer(ser: String) {
+        saSer = ser
+    }
+
+    fun updateJiwonNm(name: String) {
+        jiwonNm = name
     }
 
     private fun getRecruitmentDetails(): List<RecruitmentDetail> {
