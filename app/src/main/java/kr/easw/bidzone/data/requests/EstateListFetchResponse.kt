@@ -59,5 +59,10 @@ data class EstateSummary(
      * 경매 매물의 사진 URL입니다.
      * 이 값은 데이터가 비어있거나 여러 개의 URL을 가질 수 있습니다.
      */
-    val photos: List<String>
+    val photos: List<String>,
+
+    /**
+     * 경매 매물이 사이트에 올라온 기준 날짜입니다.
+     */
+    val standardDate: String,
 )
