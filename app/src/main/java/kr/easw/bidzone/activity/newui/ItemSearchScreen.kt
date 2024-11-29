@@ -1,9 +1,7 @@
 package kr.easw.bidzone.activity.newui
 
 import WebViewExtractDataBackground
-import WebViewScreen
 import android.util.Log
-import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,13 +34,10 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
-import android.content.Context
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.platform.LocalContext
-import coil.compose.rememberAsyncImagePainter
-import coil.compose.rememberImagePainter
+import kr.easw.bidzone.data.ItemSearchData
 
 
 @Composable
@@ -53,19 +48,19 @@ fun ItemSearchScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel
             .background(AppColors.WHITE)
             .fillMaxSize()
     ) {
-        Search(model = model, redirector = redirector)
+        Search(redirector = redirector, model = model)
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel) {
+fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewModel()) {
     var saYear by remember { mutableStateOf("") }
     var saSer by remember { mutableStateOf("") }
     var jiwonNm by remember { mutableStateOf("") }
     var webUrl by remember { mutableStateOf<String?>(null) }
     var expanded by remember { mutableStateOf(false) }
-    var extractedData by remember { mutableStateOf<Map<String, String>>(emptyMap())  }
+    var extractedData by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     val courtNames = listOf(
         "서울중앙지방법원",
         "서울동부지방법원",
@@ -135,8 +130,7 @@ fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel) {
                 value = saYear,
                 onValueChange = { saYear = it },
                 colors = TextFieldDefaults.colors(
-                    unfocusedContainerColor = Color.White,
-                    focusedContainerColor = Color.White
+                    unfocusedContainerColor = Color.White, focusedContainerColor = Color.White
                 ),
                 shape = RoundedCornerShape(10.dp),
                 modifier = Modifier
@@ -151,8 +145,7 @@ fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel) {
                 value = saSer,
                 onValueChange = { saSer = it },
                 colors = TextFieldDefaults.colors(
-                    unfocusedContainerColor = Color.White,
-                    focusedContainerColor = Color.White
+                    unfocusedContainerColor = Color.White, focusedContainerColor = Color.White
                 ),
                 shape = RoundedCornerShape(10.dp),
                 modifier = Modifier
@@ -164,19 +157,16 @@ fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel) {
             )
             Spacer(modifier = Modifier.height(8.dp))
             ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
-                TextField(
-                    value = jiwonNm,
+                TextField(value = jiwonNm,
                     onValueChange = { jiwonNm = it },
                     modifier = Modifier.fillMaxWidth(),
                     colors = TextFieldDefaults.colors(
-                        unfocusedContainerColor = Color.White,
-                        focusedContainerColor = Color.White
+                        unfocusedContainerColor = Color.White, focusedContainerColor = Color.White
                     ),
                     shape = RoundedCornerShape(10.dp),
                     singleLine = true,
                     placeholder = { Text("법원", fontSize = 12.sp, color = Color.Gray) },
-                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) }
-                )
+                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) })
                 ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                     courtNames.filter { it.contains(jiwonNm, ignoreCase = true) }.forEach { court ->
                         DropdownMenuItem(onClick = {
@@ -193,45 +183,41 @@ fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel) {
                         webUrl = generateUrl(saYear, saSer, jiwonNm)
                         Log.d("Generated URL", webUrl ?: "null")
                     }
-                    redirector("item_confirm")
-                },
-                enabled = saYear.isNotBlank() && saSer.isNotBlank() && jiwonNm.isNotBlank()
+                }, enabled = saYear.isNotBlank() && saSer.isNotBlank() && jiwonNm.isNotBlank()
             ) {
                 Icon(Icons.Default.Search, "Search")
             }
         }
     } else {
-        WebViewExtractDataBackground(
-            context = LocalContext.current,
+        WebViewExtractDataBackground(context = LocalContext.current,
             url = webUrl!!,
             onDataExtracted = { data ->
                 extractedData = data
                 Log.d("Extracted Data", extractedData.toString())
-            }
-        )
+
+            })
 
         if (extractedData.isNotEmpty()) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text("사건 번호: ${extractedData["caseNumber"]}")
-                Text("담당 법원: ${extractedData["caseHandler"]}")
-                Text("경매 날짜: ${extractedData["auctionDate"]}")
-                Text("최저가: ${extractedData["minimumPrice"]}")
-                Text("감정가: ${extractedData["appraisalValue"]}")
-                Text("물건 종류: ${extractedData["propertyType"]}")
-                Text("비고: ${extractedData["propertyNote"]}")
+            val imagesList = extractedData["images"]?.split(".") ?: listOf()
 
-                extractedData["images"]?.let { images ->
-                    (images as? List<String>)?.forEach { imageUrl ->
-                        Image(
-                            painter = rememberAsyncImagePainter(model = imageUrl),
-                            contentDescription = "Auction Image",
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(200.dp)
-                        )
-                    } ?: Text("이미지를 로드할 수 없습니다.")
-                }
-            }
+            Log.d("서울서부지방법원", extractedData.toString())
+
+            Text("데이터를 불러오는..", modifier = Modifier.fillMaxSize())
+            val itemSearchData = ItemSearchData(
+                caseNumber = extractedData["caseNumber"] ?: "",
+                caseHandler = extractedData["caseHandler"] ?: "",
+                auctionDate = extractedData["auctionDate"] ?: "",
+                minimumPrice = extractedData["minimumPrice"] ?: "",
+                appraisalValue = extractedData["appraisalValue"] ?: "",
+                propertyType = extractedData["propertyType"] ?: "",
+                propertyNote = extractedData["propertyNote"] ?: "",
+                images = imagesList
+            )
+
+            model.saveItemSearchData(itemSearchData)
+            redirector("item_confirm")
+
+
         } else {
             Text("데이터를 불러오는 중입니다...", modifier = Modifier.fillMaxSize())
         }
@@ -245,8 +231,5 @@ private fun generateUrl(saYear: String, saSer: String, jiwonNm: String): String 
     val saNo = "${saYear}01300${saSer}"
     val encodedJiwonNm = java.net.URLEncoder.encode(jiwonNm, "EUC-KR")
 
-    return "https://www.courtauction.go.kr/RetrieveRealEstCarHvyMachineMulDetailInfo.laf?" +
-            "jiwonNm=$encodedJiwonNm&saNo=$saNo" +
-            "&_CUR_SRNID=PNO102014&_CUR_CMD=InitMulSrch.laf" +
-            "&_SRCH_SRNID=PNO102001&_NEXT_CMD=%2FRetrieveRealEstCarHvyMachineMulDetailInfo.laf"
+    return "https://www.courtauction.go.kr/RetrieveRealEstCarHvyMachineMulDetailInfo.laf?" + "jiwonNm=$encodedJiwonNm&saNo=$saNo" + "&_CUR_SRNID=PNO102014&_CUR_CMD=InitMulSrch.laf" + "&_SRCH_SRNID=PNO102001&_NEXT_CMD=%2FRetrieveRealEstCarHvyMachineMulDetailInfo.laf"
 }
