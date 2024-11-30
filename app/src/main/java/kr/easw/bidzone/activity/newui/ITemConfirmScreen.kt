@@ -23,7 +23,7 @@ import kr.easw.bidzone.data.model.EstraderViewModel
 @Composable
 @Preview
 fun ItemConfirmScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewModel()) {
-    val itemSearchData = model.itemSeachData
+    val itemSearchData = model.itemSearchData
 
     if (itemSearchData == null) {
         Text("데이터 없음", modifier = Modifier.fillMaxSize())
