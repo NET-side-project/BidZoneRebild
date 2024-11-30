@@ -112,6 +112,12 @@ class NewMainScreenActivity : AppCompatActivity() {
                 composable("network_error") {
                     ErrorScreen(controller)
                 }
+                composable("item_confirm") {
+                    ItemConfirmScreen(redirector, model)
+                }
+                composable("ItemSearchScreen") {
+                    ItemSearchScreen(redirector, model)
+                }
                 composable("title") {
                     // TODO
                 }

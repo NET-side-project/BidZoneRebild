@@ -1,6 +1,7 @@
 package kr.easw.bidzone.activity.newui
 
-import WebViewScreen
+import WebViewExtractDataBackground
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,6 +34,11 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.platform.LocalContext
+import kr.easw.bidzone.data.ItemSearchData
+
 
 @Composable
 @Preview
@@ -42,151 +48,188 @@ fun ItemSearchScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel
             .background(AppColors.WHITE)
             .fillMaxSize()
     ) {
-        Search()
+        Search(redirector = redirector, model = model)
     }
 }
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Search() {
+fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewModel()) {
     var saYear by remember { mutableStateOf("") }
     var saSer by remember { mutableStateOf("") }
     var jiwonNm by remember { mutableStateOf("") }
     var webUrl by remember { mutableStateOf<String?>(null) }
     var expanded by remember { mutableStateOf(false) }
-
+    var extractedData by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     val courtNames = listOf(
-        "서울중앙지방법원", "서울동부지방법원", "서울서부지방법원", "서울남부지방법원", "서울북부지방법원",
-        "춘천지방법원", "원주지원", "강릉지원", "속초지원", "영월지원", "인천지방법원", "부천지원", "의정부지방법원",
-        "고양지원", "남양주지원", "수원지방법원", "성남지원", "여주지원", "평택지원", "안산지원", "안양지원",
-        "부산지방법원", "동부지원", "서부지원", "창원지방법원", "마산지원", "거창지원", "진주지원", "밀양지원",
-        "통영지원", "울산지방법원", "광주지방법원", "목포지원", "장흥지원", "순천지원", "해남지원", "전주지방법원",
-        "군산지원", "정읍지원", "남원지원", "제주지방법원", "대전지방법원", "공주지원", "논산지원", "서산지원",
-        "천안지원", "홍성지원", "청주지방법원", "충주지원", "제천지원", "영동지원", "대구지방법원", "서부지원",
-        "안동지원", "포항지원", "경주지원", "김천지원", "영덕지원", "상주지원", "의성지원"
+        "서울중앙지방법원",
+        "서울동부지방법원",
+        "서울서부지방법원",
+        "서울남부지방법원",
+        "서울북부지방법원",
+        "춘천지방법원",
+        "원주지원",
+        "강릉지원",
+        "속초지원",
+        "영월지원",
+        "인천지방법원",
+        "부천지원",
+        "의정부지방법원",
+        "고양지원",
+        "남양주지원",
+        "수원지방법원",
+        "성남지원",
+        "여주지원",
+        "평택지원",
+        "안산지원",
+        "안양지원",
+        "부산지방법원",
+        "동부지원",
+        "서부지원",
+        "창원지방법원",
+        "마산지원",
+        "거창지원",
+        "진주지원",
+        "밀양지원",
+        "통영지원",
+        "울산지방법원",
+        "광주지방법원",
+        "목포지원",
+        "장흥지원",
+        "순천지원",
+        "해남지원",
+        "전주지방법원",
+        "군산지원",
+        "정읍지원",
+        "남원지원",
+        "제주지방법원",
+        "대전지방법원",
+        "공주지원",
+        "논산지원",
+        "서산지원",
+        "천안지원",
+        "홍성지원",
+        "청주지방법원",
+        "충주지원",
+        "제천지원",
+        "영동지원",
+        "대구지방법원",
+        "서부지원",
+        "안동지원",
+        "포항지원",
+        "경주지원",
+        "김천지원",
+        "영덕지원",
+        "상주지원",
+        "의성지원"
     )
 
     if (webUrl == null) {
-        Column {
+        Column(modifier = Modifier.padding(16.dp)) {
             TextField(
                 value = saYear,
                 onValueChange = { saYear = it },
                 colors = TextFieldDefaults.colors(
-                    unfocusedContainerColor = Color.White,
-                    focusedContainerColor = Color.White,
-                    disabledContainerColor = Color.White,
-                    unfocusedIndicatorColor = Color.Transparent,
-                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedContainerColor = Color.White, focusedContainerColor = Color.White
                 ),
                 shape = RoundedCornerShape(10.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(50.dp)
-                    .background(AppColors.WHITE),
+                    .height(50.dp),
                 singleLine = true,
-                placeholder = {
-                    Text(
-                        "년도",
-                        fontSize = 12.sp,
-                        lineHeight = 12.sp,
-                        color = Color.Gray
-                    )
-                },
-                textStyle = TextStyle.Default.copy(fontSize = 12.sp, lineHeight = 12.sp)
+                placeholder = { Text("년도", fontSize = 12.sp, color = Color.Gray) },
+                textStyle = TextStyle.Default.copy(fontSize = 12.sp)
             )
+            Spacer(modifier = Modifier.height(8.dp))
             TextField(
                 value = saSer,
                 onValueChange = { saSer = it },
                 colors = TextFieldDefaults.colors(
-                    unfocusedContainerColor = Color.White,
-                    focusedContainerColor = Color.White,
-                    disabledContainerColor = Color.White,
-                    unfocusedIndicatorColor = Color.Transparent,
-                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedContainerColor = Color.White, focusedContainerColor = Color.White
                 ),
                 shape = RoundedCornerShape(10.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(50.dp)
-                    .background(AppColors.WHITE),
+                    .height(50.dp),
                 singleLine = true,
-                placeholder = {
-                    Text(
-                        "사건번호",
-                        fontSize = 12.sp,
-                        lineHeight = 12.sp,
-                        color = Color.Gray
-                    )
-                },
-                textStyle = TextStyle.Default.copy(fontSize = 12.sp, lineHeight = 12.sp)
+                placeholder = { Text("사건번호", fontSize = 12.sp, color = Color.Gray) },
+                textStyle = TextStyle.Default.copy(fontSize = 12.sp)
             )
-
-            ExposedDropdownMenuBox(
-                expanded = expanded,
-                onExpandedChange = { expanded = it }
-            ) {
-                TextField(
-                    value = jiwonNm,
-                    onValueChange = {
-                        jiwonNm = it
-                        expanded = it.isNotEmpty()
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .menuAnchor(),
+            Spacer(modifier = Modifier.height(8.dp))
+            ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
+                TextField(value = jiwonNm,
+                    onValueChange = { jiwonNm = it },
+                    modifier = Modifier.fillMaxWidth(),
                     colors = TextFieldDefaults.colors(
-                        unfocusedContainerColor = Color.White,
-                        focusedContainerColor = Color.White,
-                        disabledContainerColor = Color.White,
-                        unfocusedIndicatorColor = Color.Transparent,
-                        focusedIndicatorColor = Color.Transparent,
+                        unfocusedContainerColor = Color.White, focusedContainerColor = Color.White
                     ),
                     shape = RoundedCornerShape(10.dp),
                     singleLine = true,
-                    placeholder = {
-                        Text(
-                            "법원",
-                            fontSize = 12.sp,
-                            lineHeight = 12.sp,
-                            color = Color.Gray
-                        )
-                    },
-                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) }
-                )
-                ExposedDropdownMenu(
-                    expanded = expanded,
-                    onDismissRequest = { expanded = false }
-                ) {
-                    courtNames.filter { it.contains(jiwonNm, ignoreCase = true) }
-                        .forEach { court ->
-                            DropdownMenuItem(
-                                onClick = {
-                                    jiwonNm = court
-                                    expanded = false
-                                },
-                                text = { Text(court) }
-                            )
-                        }
+                    placeholder = { Text("법원", fontSize = 12.sp, color = Color.Gray) },
+                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) })
+                ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                    courtNames.filter { it.contains(jiwonNm, ignoreCase = true) }.forEach { court ->
+                        DropdownMenuItem(onClick = {
+                            jiwonNm = court
+                            expanded = false
+                        }, text = { Text(court) })
+                    }
                 }
             }
-
+            Spacer(modifier = Modifier.height(8.dp))
             IconButton(
                 onClick = {
-                    webUrl = generateUrl(saYear, saSer, jiwonNm)
-                },
-                modifier = Modifier
-                    .background(AppColors.WHITE)
+                    if (saYear.isNotBlank() && saSer.isNotBlank() && jiwonNm.isNotBlank()) {
+                        webUrl = generateUrl(saYear, saSer, jiwonNm)
+                        Log.d("Generated URL", webUrl ?: "null")
+                    }
+                }, enabled = saYear.isNotBlank() && saSer.isNotBlank() && jiwonNm.isNotBlank()
             ) {
-                Icon(Icons.Default.Search, "Search", Modifier.background(AppColors.WHITE))
+                Icon(Icons.Default.Search, "Search")
             }
         }
     } else {
-        WebViewScreen(mUrl = webUrl!!)
+        WebViewExtractDataBackground(context = LocalContext.current,
+            url = webUrl!!,
+            onDataExtracted = { data ->
+                extractedData = data
+                Log.d("Extracted Data", extractedData.toString())
+
+            })
+
+        if (extractedData.isNotEmpty()) {
+            val imagesList = extractedData["images"]?.split(".") ?: listOf()
+
+            Log.d("서울서부지방법원", extractedData.toString())
+
+            Text("데이터를 불러오는..", modifier = Modifier.fillMaxSize())
+            val itemSearchData = ItemSearchData(
+                caseNumber = extractedData["caseNumber"] ?: "",
+                caseHandler = extractedData["caseHandler"] ?: "",
+                auctionDate = extractedData["auctionDate"] ?: "",
+                minimumPrice = extractedData["minimumPrice"] ?: "",
+                appraisalValue = extractedData["appraisalValue"] ?: "",
+                propertyType = extractedData["propertyType"] ?: "",
+                propertyNote = extractedData["propertyNote"] ?: "",
+                images = imagesList
+            )
+
+            model.saveItemSearchData(itemSearchData)
+            redirector("item_confirm")
+
+
+        } else {
+            Text("데이터를 불러오는 중입니다...", modifier = Modifier.fillMaxSize())
+        }
     }
 }
 
-
 private fun generateUrl(saYear: String, saSer: String, jiwonNm: String): String {
+    if (saYear.isBlank() || saSer.isBlank() || jiwonNm.isBlank()) {
+        return ""
+    }
+    val saNo = "${saYear}01300${saSer}"
     val encodedJiwonNm = java.net.URLEncoder.encode(jiwonNm, "EUC-KR")
-    return "https://www.courtauction.go.kr/RetrieveRealEstDetailInqSaList.laf?" +
-            "jiwonNm=$encodedJiwonNm&saYear=$saYear&saSer=$saSer&_CUR_SRNID=PNO102014&_CUR_CMD=InitMulSrch.laf&_SRCH_SRNID=PNO102014&_NEXT_CMD=RetrieveRealEstDetailInqSaList.laf"
+
+    return "https://www.courtauction.go.kr/RetrieveRealEstCarHvyMachineMulDetailInfo.laf?" + "jiwonNm=$encodedJiwonNm&saNo=$saNo" + "&_CUR_SRNID=PNO102014&_CUR_CMD=InitMulSrch.laf" + "&_SRCH_SRNID=PNO102001&_NEXT_CMD=%2FRetrieveRealEstCarHvyMachineMulDetailInfo.laf"
 }

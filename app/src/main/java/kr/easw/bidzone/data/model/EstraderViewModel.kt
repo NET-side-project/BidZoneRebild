@@ -1,7 +1,9 @@
 package kr.easw.bidzone.data.model
 
 import android.content.Context
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
@@ -14,6 +16,8 @@ import kr.easw.bidzone.activity.newui.calculateWeeklyIncrease
 import kr.easw.bidzone.data.Authenticator
 import kr.easw.bidzone.data.ContractStorage
 import kr.easw.bidzone.data.DealerData
+import kr.easw.bidzone.data.ItemData
+import kr.easw.bidzone.data.ItemSearchData
 import kr.easw.bidzone.data.LoginState
 import kr.easw.bidzone.data.PersistentDataProvider
 import kr.easw.bidzone.data.RecruitmentStorage
@@ -76,6 +80,28 @@ class EstraderViewModel : ViewModel() {
             _weeklyIncrease.value = increase
         }
     }
+
+    var itemData by mutableStateOf<ItemData?>(null)
+        private set
+
+    var itemSearchData by mutableStateOf<ItemSearchData?>(null)
+        private set
+
+    fun saveItemData(data: ItemData) {
+        itemData = data
+    }
+
+    fun saveItemSearchData(data: ItemSearchData) {
+        itemSearchData = data
+    }
+
+    var extractedData by mutableStateOf<Map<String, String>>(emptyMap())
+        private set
+
+    fun saveExtractedData(data: Map<String, String>) {
+        extractedData = data
+    }
+
 
     private fun getRecruitmentDetails(): List<RecruitmentDetail> {
         return listOf(
