@@ -113,7 +113,10 @@ class NewMainScreenActivity : AppCompatActivity() {
                     ErrorScreen(controller)
                 }
                 composable("item_confirm") {
-                    ItemConfirmScreen(redirector)
+                    ItemConfirmScreen(redirector, model)
+                }
+                composable("ItemSearchScreen") {
+                    ItemSearchScreen(redirector, model)
                 }
                 composable("title") {
                     // TODO
