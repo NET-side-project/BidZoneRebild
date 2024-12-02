@@ -198,7 +198,6 @@ fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewMod
             })
 
         if (extractedData.isNotEmpty()) {
-            val imagesList = extractedData["images"]?.split(".") ?: listOf()
 
             Log.d("서울서부지방법원", extractedData.toString())
 
@@ -211,7 +210,7 @@ fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewMod
                 appraisalValue = extractedData["appraisalValue"] ?: "",
                 propertyType = extractedData["propertyType"] ?: "",
                 propertyNote = extractedData["propertyNote"] ?: "",
-                images = imagesList
+                image = extractedData["image"] ?: ""
             )
 
             model.saveItemSearchData(itemSearchData)
