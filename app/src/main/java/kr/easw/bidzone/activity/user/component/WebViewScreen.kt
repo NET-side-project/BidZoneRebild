@@ -5,16 +5,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
-import io.ktor.websocket.Frame
 import org.json.JSONObject
 
 @SuppressLint("SetJavaScriptEnabled")
@@ -64,48 +57,50 @@ fun WebViewExtractDataBackground(
                     super.onPageFinished(view, url)
                     view?.evaluateJavascript(
                         """
-                        (function() {
-                            const extractTableData = (table, thText) => {
-                                const rows = table.querySelectorAll('tr');
-                                let value = null;
-                        
-                                rows.forEach(row => {
-                                    const headers = row.querySelectorAll('th');
-                                    const cells = row.querySelectorAll('td');
-                        
-                                    headers.forEach((header, index) => {
-                                        if (header.innerText.trim() === thText) {
-                                            value = cells[index].innerText
-                                                .replace(/\s+/g, ' ')
-                                                .replace(/\[.*?\]/g, '')
-                                                .replace(/원/g, '')
-                                                .replace(/,/g, '')
-                                                .trim();
-                                        }
-                                    });
-                                });
-                                return value;
-                            };
-                            const extractImageUrls = (table) => {
-                                const imageLis = table.querySelectorAll('li div.photo_td a img');
-                                return Array.from(imageLis).map(img => img.src);
-                            };
-                            const imageTable = document.querySelector('table.Ltbl_dt[summary="물건기본정보 사진정보 표"]');
-                            const infoTable = document.querySelector('table.Ltbl_dt[summary="물건기본정보 표"]');
-                            if (infoTable) {
-                                return JSON.stringify({
-                                    caseNumber: extractTableData(infoTable, '사건번호'),
-                                    caseHandler: extractTableData(infoTable, '담당'),
-                                    auctionDate: extractTableData(infoTable, '매각기일'),
-                                    minimumPrice: extractTableData(infoTable, '최저매각가격'),
-                                    appraisalValue: extractTableData(infoTable, '감정평가액'),
-                                    propertyType: extractTableData(infoTable, '물건종류'),
-                                    bidMethod: extractTableData(infoTable, '입찰방법'),
-                                    propertyNote: extractTableData(infoTable, '물건비고'),
-                                    images: imageTable ? extractImageUrls(imageTable) : []
-                                });
-                            }
-                        })();
+                                (function() {
+                                    const extractTableData = (table, thText) => {
+                                        const rows = table.querySelectorAll('tr');
+                                        let value = null;
+                                
+                                        rows.forEach(row => {
+                                            const headers = row.querySelectorAll('th');
+                                            const cells = row.querySelectorAll('td');
+                                
+                                            headers.forEach((header, index) => {
+                                                if (header.innerText.trim() === thText) {
+                                                    value = cells[index].innerText
+                                                        .replace(/\s+/g, ' ')
+                                                        .replace(/\[.*?\]/g, '')
+                                                        .replace(/원/g, '')
+                                                        .replace(/,/g, '')
+                                                        .trim();
+                                                }
+                                            });
+                                        });
+                                        return value;
+                                    };
+                                
+                                    const extractFirstImageUrl = (table) => {
+                                        const firstImage = table.querySelector('li div.photo_td a img');
+                                        return firstImage ? firstImage.src : null;
+                                    };
+                                
+                                    const imageTable = document.querySelector('table.Ltbl_dt[summary="물건기본정보 사진정보 표"]');
+                                    const infoTable = document.querySelector('table.Ltbl_dt[summary="물건기본정보 표"]');
+                                    if (infoTable) {
+                                        return JSON.stringify({
+                                            caseNumber: extractTableData(infoTable, '사건번호'),
+                                            caseHandler: extractTableData(infoTable, '담당'),
+                                            auctionDate: extractTableData(infoTable, '매각기일'),
+                                            minimumPrice: extractTableData(infoTable, '최저매각가격'),
+                                            appraisalValue: extractTableData(infoTable, '감정평가액'),
+                                            propertyType: extractTableData(infoTable, '물건종류'),
+                                            bidMethod: extractTableData(infoTable, '입찰방법'),
+                                            propertyNote: extractTableData(infoTable, '물건비고'),
+                                            image: imageTable ? extractFirstImageUrl(imageTable) : null
+                                        });
+                                    }
+                                })();
                     """
                     ) { json ->
                         try {
