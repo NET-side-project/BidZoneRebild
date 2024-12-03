@@ -3,6 +3,7 @@ package kr.easw.bidzone.activity.newui
 import WebViewExtractDataBackground
 import android.util.Log
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -36,7 +37,13 @@ import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.window.PopupProperties
+import com.google.firebase.annotations.concurrent.Background
 import kr.easw.bidzone.data.ItemSearchData
 
 
@@ -125,7 +132,13 @@ fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewMod
     )
 
     if (webUrl == null) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(
+            modifier = Modifier
+                .padding(16.dp)
+                .fillMaxSize(),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
             TextField(
                 value = saYear,
                 onValueChange = { saYear = it },
@@ -156,40 +169,72 @@ fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewMod
                 textStyle = TextStyle.Default.copy(fontSize = 12.sp)
             )
             Spacer(modifier = Modifier.height(8.dp))
-            ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
+
+
+            ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = {
+
+            }) {
                 TextField(value = jiwonNm,
-                    onValueChange = { jiwonNm = it },
-                    modifier = Modifier.fillMaxWidth(),
+                    onValueChange = {
+                        jiwonNm = it
+                        expanded = true
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .menuAnchor(),
                     colors = TextFieldDefaults.colors(
                         unfocusedContainerColor = Color.White, focusedContainerColor = Color.White
                     ),
                     shape = RoundedCornerShape(10.dp),
                     singleLine = true,
                     placeholder = { Text("법원", fontSize = 12.sp, color = Color.Gray) },
-                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) })
-                ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                    courtNames.filter { it.contains(jiwonNm, ignoreCase = true) }.forEach { court ->
-                        DropdownMenuItem(onClick = {
+                    trailingIcon = {
+                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
+                    })
+
+                val filteredCourtNames = courtNames.filter {
+                    it.contains(jiwonNm, ignoreCase = true)
+                }
+
+                DropdownMenu(
+                    expanded = expanded && filteredCourtNames.isNotEmpty(),
+                    onDismissRequest = { expanded = false },
+                    properties = PopupProperties(focusable = false)
+                ) {
+                    filteredCourtNames.forEach { court ->
+                        DropdownMenuItem(text = { Text(court) }, onClick = {
                             jiwonNm = court
                             expanded = false
-                        }, text = { Text(court) })
+                        })
                     }
                 }
             }
-            Spacer(modifier = Modifier.height(8.dp))
-            IconButton(
+
+            Spacer(modifier = Modifier.height(16.dp))
+            Button(
                 onClick = {
                     if (saYear.isNotBlank() && saSer.isNotBlank() && jiwonNm.isNotBlank()) {
                         webUrl = generateUrl(saYear, saSer, jiwonNm)
                         Log.d("Generated URL", webUrl ?: "null")
                     }
-                }, enabled = saYear.isNotBlank() && saSer.isNotBlank() && jiwonNm.isNotBlank()
+                },
+                enabled = saYear.isNotBlank() && saSer.isNotBlank() && jiwonNm.isNotBlank(),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = AppColors.SECONDARY_MAIN_COLOR,
+                    disabledContainerColor = Color.Gray
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp),
+                shape = RoundedCornerShape(10.dp)
             ) {
-                Icon(Icons.Default.Search, "Search")
+                Text("사건조회", fontSize = 16.sp)
             }
+
         }
     } else {
-        WebViewExtractDataBackground(context = LocalContext.current,
+        WebViewExtractDataBackground(
+            context = LocalContext.current,
             url = webUrl!!,
             onDataExtracted = { data ->
                 extractedData = data
