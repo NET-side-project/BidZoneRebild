@@ -4,6 +4,7 @@ package kr.easw.bidzone.activity.newui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,6 +13,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -19,11 +22,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
@@ -45,13 +50,17 @@ fun ItemConfirmScreen(redirector: (String) -> Unit = {}, model: EstraderViewMode
             .background(AppColors.WHITE)
             .fillMaxSize()
     ) {
-        ItemBox(itemSearchData = itemSearchData, model = model)
+        Column {
+            ItemBox(itemSearchData = itemSearchData, model = model)
+            Buttonn(redirector)
+
+        }
+
     }
 }
 
 @Composable
 fun ItemBox(itemSearchData: ItemSearchData, model: EstraderViewModel) {
-
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -89,46 +98,94 @@ fun ItemBox(itemSearchData: ItemSearchData, model: EstraderViewModel) {
         Text(
             text = "사건 번호: ${itemSearchData.caseNumber.ifEmpty { "없음" }}",
             style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(horizontal = 16.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
 
         )
-        Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "담당 법원: ${itemSearchData.caseHandler.ifEmpty { "없음" }}",
             style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(horizontal = 16.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
         )
-        Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "경매 날짜: ${itemSearchData.auctionDate.ifEmpty { "없음" }}",
             style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(horizontal = 16.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
         )
-        Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "최저가: ${itemSearchData.minimumPrice.ifEmpty { "없음" }}",
             style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(horizontal = 16.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
         )
-        Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "감정가: ${itemSearchData.appraisalValue.ifEmpty { "없음" }}",
             style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(horizontal = 16.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
         )
-        Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "물건 종류: ${itemSearchData.propertyType.ifEmpty { "없음" }}",
             style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(horizontal = 16.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
         )
-        Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = "비고: ${itemSearchData.propertyNote.ifEmpty { "없음" }}",
             style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(horizontal = 16.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
         )
         Spacer(modifier = Modifier.height(20.dp))
 
     }
+    Text(
+        text = "상세 정보는 의뢰인이 직접 확인하셔야 합니다.",
+        style = MaterialTheme.typography.bodyLarge,
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 5.dp), color = AppColors.ArrowRed
+    )
+    Text(
+        text = "매물 정보는 대한민국법원 법원 경매 정보를 기반으로 하여 제공됩니다.\n 정보 오류로 인한 손해에 대해 회사는 어떠한 책임을 지지 않습니다.",
+        style = MaterialTheme.typography.bodySmall,
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp), color = AppColors.ArrowRed
+    )
+
 }
+@Composable
+fun Buttonn(redirector: (String) -> Unit = {}) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp)
+            .height(50.dp),
+    ) {
+        Button(
+            onClick = {
+                redirector("ItemSearchScreen")
+            },
+            colors = ButtonDefaults.buttonColors(
+                containerColor = AppColors.ArrowRed),
+            modifier = Modifier
+                .height(50.dp)
+                .weight(1f)
+                .padding(end = 8.dp),
+            shape = RoundedCornerShape(10.dp)
+        ) {
+            Text("취소하기", fontSize = 16.sp)
+        }
+        Button(
+            onClick = {
+                redirector("suggestPrice")
+
+            },
+            colors = ButtonDefaults.buttonColors(
+                containerColor = AppColors.SECONDARY_MAIN_COLOR,
+                disabledContainerColor = Color.Gray
+            ),
+            modifier = Modifier
+                .height(50.dp)
+                .weight(1f)
+                .padding(start = 8.dp),
+            shape = RoundedCornerShape(10.dp)
+        ) {
+            Text("대리신청하기", fontSize = 16.sp)
+        }
+    }
+}
+
+
