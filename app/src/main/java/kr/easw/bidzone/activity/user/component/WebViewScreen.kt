@@ -16,14 +16,12 @@ fun WebViewScreen(mUrl: String) {
     AndroidView(factory = {
         WebView(it).apply {
             layoutParams = ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
             )
             webViewClient = object : WebViewClient() {
 
                 override fun shouldOverrideUrlLoading(
-                    view: WebView?,
-                    request: android.webkit.WebResourceRequest?
+                    view: WebView?, request: android.webkit.WebResourceRequest?
                 ): Boolean {
                     view?.loadUrl(request?.url.toString())
                     return true
@@ -31,7 +29,6 @@ fun WebViewScreen(mUrl: String) {
             }
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
-
         }
     }, update = {
         it.loadUrl(mUrl)
@@ -41,9 +38,7 @@ fun WebViewScreen(mUrl: String) {
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun WebViewExtractDataBackground(
-    context: Context,
-    url: String,
-    onDataExtracted: (Map<String, String>) -> Unit
+    context: Context, url: String, onDataExtracted: (Map<String, String>) -> Unit
 ) {
     DisposableEffect(url) {
         val webView = WebView(context).apply {
@@ -51,7 +46,6 @@ fun WebViewExtractDataBackground(
             settings.domStorageEnabled = true
             settings.loadWithOverviewMode = true
             settings.useWideViewPort = true
-
             webViewClient = object : WebViewClient() {
                 override fun onPageFinished(view: WebView?, url: String?) {
                     super.onPageFinished(view, url)
@@ -80,11 +74,15 @@ fun WebViewExtractDataBackground(
                                         return value;
                                     };
                                 
-                                    const extractFirstImageUrl = (table) => {
-                                        const firstImage = table.querySelector('li div.photo_td a img');
-                                        return firstImage ? firstImage.src : null;
-                                    };
-                                
+                                                                 const extractFirstImageUrl = (table) => {
+                                    const firstImage = table.querySelector('li div.photo_td a img');
+                                    if (firstImage) {
+                                        let src = firstImage.src;
+                                        src = src.replace(/(filename|downloadfilename)=T_/g, '${'$'}1=');
+                                        return src;
+                                    }
+                                    return null;
+                                };                               
                                     const imageTable = document.querySelector('table.Ltbl_dt[summary="물건기본정보 사진정보 표"]');
                                     const infoTable = document.querySelector('table.Ltbl_dt[summary="물건기본정보 표"]');
                                     if (infoTable) {
