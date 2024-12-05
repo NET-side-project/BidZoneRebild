@@ -15,5 +15,5 @@ data class ItemSearchData(
     val appraisalValue: String = "",
     val propertyType: String = "",
     val propertyNote: String = "",
-    val images: List<String> = emptyList()
+    val image: String?
 )

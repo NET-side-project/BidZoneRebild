@@ -86,7 +86,8 @@ class NewMainScreenActivity : AppCompatActivity() {
                     )
                 }
                 composable(
-                    "suggestPrice/{itemId}",
+//                    "suggestPrice/{itemId}",
+                    "suggestPrice",
                     arguments = listOf(navArgument("itemId") { type = NavType.LongType })
                 ) {
                     EstraderScreen.UserPriceInputScreen(

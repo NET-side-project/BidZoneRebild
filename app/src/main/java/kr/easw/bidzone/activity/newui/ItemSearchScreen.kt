@@ -3,20 +3,22 @@ package kr.easw.bidzone.activity.newui
 import WebViewExtractDataBackground
 import android.util.Log
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -25,31 +27,58 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.PopupProperties
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kr.easw.bidzone.data.AppColors
-import kr.easw.bidzone.data.model.EstraderViewModel
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.platform.LocalContext
 import kr.easw.bidzone.data.ItemSearchData
+import kr.easw.bidzone.data.model.EstraderViewModel
 
 
 @Composable
 @Preview
 fun ItemSearchScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewModel()) {
-    Box(
-        Modifier
-            .background(AppColors.WHITE)
-            .fillMaxSize()
+    var isMenuVisible by remember { mutableStateOf(false) }
+    Column(
+        Modifier.background(AppColors.WHITE)
     ) {
-        Search(redirector = redirector, model = model)
+        TopAnchor(redirector, isMenuVisible, onMenuToggle = { isMenuVisible = !isMenuVisible })
+        Column(
+            Modifier
+                .background(AppColors.WHITE)
+                .fillMaxSize(),
+        ) {
+            Sogae()
+            Search(redirector = redirector, model = model)
+        }
     }
+}
+
+@Composable
+fun Sogae() {
+    Column(
+        modifier = Modifier
+            .padding(10.dp)
+            .fillMaxWidth(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = "의뢰하실 경매 사건을\n입력해주세요",
+            style = MaterialTheme.typography.headlineLarge,
+            fontSize = 36.sp,
+            color = Color.Black,
+            modifier = Modifier
+        )
+    }
+
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -125,7 +154,15 @@ fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewMod
     )
 
     if (webUrl == null) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(
+            modifier = Modifier
+                .padding(horizontal = 16.dp)
+                .fillMaxSize(),
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Text(
+                text = "사건연도", fontSize = 14.sp, color = Color.Black, modifier = Modifier
+            )
             TextField(
                 value = saYear,
                 onValueChange = { saYear = it },
@@ -135,12 +172,19 @@ fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewMod
                 shape = RoundedCornerShape(10.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(50.dp),
+                    .height(60.dp),
                 singleLine = true,
-                placeholder = { Text("년도", fontSize = 12.sp, color = Color.Gray) },
+                placeholder = {
+                    Text(
+                        "타경 앞의 4자리 숫자 예) 2021", fontSize = 14.sp, color = Color.Gray
+                    )
+                },
                 textStyle = TextStyle.Default.copy(fontSize = 12.sp)
             )
             Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = "사건번호", fontSize = 14.sp, color = Color.Black, modifier = Modifier
+            )
             TextField(
                 value = saSer,
                 onValueChange = { saSer = it },
@@ -150,43 +194,77 @@ fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewMod
                 shape = RoundedCornerShape(10.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(50.dp),
+                    .height(60.dp),
                 singleLine = true,
-                placeholder = { Text("사건번호", fontSize = 12.sp, color = Color.Gray) },
+                placeholder = { Text("타경 뒤의 숫자 예) 12345", fontSize = 14.sp, color = Color.Gray) },
                 textStyle = TextStyle.Default.copy(fontSize = 12.sp)
             )
             Spacer(modifier = Modifier.height(8.dp))
-            ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
+
+            Text(
+                text = "관할법원", fontSize = 14.sp, color = Color.Black, modifier = Modifier
+            )
+            ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = {
+
+            }) {
                 TextField(value = jiwonNm,
-                    onValueChange = { jiwonNm = it },
-                    modifier = Modifier.fillMaxWidth(),
+                    onValueChange = {
+                        jiwonNm = it
+                        expanded = true
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .menuAnchor(),
                     colors = TextFieldDefaults.colors(
                         unfocusedContainerColor = Color.White, focusedContainerColor = Color.White
                     ),
                     shape = RoundedCornerShape(10.dp),
                     singleLine = true,
-                    placeholder = { Text("법원", fontSize = 12.sp, color = Color.Gray) },
-                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) })
-                ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                    courtNames.filter { it.contains(jiwonNm, ignoreCase = true) }.forEach { court ->
-                        DropdownMenuItem(onClick = {
+                    placeholder = { Text("법원을 입력해주세요", fontSize = 12.sp, color = Color.Gray) },
+                    trailingIcon = {
+                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
+                    })
+
+                val filteredCourtNames = courtNames.filter {
+                    it.contains(jiwonNm, ignoreCase = true)
+                }
+
+                DropdownMenu(
+                    expanded = expanded && filteredCourtNames.isNotEmpty(),
+                    onDismissRequest = { expanded = false },
+                    properties = PopupProperties(focusable = false)
+                ) {
+                    filteredCourtNames.forEach { court ->
+                        DropdownMenuItem(text = { Text(court) }, onClick = {
                             jiwonNm = court
                             expanded = false
-                        }, text = { Text(court) })
+                        })
                     }
                 }
             }
-            Spacer(modifier = Modifier.height(8.dp))
-            IconButton(
+
+            Spacer(modifier = Modifier.height(32.dp))
+            Button(
                 onClick = {
                     if (saYear.isNotBlank() && saSer.isNotBlank() && jiwonNm.isNotBlank()) {
                         webUrl = generateUrl(saYear, saSer, jiwonNm)
                         Log.d("Generated URL", webUrl ?: "null")
                     }
-                }, enabled = saYear.isNotBlank() && saSer.isNotBlank() && jiwonNm.isNotBlank()
+                },
+                enabled = saYear.isNotBlank() && saSer.isNotBlank() && jiwonNm.isNotBlank(),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = AppColors.SECONDARY_MAIN_COLOR,
+                    disabledContainerColor = Color.Gray
+                ),
+                modifier = Modifier
+                    .padding(top = 32.dp)
+                    .fillMaxWidth()
+                    .height(50.dp),
+                shape = RoundedCornerShape(10.dp)
             ) {
-                Icon(Icons.Default.Search, "Search")
+                Text("사건조회", fontSize = 16.sp)
             }
+
         }
     } else {
         WebViewExtractDataBackground(context = LocalContext.current,
@@ -198,7 +276,6 @@ fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewMod
             })
 
         if (extractedData.isNotEmpty()) {
-            val imagesList = extractedData["images"]?.split(".") ?: listOf()
 
             Log.d("서울서부지방법원", extractedData.toString())
 
@@ -211,7 +288,7 @@ fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewMod
                 appraisalValue = extractedData["appraisalValue"] ?: "",
                 propertyType = extractedData["propertyType"] ?: "",
                 propertyNote = extractedData["propertyNote"] ?: "",
-                images = imagesList
+                image = extractedData["image"] ?: ""
             )
 
             model.saveItemSearchData(itemSearchData)
@@ -228,7 +305,7 @@ private fun generateUrl(saYear: String, saSer: String, jiwonNm: String): String 
     if (saYear.isBlank() || saSer.isBlank() || jiwonNm.isBlank()) {
         return ""
     }
-    val saNo = "${saYear}01300${saSer}"
+    val saNo = "${saYear}013${saSer.padStart(7, '0')}"
     val encodedJiwonNm = java.net.URLEncoder.encode(jiwonNm, "EUC-KR")
 
     return "https://www.courtauction.go.kr/RetrieveRealEstCarHvyMachineMulDetailInfo.laf?" + "jiwonNm=$encodedJiwonNm&saNo=$saNo" + "&_CUR_SRNID=PNO102014&_CUR_CMD=InitMulSrch.laf" + "&_SRCH_SRNID=PNO102001&_NEXT_CMD=%2FRetrieveRealEstCarHvyMachineMulDetailInfo.laf"

@@ -131,7 +131,7 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
                             StatusComponent(it.first, it.second, it.third)
                             VerticalSpacer(10.dp)
                         }
-                        HelloUserComponent()
+                        HelloUserComponent(redirector)
                         VerticalSpacer(5.dp)
                         WeeklyItemStats()
                         VerticalSpacer(20.dp)
@@ -394,7 +394,7 @@ fun Modifier.noIndicationClickable(onClick: () -> Unit) = clickable(
 )
 
 @Composable
-private fun TopAnchor(
+fun TopAnchor(
     redirector: (String) -> Unit,
     isMenuVisible: Boolean,
     onMenuToggle: () -> Unit
@@ -469,7 +469,7 @@ private fun StatusComponent(color: Color, text: String, icon: @Composable () -> 
 }
 
 @Composable
-private fun SearchScreen() {
+private fun SearchScreen(navigator: (String) -> Unit) {
     var searchText by remember { mutableStateOf("") }
 
     Column {
@@ -512,7 +512,9 @@ private fun SearchScreen() {
                 textStyle = TextStyle.Default.copy(fontSize = 12.sp, lineHeight = 12.sp)
             )
             IconButton(
-                onClick = { /*TODO*/ },
+                onClick = {
+                    navigator("ItemSearchScreen")
+                },
                 modifier = Modifier
                     .align(Alignment.CenterEnd)
                     .background(AppColors.WHITE)
@@ -525,7 +527,7 @@ private fun SearchScreen() {
 }
 
 @Composable
-private fun HelloUserComponent() {
+private fun HelloUserComponent(navigator: (String) -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
@@ -539,7 +541,7 @@ private fun HelloUserComponent() {
             color = Color.Black,
             fontWeight = FontWeight.ExtraBold
         )
-        SearchScreen()
+        SearchScreen(navigator = navigator)
     }
 }
 
