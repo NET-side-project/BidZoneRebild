@@ -394,7 +394,7 @@ fun Modifier.noIndicationClickable(onClick: () -> Unit) = clickable(
 )
 
 @Composable
-private fun TopAnchor(
+fun TopAnchor(
     redirector: (String) -> Unit,
     isMenuVisible: Boolean,
     onMenuToggle: () -> Unit
