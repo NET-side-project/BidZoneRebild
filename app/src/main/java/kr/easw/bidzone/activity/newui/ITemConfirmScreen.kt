@@ -20,6 +20,10 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -40,6 +44,7 @@ import kr.easw.bidzone.data.model.EstraderViewModel
 @Composable
 @Preview
 fun ItemConfirmScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewModel()) {
+    var isMenuVisible by remember { mutableStateOf(false) }
     val itemSearchData = model.itemSearchData
     if (itemSearchData == null) {
         Text("데이터 없음", modifier = Modifier.fillMaxSize())
@@ -51,6 +56,7 @@ fun ItemConfirmScreen(redirector: (String) -> Unit = {}, model: EstraderViewMode
             .fillMaxSize()
     ) {
         Column {
+            TopAnchor(redirector, isMenuVisible, onMenuToggle = { isMenuVisible = !isMenuVisible })
             ItemBox(itemSearchData = itemSearchData, model = model)
             Buttonn(redirector)
 
@@ -64,14 +70,15 @@ fun ItemBox(itemSearchData: ItemSearchData, model: EstraderViewModel) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp),
+            .padding(horizontal = 16.dp),
         shape = RoundedCornerShape(8.dp),
         colors = CardDefaults.cardColors(containerColor = AppColors.WHITE),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column(
             modifier = Modifier
-                .padding(16.dp)
+                .padding(top = 16.dp)
+                .padding(horizontal = 16.dp)
                 .verticalScroll(rememberScrollState())
 
         ) {
@@ -87,49 +94,49 @@ fun ItemBox(itemSearchData: ItemSearchData, model: EstraderViewModel) {
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(200.dp)
+                            .height(300.dp)
                             .clip(RoundedCornerShape(8.dp))
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+
         }
         Text(
             text = "사건 번호: ${itemSearchData.caseNumber.ifEmpty { "없음" }}",
             style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
 
         )
         Text(
             text = "담당 법원: ${itemSearchData.caseHandler.ifEmpty { "없음" }}",
             style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
         )
         Text(
             text = "경매 날짜: ${itemSearchData.auctionDate.ifEmpty { "없음" }}",
             style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
         )
         Text(
             text = "최저가: ${itemSearchData.minimumPrice.ifEmpty { "없음" }}",
             style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
         )
         Text(
             text = "감정가: ${itemSearchData.appraisalValue.ifEmpty { "없음" }}",
             style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
         )
         Text(
             text = "물건 종류: ${itemSearchData.propertyType.ifEmpty { "없음" }}",
             style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
         )
         Text(
             text = "비고: ${itemSearchData.propertyNote.ifEmpty { "없음" }}",
             style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
         )
         Spacer(modifier = Modifier.height(20.dp))
 
@@ -151,7 +158,7 @@ fun Buttonn(redirector: (String) -> Unit = {}) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp)
+            .padding(horizontal = 16.dp)
             .height(50.dp),
     ) {
         Button(
@@ -159,7 +166,8 @@ fun Buttonn(redirector: (String) -> Unit = {}) {
                 redirector("ItemSearchScreen")
             },
             colors = ButtonDefaults.buttonColors(
-                containerColor = AppColors.ArrowRed),
+                containerColor = AppColors.ArrowRed
+            ),
             modifier = Modifier
                 .height(50.dp)
                 .weight(1f)
