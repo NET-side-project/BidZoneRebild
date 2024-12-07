@@ -79,6 +79,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.bidzone.R
+import kr.easw.bidzone.activity.newui.overlay.LoginOverlay
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
 import kr.easw.bidzone.data.requests.EstateSummary
@@ -108,6 +109,7 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
 //        },
     )
     var isMenuVisible by remember { mutableStateOf(false) }
+    val showDialog by model.showDialog.collectAsState()
     Box(
         Modifier
 //            .background(AppColors.NAVER_BACKGROUND)
@@ -115,6 +117,12 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
             .fillMaxSize()
     ) {
         Column {
+            LoginOverlay(
+                visible = showDialog,
+                model = model,
+                loginAction = { model.setShowDialog(false) },
+                closeAction = { model.setShowDialog(false) }
+            )
             TopAnchor(redirector, isMenuVisible, onMenuToggle = { isMenuVisible = !isMenuVisible })
             LazyColumn(
                 state = scrollState,
@@ -613,7 +621,7 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
                         if (authData?.isLoggedIn == true) {
                             navigator("map/${item.id}")
                         } else {
-                            navigator("signIn")
+                            state.setShowDialog(true)
                         }
                     },
             ) {

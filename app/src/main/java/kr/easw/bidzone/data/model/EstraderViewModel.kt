@@ -38,6 +38,9 @@ class EstraderViewModel : ViewModel() {
 
 //    val recruitmentData = RecruitmentStorage()
 
+    // Backing property to avoid direct modification
+    private val _showDialog = MutableStateFlow(false)
+    val showDialog: StateFlow<Boolean> = _showDialog
 
     val dealerData = PersistentDataProvider.create<DealerData.RecruitmentData>()
 
@@ -62,6 +65,11 @@ class EstraderViewModel : ViewModel() {
 
     fun logout() {
         isLoggedIn.value = false
+    }
+
+    // Update dialog visibility
+    fun setShowDialog(value: Boolean) {
+        _showDialog.value = value
     }
 
     private val _weeklyIncrease = MutableStateFlow(0)
