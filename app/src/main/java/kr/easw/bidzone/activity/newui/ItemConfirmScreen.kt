@@ -1,6 +1,5 @@
 package kr.easw.bidzone.activity.newui
 
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -58,10 +57,8 @@ fun ItemConfirmScreen(redirector: (String) -> Unit = {}, model: EstraderViewMode
         Column {
             TopAnchor(redirector, isMenuVisible, onMenuToggle = { isMenuVisible = !isMenuVisible })
             ItemBox(itemSearchData = itemSearchData, model = model)
-            Buttonn(redirector)
-
+            ItemConfirmButton(redirector)
         }
-
     }
 }
 
@@ -154,7 +151,7 @@ fun ItemBox(itemSearchData: ItemSearchData, model: EstraderViewModel) {
 
 }
 @Composable
-fun Buttonn(redirector: (String) -> Unit = {}) {
+fun ItemConfirmButton(redirector: (String) -> Unit = {}) {
     Row(
         modifier = Modifier
             .fillMaxWidth()

@@ -14,7 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -23,13 +22,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import kr.easw.bidzone.activity.EstraderScreen
 
-
 @Composable
 @Preview
 fun EstraderScreen.Animation.Companion.SpinningProgressBar(modifier: Modifier = Modifier) {
     val count = 12
 
-    val infiniteTransition = rememberInfiniteTransition()
+    val infiniteTransition = rememberInfiniteTransition(label = "")
     val angle by infiniteTransition.animateFloat(
         initialValue = 0f, targetValue = count.toFloat(), animationSpec = infiniteRepeatable(
             animation = tween(count * 80, easing = LinearEasing), repeatMode = RepeatMode.Restart

@@ -41,7 +41,6 @@ import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.ItemSearchData
 import kr.easw.bidzone.data.model.EstraderViewModel
 
-
 @Composable
 @Preview
 fun ItemSearchScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewModel()) {
@@ -83,7 +82,7 @@ fun Sogae() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewModel()) {
+fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel) {
     var saYear by remember { mutableStateOf("") }
     var saSer by remember { mutableStateOf("") }
     var jiwonNm by remember { mutableStateOf("") }

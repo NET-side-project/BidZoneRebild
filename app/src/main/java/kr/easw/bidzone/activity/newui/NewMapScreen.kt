@@ -215,7 +215,7 @@ private fun BoxScope.ItemDrawer(
     val maxHeight = 400.dp
 
     val height = remember {
-        mutableStateOf(400.dp)
+        mutableStateOf(300.dp)
     }
 
     if (height.value > 0.dp) {

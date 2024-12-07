@@ -39,7 +39,6 @@ import kr.easw.bidzone.util.VerticalAlignedColumn
 import kr.easw.bidzone.util.WrappedText
 import kr.easw.bidzone.util.toastShort
 
-
 @Composable
 @Preview
 fun UserSelectScreenInternal(
@@ -56,28 +55,12 @@ fun UserSelectScreenInternal(
     }
     LaunchedEffect(Unit) {
         model.taskManager.runAtIo {
-            model.backend.shared.requestRecruitmentData(context, recruitmentId) {
+            model.backend.shared.requestRecruitmentData(context, recruitmentId) { it ->
                 it.onRight {
-                    model.taskManager.runAtIo {
-                        model.backend.opened.requestDataById(context, it.detail.itemId) { response ->
-                            response.onRight { data ->
-                                itemData = data
-                            }
-                        }
-                    }
-                }
-            }
-
-        }
-
-        model.taskManager.runAtIo {
-            model.backend.shared.requestRecruitmentData(context, recruitmentId) {
-                it.onRight {
-                    model.taskManager.runAtIo {
-                        model.backend.shared.requestRecruitmentData(context, recruitmentId) {
-                            it.onRight {
-                                items = it.detail
-                            }
+                    items = it.detail
+                    model.backend.opened.requestDataById(context, it.detail.itemId) { response ->
+                        response.onRight { data ->
+                            itemData = data
                         }
                     }
                 }

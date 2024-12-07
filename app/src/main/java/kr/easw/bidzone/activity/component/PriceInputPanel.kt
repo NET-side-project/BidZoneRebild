@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentSize
@@ -33,8 +32,6 @@ import kr.easw.bidzone.util.HorizontalAlignedColumn
 import kr.easw.bidzone.util.REGULAR_ELEMENT_PADDING
 import kr.easw.bidzone.util.containerContents
 import kr.easw.bidzone.util.toastShort
-
-import java.text.DecimalFormat
 
 private const val MAX_PRICE_LENGTH = 15
 
