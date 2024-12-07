@@ -1,7 +1,6 @@
 package kr.easw.bidzone.activity.newui
 
 import ItemDetailScreen
-import SignUpScreen
 import WebViewScreen
 import android.os.Bundle
 import androidx.activity.compose.setContent
@@ -17,7 +16,6 @@ import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
 import kr.easw.bidzone.activity.ErrorScreen
 import kr.easw.bidzone.activity.EstraderScreen
-import kr.easw.bidzone.activity.SignInScreen
 import kr.easw.bidzone.activity.user.UserAwaitScreen
 import kr.easw.bidzone.activity.user.UserConfirmScreen
 import kr.easw.bidzone.activity.user.UserDelegateDoneScreen
@@ -44,11 +42,30 @@ class NewMainScreenActivity : AppCompatActivity() {
             }
             val controller = rememberNavController()
             val redirector: (String) -> Unit = {
-                controller.navigate(it)
+                if (it == "back") {
+                    controller.popBackStack()
+                } else {
+                    controller.navigate(it)
+                }
             }
             val router: UserScreenNavigator = { route, header ->
-                controller.navigate(route)
+                if (route == "back") {
+                    controller.popBackStack()
+                } else {
+                    controller.navigate(route)
+                }
             }
+            val redirectorAndPopUp: (String) -> Unit = {
+                controller.navigate(it) {
+                    popUpTo(controller.graph.startDestinationId) { inclusive = true }
+                }
+            }
+            val routerAndPopUp: UserScreenNavigator = { route, header ->
+                controller.navigate(route) {
+                    popUpTo(controller.graph.startDestinationId) { inclusive = true }
+                }
+            }
+
             NavHost(navController = controller, startDestination = "home") {
                 composable("home") {
                     NewMainScreen(redirector)
@@ -58,11 +75,6 @@ class NewMainScreenActivity : AppCompatActivity() {
                 }
                 composable("map/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) {
                     NewMapScreen(redirector, it.arguments?.getLong("id") ?: -1L)
-                }
-                // ---- LEGACY COMPONENTS ----
-                // TODO : Replace legacy components with new ones
-                composable("signin") {
-                    EstraderScreen.SignInScreen(router)
                 }
                 composable(
                     route = "webview?url={url}",
@@ -144,6 +156,18 @@ class NewMainScreenActivity : AppCompatActivity() {
                     arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
                 ) {
                     EstraderScreen.UserConfirmScreen(it.arguments!!.getLong("recruitmentId"), router)
+                }
+                composable("signin") {
+                    NewSignInScreen(navigator = redirector, navigatorAndPopUp = redirectorAndPopUp)
+                }
+                composable("signup") {
+                    NewSignUpScreen(navigator = redirector, navigatorAndPopUp = redirectorAndPopUp)
+                }
+                composable("findid") {
+                    NewFindIDScreen(navigator = redirector)
+                }
+                composable("findpw") {
+                    NewFindPWScreen(navigator = redirector)
                 }
             }
         }

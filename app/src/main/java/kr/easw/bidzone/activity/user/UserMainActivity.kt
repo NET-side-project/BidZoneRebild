@@ -49,7 +49,6 @@ import kr.easw.bidzone.util.LoadingPanelToggle
 import kr.easw.bidzone.util.UserScreenNavigator
 import kr.easw.bidzone.util.toastShort
 
-
 class UserMainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {

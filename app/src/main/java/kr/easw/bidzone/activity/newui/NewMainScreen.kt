@@ -109,7 +109,6 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
 //        },
     )
     var isMenuVisible by remember { mutableStateOf(false) }
-    val showDialog by model.showDialog.collectAsState()
     Box(
         Modifier
 //            .background(AppColors.NAVER_BACKGROUND)
@@ -117,12 +116,6 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
             .fillMaxSize()
     ) {
         Column {
-            LoginOverlay(
-                visible = showDialog,
-                model = model,
-                loginAction = { model.setShowDialog(false) },
-                closeAction = { model.setShowDialog(false) }
-            )
             TopAnchor(redirector, isMenuVisible, onMenuToggle = { isMenuVisible = !isMenuVisible })
             LazyColumn(
                 state = scrollState,
@@ -621,7 +614,7 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
                         if (authData?.isLoggedIn == true) {
                             navigator("map/${item.id}")
                         } else {
-                            state.setShowDialog(true)
+                            navigator("signin")
                         }
                     },
             ) {
