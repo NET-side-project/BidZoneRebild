@@ -41,9 +41,9 @@ fun UserAwaitScreenInternal(
 ) {
     val context = LocalContext.current
     var count by remember { mutableIntStateOf(0) }
-    val dataReceived by model.recruitmentData.fromPreference(context).observeAsState()
+    val dataReceived by model.recruitmentDataForContract.acquireLastData(context).observeAsState()
     var lastData by remember { mutableStateOf<RecruitmentStorage.RecruitmentData?>(null) }
-    var leftTime by remember { mutableIntStateOf(10) }
+    var leftTime by remember { mutableIntStateOf(60) }
     if (dataReceived != null && lastData != dataReceived) {
         count += 1
         lastData = dataReceived

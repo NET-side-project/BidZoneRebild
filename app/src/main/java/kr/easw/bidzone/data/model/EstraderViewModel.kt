@@ -34,6 +34,8 @@ class EstraderViewModel : ViewModel() {
 
     val dealerDataForContract = DealerData()
 
+    val recruitmentDataForContract = RecruitmentStorage()
+
 //    val contractData = ContractStorage()
 
 //    val recruitmentData = RecruitmentStorage()
