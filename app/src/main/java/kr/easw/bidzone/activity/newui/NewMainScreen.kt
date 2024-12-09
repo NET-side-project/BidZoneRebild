@@ -40,16 +40,8 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.ArrowDropUp
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.outlined.DensityMedium
-import androidx.compose.material.icons.outlined.ManageAccounts
-import androidx.compose.material.icons.outlined.Notifications
-import androidx.compose.material.icons.outlined.PinDrop
-import androidx.compose.material.icons.outlined.ShoppingBag
-import androidx.compose.material.icons.outlined.Web
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -79,7 +71,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.bidzone.R
-import kr.easw.bidzone.activity.newui.overlay.LoginOverlay
+import kr.easw.bidzone.activity.newui.anchors.TopAnchor
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
 import kr.easw.bidzone.data.requests.EstateSummary
@@ -88,7 +80,6 @@ import kr.easw.bidzone.util.HorizontalSpacer
 import kr.easw.bidzone.util.PRICE_FORMAT
 import kr.easw.bidzone.util.VerticalSpacer
 import java.util.Calendar
-
 
 @Composable
 @Preview
@@ -165,8 +156,8 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
                     Row(
                         Modifier
                             .fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                     ) {
                         Spacer(modifier = Modifier.width(24.dp))
                         IconButton(onClick = { isMenuVisible = false }) {
@@ -262,7 +253,7 @@ fun calculateWeeklyIncrease(recruitmentDetails: List<RecruitmentDetail>): Int {
 }
 
 @Composable
-fun WeeklyItemStats(model: EstraderViewModel = viewModel()) {
+private fun WeeklyItemStats(model: EstraderViewModel = viewModel()) {
     val weeklyIncrease by model.weeklyIncrease.collectAsState(initial = 0)
 
     val dummyData = 10
@@ -388,58 +379,11 @@ fun WeeklyItemStats(model: EstraderViewModel = viewModel()) {
 }
 
 @Composable
-fun Modifier.noIndicationClickable(onClick: () -> Unit) = clickable(
+private fun Modifier.noIndicationClickable(onClick: () -> Unit) = clickable(
     interactionSource = remember { MutableInteractionSource() },
     indication = null,
     onClick = onClick
 )
-
-@Composable
-fun TopAnchor(
-    redirector: (String) -> Unit,
-    isMenuVisible: Boolean,
-    onMenuToggle: () -> Unit
-) {
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .wrapContentHeight()
-            .padding(horizontal = 15.dp, vertical = 10.dp)
-    ) {
-        IconButton(
-            onClick = { onMenuToggle() },
-            Modifier
-                .align(Alignment.CenterStart)
-                .size(50.dp)
-        ) {
-            Icon(Icons.Outlined.DensityMedium, "Menu")
-        }
-        Row(Modifier.align(Alignment.CenterEnd)) {
-            IconButton(
-                onClick = { redirector("webview?url=https://oncorp.kamco.or.kr:9449/program/courtauction-link.jsp") },
-                Modifier.size(50.dp)
-            ) {
-                Icon(Icons.Outlined.Web, "WebView")
-            }
-
-            IconButton(
-                onClick = { redirector("map") }, Modifier.size(50.dp)
-            ) {
-                Icon(Icons.Outlined.PinDrop, "Contract")
-            }
-            IconButton(
-                onClick = { }, Modifier.size(50.dp)
-            ) {
-                Icon(Icons.Outlined.ShoppingBag, "Contract")
-            }
-            IconButton(
-                onClick = { redirector("profile") }, Modifier.size(50.dp)
-            ) {
-                Icon(Icons.Outlined.Notifications, "Contract")
-            }
-        }
-    }
-}
 
 @Composable
 private fun StatusComponent(color: Color, text: String, icon: @Composable () -> Unit) {
@@ -485,7 +429,6 @@ private fun SearchScreen(navigator: (String) -> Unit) {
                 )
         ) {
             TextField(
-
                 value = searchText,
                 onValueChange = { searchText = it },
                 colors = TextFieldDefaults.colors(
@@ -765,32 +708,4 @@ private fun QnAComponent(title: String, description: String) {
         )
     }
     VerticalSpacer(10.dp)
-}
-
-@Composable
-private fun BottomAnchor() {
-    HorizontalDivider(thickness = 1.dp, color = Color.Gray)
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .background(Color.White)
-            .padding(horizontal = 20.dp),
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        IconButton(
-            onClick = { /*TODO*/ }, Modifier.size(50.dp)
-        ) {
-            Icon(Icons.Default.Home, "Menu")
-        }
-        IconButton(
-            onClick = { /*TODO*/ }, Modifier.size(50.dp)
-        ) {
-            Icon(Icons.Default.Map, "Menu")
-        }
-        IconButton(
-            onClick = { /*TODO*/ }, Modifier.size(50.dp)
-        ) {
-            Icon(Icons.Outlined.ManageAccounts, "Menu")
-        }
-    }
 }

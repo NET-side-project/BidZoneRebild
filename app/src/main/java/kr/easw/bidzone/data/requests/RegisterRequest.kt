@@ -13,8 +13,10 @@ class RegisterRequest(
     val userName: String,
 //    val residentNumber: String,
     val phoneNumber: String,
-//    val address: String,
-//    val corporationRegistrationNumber: String,
+    val address: String? = null,
+    val corporationRegistrationNumber: String? = null,
+    val memberType: String,
+    val preferredType: String? = null,
 //    val region: String
 ) : Request<GenericSuccessResponse> {
     companion object {
@@ -31,26 +33,37 @@ class RegisterRequest(
         val phoneNumberValidator =
             Validator().withPatternMatchRule(Regex("[0-9]{3}[0-9]{3,4}[0-9]{4}"), "전화번호는 010-1234-5678 형식이어야 합니다.")
 
-//        val addressValidator = Validator().withRangeRestriction(10..128, "주소는 최소 10자, 최대 128자여야 합니다.")
+        val addressValidator = Validator().withRangeRestriction(10..128, "주소는 최소 10자, 최대 128자여야 합니다.")
 
         val corporationRegistrationNumberValidator =
-            Validator().withPatternMatchRule(Regex("[0-9]{6}-[0-9]{7}"), "사업자등록번호는 6자리-7자리 형식이어야 합니다.")
+            Validator().withPatternMatchRule(Regex("[0-9]{6}[0-9]{7}"), "사업자등록번호는 6자리-7자리 형식이어야 합니다.")
 
-        val regionValidator = Validator().withRangeRestriction(2..32, "지역은 최소 2자, 최대 32자여야 합니다.")
-            .withPatternWhitelist(Regex("[가-힣a-zA-Z0-9_]"), "지역은 한글, 영문, 숫자, 언더바만 사용할 수 있습니다.")
+        val preferredTypeValidator = Validator().withRangeRestriction(2..32, "선호 매물은 최소 2자, 최대 32자여야 합니다.")
+            .withPatternWhitelist(Regex("[가-힣a-zA-Z0-9_]"), "선호 매물은 한글, 영문, 숫자, 언더바만 사용할 수 있습니다.")
+
+//        val regionValidator = Validator().withRangeRestriction(2..32, "지역은 최소 2자, 최대 32자여야 합니다.")
+//            .withPatternWhitelist(Regex("[가-힣a-zA-Z0-9_]"), "지역은 한글, 영문, 숫자, 언더바만 사용할 수 있습니다.")
     }
 
-
-    fun validate(): List<String> {
-        return listOf(
+    fun validate(userType: String): List<String> {
+        val commonViolations = listOf(
             idValidator.validate(userId).violations(),
             passwordValidator.validate(password).violations(),
             nameValidator.validate(userName).violations(),
-            phoneNumberValidator.validate(phoneNumber).violations(),
-//            addressValidator.validate(address).violations(),
-//            corporationRegistrationNumberValidator.validate(corporationRegistrationNumber).violations(),
-//            regionValidator.validate(region).violations()
+            phoneNumberValidator.validate(phoneNumber).violations()
         ).flatten()
+
+        val traderViolations = if (userType == "TRADER") {
+            listOf(
+                addressValidator.validate(address ?: "").violations(),
+                corporationRegistrationNumberValidator.validate(corporationRegistrationNumber ?: "").violations(),
+                preferredTypeValidator.validate(preferredType ?: "").violations()
+            ).flatten()
+        } else {
+            emptyList()
+        }
+
+        return commonViolations + traderViolations
     }
 
     fun validateWithoutHashed(): List<String> {

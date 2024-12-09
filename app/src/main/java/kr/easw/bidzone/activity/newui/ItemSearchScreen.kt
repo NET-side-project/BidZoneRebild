@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.PopupProperties
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kr.easw.bidzone.activity.newui.anchors.TopAnchor
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.ItemSearchData
 import kr.easw.bidzone.data.model.EstraderViewModel

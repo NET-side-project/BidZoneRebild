@@ -36,6 +36,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import kr.easw.bidzone.R
+import kr.easw.bidzone.activity.newui.anchors.TopAnchor
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.ItemSearchData
 import kr.easw.bidzone.data.model.EstraderViewModel

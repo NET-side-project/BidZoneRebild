@@ -282,7 +282,7 @@ fun SignUpInternalPhase1(
                             isLoading = true
                             model.authenticator.register(
                                 context, RegisterRequest(
-                                    id, password, name, phoneNumber
+                                    id, password, name, phoneNumber, null, null, "USER", null
                                 )
                             ) {
                                 it.onLeft {

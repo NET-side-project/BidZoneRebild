@@ -100,8 +100,12 @@ fun NewSignInScreen(
                             } else {
                                 context.toastShort("로그인에 실패하였습니다.")
                             }
-                        }.onRight {
-                            navigatorAndPopUp("home")
+                        }.onRight { response ->
+                            if(response.isRealtor) {
+                                navigatorAndPopUp("trader")
+                            } else {
+                                navigatorAndPopUp("home")
+                            }
                         }
                         loading.value = false
                     }
@@ -159,7 +163,7 @@ private fun SignInToolBar(navigator: (String) -> Unit, loadingState: State<Boole
         horizontalArrangement = Arrangement.SpaceEvenly
     ) {
         Text(text = "회원가입", color = Color.Black, modifier = Modifier.clickable {
-            if (!isLoading) navigator("signup")
+            if (!isLoading) navigator("member_type")
         })
         Text(text = "아이디 찾기", color = Color.Black, modifier = Modifier.clickable {
             if (!isLoading) navigator("findId")

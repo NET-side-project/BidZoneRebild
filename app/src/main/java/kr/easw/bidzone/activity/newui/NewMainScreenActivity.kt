@@ -70,6 +70,9 @@ class NewMainScreenActivity : AppCompatActivity() {
                 composable("home") {
                     NewMainScreen(redirector)
                 }
+                composable("trader") {
+                    NewTraderMainScreen(redirector)
+                }
                 composable("map") {
                     NewMapScreen(redirector, -1L)
                 }
@@ -162,6 +165,15 @@ class NewMainScreenActivity : AppCompatActivity() {
                 }
                 composable("signup") {
                     NewSignUpScreen(navigator = redirector, navigatorAndPopUp = redirectorAndPopUp)
+                }
+                composable("member_type") {
+                    NewMemberTypeScreen(navigator = redirector)
+                }
+                composable("user_signup") {
+                    NewUserSignUpScreen(navigator = redirector, navigatorAndPopUp = redirectorAndPopUp)
+                }
+                composable("trader_signup") {
+                    NewTraderSignUpScreen(navigator = redirector, navigatorAndPopUp = redirectorAndPopUp)
                 }
                 composable("findid") {
                     NewFindIDScreen(navigator = redirector)
