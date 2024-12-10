@@ -101,8 +101,7 @@ class NewMainScreenActivity : AppCompatActivity() {
                     )
                 }
                 composable(
-//                    "suggestPrice/{itemId}",
-                    "suggestPrice",
+                    "suggestPrice/{itemId}",
                     arguments = listOf(navArgument("itemId") { type = NavType.LongType })
                 ) {
                     EstraderScreen.UserPriceInputScreen(
@@ -162,9 +161,6 @@ class NewMainScreenActivity : AppCompatActivity() {
                 }
                 composable("signin") {
                     NewSignInScreen(navigator = redirector, navigatorAndPopUp = redirectorAndPopUp)
-                }
-                composable("signup") {
-                    NewSignUpScreen(navigator = redirector, navigatorAndPopUp = redirectorAndPopUp)
                 }
                 composable("member_type") {
                     NewMemberTypeScreen(navigator = redirector)

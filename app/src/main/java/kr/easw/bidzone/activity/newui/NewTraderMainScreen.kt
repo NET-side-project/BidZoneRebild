@@ -1,5 +1,7 @@
 package kr.easw.bidzone.activity.newui
 
+import android.content.Context
+import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
@@ -50,11 +52,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kr.easw.bidzone.activity.newui.anchors.TopAnchor
+import kr.easw.bidzone.activity.realtor.RealtorMainPanelActivity
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
 import kr.easw.bidzone.util.VerticalSpacer
@@ -63,6 +67,7 @@ import kr.easw.bidzone.util.VerticalSpacer
 fun NewTraderMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewModel()) {
     val scrollState = rememberLazyListState()
     var isMenuVisible by remember { mutableStateOf(false) }
+    val context = LocalContext.current
     Box(
         Modifier
         .background(AppColors.WHITE)
@@ -85,7 +90,7 @@ fun NewTraderMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewMo
                         VerticalSpacer(5.dp)
                         WeeklyItemStats()
                         VerticalSpacer(20.dp)
-                        TrendingScreen(model, redirector)
+                        TrendingScreen(context, model, redirector)
                         VerticalSpacer(5.dp)
                         FrequencyAskComponent()
                     }
@@ -368,7 +373,7 @@ private fun HelloUserComponent(navigator: (String) -> Unit) {
 }
 
 @Composable
-private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit) {
+private fun TrendingScreen(context: Context,  state: EstraderViewModel, navigator: (String) -> Unit) {
     Column(
         Modifier
             .wrapContentHeight()
@@ -382,7 +387,9 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
                 .background(AppColors.NAVER_BACKGROUND)
                 .fillMaxWidth()
                 .height(200.dp)
-                .clickable { },
+                .clickable {
+                    context.startActivity(Intent(context, RealtorMainPanelActivity::class.java))
+                },
             contentAlignment = Alignment.Center
         ) {
             Text(
