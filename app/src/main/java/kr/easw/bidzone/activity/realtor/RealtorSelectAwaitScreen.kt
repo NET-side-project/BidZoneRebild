@@ -11,7 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -38,11 +37,11 @@ fun RealtorSelectAwaitScreenInternal(
     model: EstraderViewModel = viewModel()
 ) {
     val context = LocalContext.current
-    val contractReceived by model.contractData.fromPreference(context).observeAsState()
+    val contractReceived by model.contractDataForContract.acquireLastData(context).observeAsState()
     val contract = contractReceived
     if (contract != null) {
         if (contract.isSuccess)
-            navigator("realtorPdf")
+            navigator("realtorContractComplete")
         else
             navigator("realtorContractFailed")
     } else {
@@ -55,14 +54,14 @@ private fun RealtorSelectAwaitScreenLayout(navigator: (String) -> Unit) {
     AlignedColumn(
         Modifier
             .fillMaxSize()
-            .background(AppColors.MAIN_COLOR)
+            .background(AppColors.WHITE)
     ) {
         VerticalSpacer(100.dp)
-        EstraderScreen.Animation.PingingLoadingIcon(Modifier.size(256.dp), Color.White, 10f)
+        EstraderScreen.Animation.PingingLoadingIcon(Modifier.size(256.dp), AppColors.MAIN_COLOR, 10f)
         VerticalSpacer(REGULAR_ELEMENT_PADDING * 10)
         FilledRow {
             HorizontalSpacer(REGULAR_ELEMENT_PADDING)
-            WrappedText("신청인의 수락을\n기다리는 중입니다.", 30.sp, AppColors.WHITE, FontWeight.ExtraBold)
+            WrappedText("신청인의 수락을\n기다리는 중입니다.", 30.sp, AppColors.MAIN_COLOR, FontWeight.ExtraBold)
         }
         VerticalSpacer(REGULAR_ELEMENT_PADDING * 2)
 
@@ -74,7 +73,7 @@ private fun RealtorSelectAwaitScreenLayout(navigator: (String) -> Unit) {
             ),
             shape = RoundedCornerShape(10.dp),
             onClick = { navigator("realtorAwait") }) {
-            WrappedText("메인화면가기", 20.sp, Color.White, weight = FontWeight.ExtraBold)
+            WrappedText("메인화면가기", 20.sp, AppColors.MAIN_COLOR, weight = FontWeight.ExtraBold)
         }
     }
 }

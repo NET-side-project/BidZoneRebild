@@ -12,7 +12,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -50,7 +49,7 @@ fun UserAwaitScreenInternal(
     }
     UserAwaitScreenLayout(count, leftTime)
     LaunchedEffect(Unit) {
-        model.recruitmentData.erase(context)
+        model.recruitmentDataForContract.eraseLastData(context)
         count = 0
         while (leftTime > 0) {
             delay(1000L)
@@ -70,23 +69,23 @@ private fun UserAwaitScreenLayout(count: Int, leftTime: Int) {
     AlignedColumn(
         Modifier
             .fillMaxSize()
-            .background(AppColors.MAIN_COLOR)
+            .background(AppColors.WHITE)
     ) {
-        EstraderScreen.Animation.PingingLoadingIcon(Modifier.size(256.dp), Color.White, 10f)
+        EstraderScreen.Animation.PingingLoadingIcon(Modifier.size(256.dp), AppColors.MAIN_COLOR, 10f)
         VerticalSpacer(REGULAR_ELEMENT_PADDING * 3)
         FilledRow {
             HorizontalSpacer(REGULAR_ELEMENT_PADDING)
-            WrappedText("대리인을 찾는 중\n입니다.", 30.sp, AppColors.WHITE, FontWeight.ExtraBold)
+            WrappedText("대리인을 찾는 중\n입니다.", 30.sp, AppColors.MAIN_COLOR, FontWeight.ExtraBold)
         }
         VerticalSpacer(16.dp)
         FilledRow {
             HorizontalSpacer(REGULAR_ELEMENT_PADDING)
-            WrappedText("${count}명의 중개사를 찾았습니다.", 15.sp, AppColors.WHITE, FontWeight.ExtraBold)
+            WrappedText("${count}명의 중개사를 찾았습니다.", 15.sp, AppColors.MAIN_COLOR, FontWeight.ExtraBold)
         }
         VerticalSpacer(16.dp)
         FilledRow {
             HorizontalSpacer(REGULAR_ELEMENT_PADDING)
-            WrappedText(leftTime.asTime(), 15.sp, AppColors.WHITE, FontWeight.ExtraBold)
+            WrappedText(leftTime.asTime(), 15.sp, AppColors.MAIN_COLOR, FontWeight.ExtraBold)
         }
 
     }

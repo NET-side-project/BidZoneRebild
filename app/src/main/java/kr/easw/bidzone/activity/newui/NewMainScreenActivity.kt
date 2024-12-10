@@ -13,17 +13,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import androidx.navigation.navDeepLink
 import kr.easw.bidzone.activity.ErrorScreen
 import kr.easw.bidzone.activity.EstraderScreen
-import kr.easw.bidzone.activity.user.UserAwaitScreen
-import kr.easw.bidzone.activity.user.UserConfirmScreen
-import kr.easw.bidzone.activity.user.UserDelegateDoneScreen
-import kr.easw.bidzone.activity.user.UserDelegateFailedScreen
-import kr.easw.bidzone.activity.user.UserPriceInputScreen
 import kr.easw.bidzone.activity.user.UserProfileChangeScreen
 import kr.easw.bidzone.activity.user.UserProfileScreen
-import kr.easw.bidzone.activity.user.UserSelectScreen
 import kr.easw.bidzone.data.model.EstraderViewModel
 import kr.easw.bidzone.util.UserScreenNavigator
 
@@ -35,9 +28,9 @@ class NewMainScreenActivity : AppCompatActivity() {
             val context = LocalContext.current
             val model = viewModel<EstraderViewModel>()
             LaunchedEffect(Unit) {
-                model.contractData.erase(context)
-                model.dealerData.erase(context)
-                model.recruitmentData.erase(context)
+                model.contractDataForContract.eraseLastData(context)
+                model.dealerDataForContract.eraseLastData(context)
+                model.recruitmentDataForContract.eraseLastData(context)
                 model.sessionData.erase(context)
             }
             val controller = rememberNavController()
@@ -100,30 +93,6 @@ class NewMainScreenActivity : AppCompatActivity() {
                         router
                     )
                 }
-                composable(
-                    "suggestPrice/{itemId}",
-                    arguments = listOf(navArgument("itemId") { type = NavType.LongType })
-                ) {
-                    EstraderScreen.UserPriceInputScreen(
-                        itemId = it.arguments!!.getLong("itemId"),
-                        router
-                    )
-                }
-                composable(
-                    "await/{recruitmentId}",
-                    arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
-                ) {
-                    EstraderScreen.UserAwaitScreen(it.arguments!!.getLong("recruitmentId"), router)
-                }
-                composable(
-                    "recruitmentResult/{recruitmentId}",
-                    arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
-                ) {
-                    EstraderScreen.UserSelectScreen(
-                        recruitmentId = it.arguments!!.getLong("recruitmentId"),
-                        router
-                    )
-                }
                 composable("network_error") {
                     ErrorScreen(controller)
                 }
@@ -135,29 +104,6 @@ class NewMainScreenActivity : AppCompatActivity() {
                 }
                 composable("title") {
                     // TODO
-                }
-                composable(
-                    "userSelect/{recruitmentId}",
-                    arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType }),
-                    deepLinks = listOf(
-                        navDeepLink {
-                            uriPattern = "estrader://user_select/{recruitmentId}"
-                        }
-                    )
-                ) {
-                    EstraderScreen.UserSelectScreen(it.arguments!!.getLong("recruitmentId"), router)
-                }
-                composable("contractComplete") {
-                    EstraderScreen.UserDelegateDoneScreen(router)
-                }
-                composable("contractFailed") {
-                    EstraderScreen.UserDelegateFailedScreen(router)
-                }
-                composable(
-                    "confirmScreen/{recruitmentId}",
-                    arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
-                ) {
-                    EstraderScreen.UserConfirmScreen(it.arguments!!.getLong("recruitmentId"), router)
                 }
                 composable("signin") {
                     NewSignInScreen(navigator = redirector, navigatorAndPopUp = redirectorAndPopUp)

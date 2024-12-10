@@ -1,5 +1,6 @@
 package kr.easw.bidzone.activity.user
 
+import android.app.Activity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -112,7 +113,7 @@ fun UserSelectScreenInternal(
                                     .onLeft {
                                         println("Failed, navigating to home")
                                         context.toastShort("서버 오류로 인해 계약에 실패하였습니다.")
-                                        navigator("home", true)
+                                        (context as? Activity)?.finish()
 
                                     }
                                     .onRight {

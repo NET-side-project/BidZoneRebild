@@ -158,7 +158,7 @@ fun NewMapScreen(redirector: (String) -> Unit, id: Long, model: EstraderViewMode
     when (displayMode.intValue) {
         1 -> {
             RequestItemRecruitmentConfirmOverlay(
-                visible = true, data = data!!, itemId = id, redirector = redirector
+                context = context, visible = true, data = data!!, itemId = id, redirector = redirector
             ) { displayMode.intValue = 0 }
         }
 

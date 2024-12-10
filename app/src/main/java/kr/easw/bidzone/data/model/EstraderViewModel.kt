@@ -36,15 +36,13 @@ class EstraderViewModel : ViewModel() {
 
     val recruitmentDataForContract = RecruitmentStorage()
 
-//    val contractData = ContractStorage()
+    val contractDataForContract = ContractStorage()
 
-//    val recruitmentData = RecruitmentStorage()
-
-    val dealerData = PersistentDataProvider.create<DealerData.RecruitmentData>()
-
-    val contractData = PersistentDataProvider.create<ContractStorage.ContractData>()
-
-    val recruitmentData = PersistentDataProvider.create<RecruitmentStorage.RecruitmentData>()
+//    val dealerData = PersistentDataProvider.create<DealerData.RecruitmentData>()
+//
+//    val contractData = PersistentDataProvider.create<ContractStorage.ContractData>()
+//
+//    val recruitmentData = PersistentDataProvider.create<RecruitmentStorage.RecruitmentData>()
 
     val sessionData = PersistentDataProvider.create<LoginState>()
 

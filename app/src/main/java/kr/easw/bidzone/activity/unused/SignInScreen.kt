@@ -226,9 +226,9 @@ private fun processLogin(
             context.toastShort("로그인에 실패하였습니다.")
         }.onRight { result ->
             runBlocking {
-                model.dealerData.erase(context)
-                model.recruitmentData.erase(context)
-                model.contractData.erase(context)
+                model.dealerDataForContract.eraseLastData(context)
+                model.recruitmentDataForContract.eraseLastData(context)
+                model.contractDataForContract.eraseLastData(context)
             }
             if (result.isRealtor) {
                 context.startActivity(Intent(context, RealtorMainPanelActivity::class.java))

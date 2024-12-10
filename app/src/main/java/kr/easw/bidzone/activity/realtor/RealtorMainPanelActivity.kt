@@ -64,6 +64,11 @@ class RealtorMainPanelActivity : AppCompatActivity(){
                             host.navigate(it)
                         }
                     }
+                    composable("realtorContractComplete") {
+                        EstraderScreen.RealtorSuccessScreen {
+                            host.navigate(it)
+                        }
+                    }
                     composable(
                         "realtorItemDetail/{itemId}/{recruitmentId}",
                         arguments = listOf(
