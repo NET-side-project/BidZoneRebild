@@ -1,4 +1,4 @@
-package kr.easw.bidzone.activity
+package kr.easw.bidzone.activity.unused
 
 import android.content.Context
 import androidx.compose.foundation.background
@@ -25,18 +25,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kr.easw.bidzone.activity.EstraderScreen
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
 import kr.easw.bidzone.util.HorizontalAlignedColumn
 import kr.easw.bidzone.util.VerticalSpacer
 import kr.easw.bidzone.util.WrappedText
 
-
+@Preview
 @Composable
-fun FindPWScreenInternal(navigator: (String) -> Unit, model: EstraderViewModel = viewModel()) {
+fun FindIDScreenInternal(    navigator: (String) -> Unit = {}
+                             , model: EstraderViewModel = viewModel()) {
     val context = LocalContext.current
     val isLoading = remember { mutableStateOf(false) }
     HorizontalAlignedColumn(
@@ -51,7 +54,7 @@ fun FindPWScreenInternal(navigator: (String) -> Unit, model: EstraderViewModel =
                 .padding(horizontal = 40.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            FindIDBox(context, navigator=navigator, isLoading, model)
+            FindIDBox(context, navigator = navigator, isLoading, model)
         }
     }
 }
@@ -59,7 +62,7 @@ fun FindPWScreenInternal(navigator: (String) -> Unit, model: EstraderViewModel =
 @Composable
 private fun FindIDBox(
     context: Context,
-    navigator: (String) -> Unit,
+    navigator: (String) -> Unit = {},
     loadingState: MutableState<Boolean>,
     model: EstraderViewModel
 ) {
@@ -68,17 +71,15 @@ private fun FindIDBox(
     val isLoading by loadingState
     WrappedText("회원가입시 입력한 정보를 적어주세요", 16.sp, weight = FontWeight.Bold, color = Color.Gray)
 
-    FindPWNameField(nameState, isLoading)
+    FindIDNameField(nameState, isLoading)
     VerticalSpacer(16.dp)
-    FindPWPhoneField(phoneState, isLoading)
+    FindIDPhoneField(phoneState, isLoading)
     VerticalSpacer(16.dp)
-    FindPWIDField(phoneState, isLoading)
-    VerticalSpacer(16.dp)
-    FindPWButton(context, model, navigator, loadingState, nameState, phoneState)
+    FindIDButton(context, model, navigator = navigator, loadingState, nameState, phoneState)
 }
 
 @Composable
-private fun FindPWNameField(nameState: MutableState<String>, isLoading: Boolean) {
+private fun FindIDNameField(nameState: MutableState<String>, isLoading: Boolean) {
     var name by nameState
     OutlinedTextField(
         value = name,
@@ -91,19 +92,7 @@ private fun FindPWNameField(nameState: MutableState<String>, isLoading: Boolean)
 }
 
 @Composable
-private fun FindPWPhoneField(phoneState: MutableState<String>, isLoading: Boolean) {
-    var phone by phoneState
-    OutlinedTextField(
-        value = phone,
-        onValueChange = { phone = it },
-        label = { Text("전화번호") },
-        singleLine = true,
-        enabled = !isLoading,
-        modifier = Modifier.fillMaxWidth()
-    )
-}
-@Composable
-private fun FindPWIDField(phoneState: MutableState<String>, isLoading: Boolean) {
+private fun FindIDPhoneField(phoneState: MutableState<String>, isLoading: Boolean) {
     var phone by phoneState
     OutlinedTextField(
         value = phone,
@@ -116,7 +105,7 @@ private fun FindPWIDField(phoneState: MutableState<String>, isLoading: Boolean) 
 }
 
 @Composable
-private fun FindPWButton(
+private fun FindIDButton(
     context: Context,
     model: EstraderViewModel,
     navigator: (String) -> Unit,
@@ -137,12 +126,12 @@ private fun FindPWButton(
     ) {
         Box(Modifier.fillMaxWidth()) {
             WrappedText(
-                Modifier.fillMaxWidth(), "비밀번호 찾기", 16.sp, Color.White, align = TextAlign.Center
+                Modifier.fillMaxWidth(), "아이디 찾기", 16.sp, Color.White, align = TextAlign.Center
             )
         }
     }
 }
 
 @Composable
-fun EstraderScreen.Companion.FindPWScreen(navigator: (String) -> Unit) =
-    FindPWScreenInternal(navigator=navigator)
+fun EstraderScreen.Companion.FindIDScreen(navigator: (String) -> Unit) =
+    FindIDScreenInternal(navigator = navigator)

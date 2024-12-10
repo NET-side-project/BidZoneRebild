@@ -1,4 +1,4 @@
-package kr.easw.bidzone.activity.user
+package kr.easw.bidzone.activity.unused
 
 import android.content.Context
 import android.widget.Toast

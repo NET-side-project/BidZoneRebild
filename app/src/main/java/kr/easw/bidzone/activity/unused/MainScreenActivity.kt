@@ -1,6 +1,5 @@
-package kr.easw.bidzone.activity
+package kr.easw.bidzone.activity.unused
 
-import SignUpScreen
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
@@ -12,7 +11,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.google.firebase.FirebaseApp
 import kotlinx.coroutines.delay
-import kr.easw.bidzone.activity.user.UserMainActivity
+import kr.easw.bidzone.activity.EstraderScreen
+import kr.easw.bidzone.activity.IntroScreen
+import kr.easw.bidzone.activity.TitleScreen
 import kr.easw.bidzone.data.model.EstraderViewModel
 
 

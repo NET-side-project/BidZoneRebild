@@ -51,7 +51,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".activity.MainScreenActivity"
+            android:name=".activity.unused.MainScreenActivity"
             android:exported="true"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar"
             android:windowSoftInputMode="adjustPan">
@@ -59,7 +59,7 @@
 
         <activity android:name=".activity.ErrorActivity" />
         <activity
-            android:name=".activity.user.UserMainActivity"
+            android:name=".activity.unused.UserMainActivity"
             android:exported="true"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar"
             android:windowSoftInputMode="adjustPan">

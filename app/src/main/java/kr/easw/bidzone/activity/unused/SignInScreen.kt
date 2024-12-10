@@ -1,4 +1,4 @@
-package kr.easw.bidzone.activity
+package kr.easw.bidzone.activity.unused
 
 import android.content.Context
 import android.content.Intent
@@ -46,9 +46,9 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.runBlocking
 import kr.easw.bidzone.R
+import kr.easw.bidzone.activity.EstraderScreen
 import kr.easw.bidzone.activity.animations.SpinningLoadingBar
 import kr.easw.bidzone.activity.realtor.RealtorMainPanelActivity
-import kr.easw.bidzone.activity.user.UserMainActivity
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
 import kr.easw.bidzone.util.HorizontalAlignedColumn
