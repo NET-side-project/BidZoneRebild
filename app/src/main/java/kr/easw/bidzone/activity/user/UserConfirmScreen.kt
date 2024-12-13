@@ -108,19 +108,19 @@ private fun UserConfirmScreenLayout(
 
             CenteredText(
                 "대리위임 신청이\n완료 되었습니다!",
-                32.sp, AppColors.WHITE, FontWeight.ExtraBold
+                32.sp, AppColors.MAIN_COLOR, FontWeight.ExtraBold
             )
             Spacer(modifier = Modifier.height(50.dp))
 
             CenteredText(
                 "등록하신 법원 경매 매수신청이\n대리인들에게 전달되었습니다.",
-                24.sp, AppColors.WHITE, FontWeight.ExtraBold
+                24.sp, AppColors.MAIN_COLOR, FontWeight.ExtraBold
             )
             Spacer(modifier = Modifier.height(20.dp))
 
             CenteredText(
                 "대리인의 수락을 받는 즉시\n알림을 드리겠습니다.",
-                24.sp, AppColors.WHITE, FontWeight.ExtraBold
+                24.sp, AppColors.MAIN_COLOR, FontWeight.ExtraBold
             )
         }
 

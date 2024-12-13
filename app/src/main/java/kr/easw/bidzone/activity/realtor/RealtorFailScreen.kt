@@ -1,5 +1,7 @@
 package kr.easw.bidzone.activity.realtor
 
+import android.app.Activity
+import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -12,6 +14,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -35,11 +38,12 @@ fun RealtorFailScreenInternal(
     navigator: (String) -> Unit = {},
     model: EstraderViewModel = viewModel()
 ) {
-    RealtorFailScreenLayout(navigator)
+    val context = LocalContext.current
+    RealtorFailScreenLayout(context, navigator)
 }
 
 @Composable
-private fun RealtorFailScreenLayout(navigator: (String) -> Unit) {
+private fun RealtorFailScreenLayout(context: Context, navigator: (String) -> Unit) {
     AlignedColumn(
         Modifier
             .fillMaxSize()
@@ -62,7 +66,7 @@ private fun RealtorFailScreenLayout(navigator: (String) -> Unit) {
 
         Button(modifier = Modifier.containerContents().padding(horizontal = 30.dp), colors = ButtonDefaults.buttonColors(
             AppColors.MAIN_COLOR_BUTTON
-        ), shape = RoundedCornerShape(10.dp), onClick = { navigator("realtorAwait") }) {
+        ), shape = RoundedCornerShape(10.dp), onClick = { (context as? Activity)?.finish() }) {
             WrappedText("돌아가기", 20.sp, AppColors.WHITE, weight = FontWeight.ExtraBold)
         }
     }
