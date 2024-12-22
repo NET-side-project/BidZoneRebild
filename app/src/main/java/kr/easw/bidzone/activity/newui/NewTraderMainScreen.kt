@@ -38,12 +38,14 @@ import androidx.compose.material.icons.filled.ArrowDropUp
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.rounded.BookmarkAdd
+import androidx.compose.material.icons.rounded.BookmarkAdded
+import androidx.compose.material.icons.rounded.Bookmarks
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -87,11 +89,11 @@ fun NewTraderMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewMo
                         Modifier.fillMaxWidth()
                     ) {
                         HelloUserComponent(redirector)
-                        VerticalSpacer(5.dp)
-                        WeeklyItemStats()
                         VerticalSpacer(20.dp)
                         TrendingScreen(context, model, redirector)
-                        VerticalSpacer(5.dp)
+                        VerticalSpacer(20.dp)
+                        BiddingProcessLayout()
+                        VerticalSpacer(20.dp)
                         FrequencyAskComponent()
                     }
                 }
@@ -193,10 +195,121 @@ fun NewTraderMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewMo
 }
 
 @Composable
-private fun WeeklyItemStats(model: EstraderViewModel = viewModel()) {
-    val weeklyIncrease by model.weeklyIncrease.collectAsState(initial = 0)
+private fun BiddingProcessLayout() {
+    Column(
+        Modifier
+            .padding(horizontal = 30.dp)
+    ) {
+        Row(
+            Modifier
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(
+                Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(AppColors.NAVER_BACKGROUND)
+                    .padding(10.dp)
+                    .weight(1f)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(10.dp)
+                ) {
+                    Icon(
+                        Icons.Rounded.BookmarkAdd,
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .size(32.dp),
+                        contentDescription = "계약 시작"
+                    )
 
-    val dummyData = 10
+                    VerticalSpacer(10.dp)
+
+                    Text(
+                        "계약 시작",
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Normal,
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.width(10.dp))
+
+            Row(
+                Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(AppColors.NAVER_BACKGROUND)
+                    .padding(10.dp)
+                    .weight(1f)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(10.dp)
+                ) {
+                    Icon(
+                        Icons.Rounded.Bookmarks,
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .size(32.dp),
+                        contentDescription = "계약 중"
+                    )
+
+                    VerticalSpacer(10.dp)
+
+                    Text(
+                        "계약 중",
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Normal,
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.width(10.dp))
+
+            Row(
+                Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(AppColors.NAVER_BACKGROUND)
+                    .padding(10.dp)
+                    .weight(1f)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(10.dp)
+                ) {
+                    Icon(
+                        Icons.Rounded.BookmarkAdded,
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .size(32.dp),
+                        contentDescription = "계약 완료"
+                    )
+
+                    VerticalSpacer(10.dp)
+
+                    Text(
+                        "계약 완료",
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Normal,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WeeklyItemStats() {
     Column(
         Modifier
             .padding(horizontal = 30.dp)
@@ -243,7 +356,7 @@ private fun WeeklyItemStats(model: EstraderViewModel = viewModel()) {
                     }
                     Row {
                         Text(
-                            text = "$weeklyIncrease",
+                            text = "0",
                             fontSize = 24.sp,
                             color = AppColors.Gray700,
                             fontWeight = FontWeight.Bold
@@ -265,7 +378,6 @@ private fun WeeklyItemStats(model: EstraderViewModel = viewModel()) {
                 Modifier
                     .clip(RoundedCornerShape(12.dp))
                     .background(AppColors.NAVER_BACKGROUND)
-
                     .border(0.dp, Color.White, RoundedCornerShape(12.dp))
                     .padding(10.dp)
                     .align(alignment = Alignment.CenterVertically)
@@ -299,7 +411,7 @@ private fun WeeklyItemStats(model: EstraderViewModel = viewModel()) {
                     }
                     Row {
                         Text(
-                            text = "$dummyData",
+                            text = "0",
                             fontSize = 24.sp,
                             color = AppColors.Gray700,
                             fontWeight = FontWeight.Bold
@@ -359,7 +471,6 @@ private fun HelloUserComponent(navigator: (String) -> Unit) {
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 30.dp)
-            .clip(RoundedCornerShape(20.dp))
     ) {
         VerticalSpacer(10.dp)
         Text(

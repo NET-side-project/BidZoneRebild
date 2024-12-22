@@ -42,6 +42,9 @@ import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.rounded.BookmarkAdd
+import androidx.compose.material.icons.rounded.BookmarkAdded
+import androidx.compose.material.icons.rounded.Bookmarks
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -50,7 +53,6 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
@@ -75,11 +77,9 @@ import kr.easw.bidzone.activity.newui.anchors.TopAnchor
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
 import kr.easw.bidzone.data.requests.EstateSummary
-import kr.easw.bidzone.data.requests.RecruitmentDetail
 import kr.easw.bidzone.util.HorizontalSpacer
 import kr.easw.bidzone.util.PRICE_FORMAT
 import kr.easw.bidzone.util.VerticalSpacer
-import java.util.Calendar
 
 @Composable
 @Preview
@@ -124,11 +124,11 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
                             VerticalSpacer(10.dp)
                         }
                         HelloUserComponent(redirector)
-                        VerticalSpacer(5.dp)
-                        WeeklyItemStats()
                         VerticalSpacer(20.dp)
                         TrendingScreen(model, redirector)
-                        VerticalSpacer(5.dp)
+                        VerticalSpacer(20.dp)
+                        BiddingProcessLayout()
+                        VerticalSpacer(20.dp)
                         FrequencyAskComponent()
                     }
                 }
@@ -229,34 +229,122 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
     }
 }
 
-fun calculateWeeklyIncrease(recruitmentDetails: List<RecruitmentDetail>): Int {
-    val calendar = Calendar.getInstance()
+@Composable
+private fun BiddingProcessLayout() {
+    Column(
+        Modifier
+            .padding(horizontal = 30.dp)
+    ) {
+        Row(
+            Modifier
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(
+                Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(AppColors.NAVER_BACKGROUND)
+                    .padding(10.dp)
+                    .weight(1f)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(10.dp)
+                ) {
+                    Icon(
+                        Icons.Rounded.BookmarkAdd,
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .size(32.dp),
+                        contentDescription = "계약 시작"
+                    )
 
-    val today = calendar.run {
-        get(Calendar.YEAR) * 10000 + (get(Calendar.MONTH) + 1) * 100 + get(Calendar.DATE)
+                    VerticalSpacer(10.dp)
+
+                    Text(
+                        "계약 시작",
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Normal,
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.width(10.dp))
+
+            Row(
+                Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(AppColors.NAVER_BACKGROUND)
+                    .padding(10.dp)
+                    .weight(1f)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(10.dp)
+                ) {
+                    Icon(
+                        Icons.Rounded.Bookmarks,
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .size(32.dp),
+                        contentDescription = "계약 중"
+                    )
+
+                    VerticalSpacer(10.dp)
+
+                    Text(
+                        "계약 중",
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Normal,
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.width(10.dp))
+
+            Row(
+                Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(AppColors.NAVER_BACKGROUND)
+                    .padding(10.dp)
+                    .weight(1f)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(10.dp)
+                ) {
+                    Icon(
+                        Icons.Rounded.BookmarkAdded,
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .size(32.dp),
+                        contentDescription = "계약 완료"
+                    )
+
+                    VerticalSpacer(10.dp)
+
+                    Text(
+                        "계약 완료",
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Normal,
+                    )
+                }
+            }
+        }
     }
-
-    calendar.add(Calendar.DATE, -7)
-    val oneWeekAgo = calendar.run {
-        get(Calendar.YEAR) * 10000 + (get(Calendar.MONTH) + 1) * 100 + get(Calendar.DATE)
-    }
-
-    val currentWeekCount = recruitmentDetails.filter {
-        it.recruitmentId >= today
-    }.size
-
-    val previousWeekCount = recruitmentDetails.filter {
-        it.recruitmentId in oneWeekAgo until today
-    }.size
-
-    return currentWeekCount - previousWeekCount
 }
 
 @Composable
-private fun WeeklyItemStats(model: EstraderViewModel = viewModel()) {
-    val weeklyIncrease by model.weeklyIncrease.collectAsState(initial = 0)
-
-    val dummyData = 10
+private fun WeeklyItemStats() {
     Column(
         Modifier
             .padding(horizontal = 30.dp)
@@ -303,7 +391,7 @@ private fun WeeklyItemStats(model: EstraderViewModel = viewModel()) {
                     }
                     Row {
                         Text(
-                            text = "$weeklyIncrease",
+                            text = "0",
                             fontSize = 24.sp,
                             color = AppColors.Gray700,
                             fontWeight = FontWeight.Bold
@@ -325,7 +413,6 @@ private fun WeeklyItemStats(model: EstraderViewModel = viewModel()) {
                 Modifier
                     .clip(RoundedCornerShape(12.dp))
                     .background(AppColors.NAVER_BACKGROUND)
-
                     .border(0.dp, Color.White, RoundedCornerShape(12.dp))
                     .padding(10.dp)
                     .align(alignment = Alignment.CenterVertically)
@@ -359,7 +446,7 @@ private fun WeeklyItemStats(model: EstraderViewModel = viewModel()) {
                     }
                     Row {
                         Text(
-                            text = "$dummyData",
+                            text = "0",
                             fontSize = 24.sp,
                             color = AppColors.Gray700,
                             fontWeight = FontWeight.Bold
@@ -417,56 +504,52 @@ private fun StatusComponent(color: Color, text: String, icon: @Composable () -> 
 private fun SearchScreen(navigator: (String) -> Unit) {
     var searchText by remember { mutableStateOf("") }
 
-    Column {
-        VerticalSpacer(20.dp)
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .border(
-                    width = 1.dp,
-                    color = AppColors.DEFAULT_COLOR,
-                    shape = RoundedCornerShape(10.dp)
-                )
-        ) {
-            TextField(
-                value = searchText,
-                onValueChange = { searchText = it },
-                colors = TextFieldDefaults.colors(
-                    unfocusedContainerColor = Color.White,
-                    focusedContainerColor = Color.White,
-                    disabledContainerColor = Color.White,
-                    unfocusedIndicatorColor = Color.Transparent,
-                    focusedIndicatorColor = Color.Transparent,
-                ),
-                shape = RoundedCornerShape(10.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp)
-                    .background(AppColors.WHITE),
-
-                singleLine = true,
-                placeholder = {
-                    Text(
-                        "검색어를 입력해주세요.",
-                        fontSize = 12.sp,
-                        lineHeight = 12.sp,
-                        color = Color.Gray
-                    )
-                },
-                textStyle = TextStyle.Default.copy(fontSize = 12.sp, lineHeight = 12.sp)
+    VerticalSpacer(20.dp)
+    Box(
+        Modifier
+            .clickable { navigator("ItemSearchScreen") }
+            .fillMaxWidth()
+            .border(
+                width = 1.dp,
+                color = AppColors.DEFAULT_COLOR,
+                shape = RoundedCornerShape(10.dp)
             )
-            IconButton(
-                onClick = {
-                    navigator("ItemSearchScreen")
-                },
-                modifier = Modifier
-                    .align(Alignment.CenterEnd)
-                    .background(AppColors.WHITE)
-            ) {
-                Icon(Icons.Default.Search, "Search", Modifier.background(AppColors.WHITE))
-            }
+    ) {
+        TextField(
+            enabled = false,
+            value = searchText,
+            onValueChange = { searchText = it },
+            colors = TextFieldDefaults.colors(
+                unfocusedContainerColor = Color.White,
+                focusedContainerColor = Color.White,
+                disabledContainerColor = Color.White,
+                unfocusedIndicatorColor = Color.Transparent,
+                focusedIndicatorColor = Color.Transparent,
+            ),
+            shape = RoundedCornerShape(10.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(50.dp)
+                .background(AppColors.WHITE),
+            singleLine = true,
+            placeholder = {
+                Text(
+                    "검색어를 입력해주세요.",
+                    fontSize = 12.sp,
+                    lineHeight = 12.sp,
+                    color = Color.Gray
+                )
+            },
+            textStyle = TextStyle.Default.copy(fontSize = 12.sp, lineHeight = 12.sp)
+        )
+        IconButton(
+            onClick = {},
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .background(AppColors.WHITE)
+        ) {
+            Icon(Icons.Default.Search, "Search", Modifier.background(AppColors.WHITE))
         }
-        VerticalSpacer(20.dp)
     }
 }
 
@@ -476,7 +559,6 @@ private fun HelloUserComponent(navigator: (String) -> Unit) {
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 30.dp)
-            .clip(RoundedCornerShape(20.dp))
     ) {
         VerticalSpacer(10.dp)
         Text(
@@ -522,12 +604,13 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
     }
 
     LaunchedEffect(key1 = Unit) {
-        state.backend.opened.requestItemData(context) {
+        state.backend.opened.requestItemData(context) { it ->
             it.onRight {
-                sampleItems = it.values.toList()
+                sampleItems = it.values.take(5).toList()
             }
         }
     }
+
     Column(
         Modifier
             .wrapContentHeight()
