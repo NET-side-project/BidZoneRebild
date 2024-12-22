@@ -28,6 +28,7 @@ retrofit = "2.9.0"
 navigationCompose = "2.7.7"
 ktor = "2.3.9"
 kotlinx-serialization-json = "1.6.2"
+sentry = "4.14.1"
 
 [libraries]
 # AndroidX Catalogs
@@ -76,4 +77,5 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
 jetbrainsKotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+sentryAndroid = { id = "io.sentry.android.gradle", version.ref = "sentry" }
 
