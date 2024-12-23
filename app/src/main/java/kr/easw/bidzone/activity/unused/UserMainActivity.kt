@@ -1,7 +1,6 @@
-package kr.easw.bidzone.activity.user
+package kr.easw.bidzone.activity.unused
 
 import ItemDetailScreen
-import SignUpScreen
 import WebViewScreen
 import android.app.Activity
 import android.os.Bundle
@@ -39,16 +38,21 @@ import androidx.navigation.navArgument
 import androidx.navigation.navDeepLink
 import kr.easw.bidzone.activity.ErrorScreen
 import kr.easw.bidzone.activity.EstraderScreen
-import kr.easw.bidzone.activity.FindIDScreen
-import kr.easw.bidzone.activity.FindPWScreen
-import kr.easw.bidzone.activity.SignInScreen
 import kr.easw.bidzone.activity.component.SimpleLoadingPanel
+import kr.easw.bidzone.activity.user.UserAwaitScreen
+import kr.easw.bidzone.activity.user.UserConfirmScreen
+import kr.easw.bidzone.activity.user.UserDelegateDoneScreen
+import kr.easw.bidzone.activity.user.UserDelegateFailedScreen
+import kr.easw.bidzone.activity.user.UserListScreen
+import kr.easw.bidzone.activity.user.UserPriceInputScreen
+import kr.easw.bidzone.activity.user.UserProfileChangeScreen
+import kr.easw.bidzone.activity.user.UserProfileScreen
+import kr.easw.bidzone.activity.user.UserSelectScreen
 import kr.easw.bidzone.activity.user.component.TitleFooterComponent
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.util.LoadingPanelToggle
 import kr.easw.bidzone.util.UserScreenNavigator
 import kr.easw.bidzone.util.toastShort
-
 
 class UserMainActivity : AppCompatActivity() {
 

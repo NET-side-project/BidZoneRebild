@@ -9,6 +9,7 @@ buildscript {
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsKotlinAndroid)
+    alias(libs.plugins.sentryAndroid)
     id "org.jetbrains.kotlin.plugin.serialization" version "1.9.22"
 }
 

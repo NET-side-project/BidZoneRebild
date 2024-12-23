@@ -85,14 +85,14 @@ private fun RealtorWaitScreenPlaceholder() {
     AlignedColumn(
         Modifier
             .fillMaxSize()
-            .background(AppColors.MAIN_COLOR)
+            .background(AppColors.WHITE)
     ) {
-        EstraderScreen.Animation.PingingLoadingIcon(Modifier.size(256.dp), Color.White, 10f)
+        EstraderScreen.Animation.PingingLoadingIcon(Modifier.size(256.dp), AppColors.MAIN_COLOR, 10f)
         Column(Modifier.padding(start = REGULAR_ELEMENT_PADDING)) {
             VerticalSpacer(REGULAR_ELEMENT_PADDING * 10)
-            WrappedText("대리위임\n대기 중 입니다.", 30.sp, AppColors.WHITE, FontWeight.ExtraBold)
+            WrappedText("대리위임\n대기 중 입니다.", 30.sp, AppColors.MAIN_COLOR, FontWeight.ExtraBold)
             VerticalSpacer(16.dp)
-            WrappedText("잠시만 기다려 주십시오", 15.sp, AppColors.WHITE, FontWeight.ExtraBold)
+            WrappedText("잠시만 기다려 주십시오", 15.sp, AppColors.MAIN_COLOR, FontWeight.ExtraBold)
         }
     }
 }
@@ -107,7 +107,7 @@ private fun RealtorWaitScreenWithContents(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppColors.MAIN_COLOR),
+            .background(AppColors.WHITE),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -119,14 +119,9 @@ private fun RealtorWaitScreenWithContents(
                     .padding(horizontal = 25.dp)
                     .fillMaxWidth()
                     .wrapContentHeight()
-                    .border(2.dp, Color.White)
+                    .border(2.dp, AppColors.BLACK)
                     .clickable {
-                        model.taskManager.runAtIo {
-                            model.dealerData.erase(context)
-                            model.taskManager.runAtUI {
-                                navigator("realtorItemDetail/${snapshot.itemId}/${snapshot.recruitmentId}")
-                            }
-                        }
+                        navigator("realtorItemDetail/${snapshot.itemId}/${snapshot.recruitmentId}")
                     },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -168,7 +163,7 @@ private fun RealtorWaitScreenWithContents(
             Text(
                 text = "대리위임\n신청이 왔습니다.",
                 fontSize = 30.sp,
-                color = AppColors.WHITE,
+                color = AppColors.MAIN_COLOR,
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -180,7 +175,7 @@ private fun RealtorWaitScreenWithContents(
             Text(
                 text = "상세내역을 확인 후\n수수료를 제안해주세요",
                 fontSize = 15.sp,
-                color = AppColors.WHITE,
+                color = AppColors.MAIN_COLOR,
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier
                     .fillMaxWidth()

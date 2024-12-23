@@ -1,5 +1,6 @@
 package kr.easw.bidzone.activity.user
 
+import android.app.Activity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -39,7 +40,6 @@ import kr.easw.bidzone.util.VerticalAlignedColumn
 import kr.easw.bidzone.util.WrappedText
 import kr.easw.bidzone.util.toastShort
 
-
 @Composable
 @Preview
 fun UserSelectScreenInternal(
@@ -56,28 +56,12 @@ fun UserSelectScreenInternal(
     }
     LaunchedEffect(Unit) {
         model.taskManager.runAtIo {
-            model.backend.shared.requestRecruitmentData(context, recruitmentId) {
+            model.backend.shared.requestRecruitmentData(context, recruitmentId) { it ->
                 it.onRight {
-                    model.taskManager.runAtIo {
-                        model.backend.opened.requestDataById(context, it.detail.itemId) { response ->
-                            response.onRight { data ->
-                                itemData = data
-                            }
-                        }
-                    }
-                }
-            }
-
-        }
-
-        model.taskManager.runAtIo {
-            model.backend.shared.requestRecruitmentData(context, recruitmentId) {
-                it.onRight {
-                    model.taskManager.runAtIo {
-                        model.backend.shared.requestRecruitmentData(context, recruitmentId) {
-                            it.onRight {
-                                items = it.detail
-                            }
+                    items = it.detail
+                    model.backend.opened.requestDataById(context, it.detail.itemId) { response ->
+                        response.onRight { data ->
+                            itemData = data
                         }
                     }
                 }
@@ -129,7 +113,7 @@ fun UserSelectScreenInternal(
                                     .onLeft {
                                         println("Failed, navigating to home")
                                         context.toastShort("서버 오류로 인해 계약에 실패하였습니다.")
-                                        navigator("home", true)
+                                        (context as? Activity)?.finish()
 
                                     }
                                     .onRight {

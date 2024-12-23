@@ -1,6 +1,5 @@
 package kr.easw.bidzone.activity.newui
 
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,6 +36,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import kr.easw.bidzone.R
+import kr.easw.bidzone.activity.newui.anchors.TopAnchor
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.ItemSearchData
 import kr.easw.bidzone.data.model.EstraderViewModel
@@ -54,14 +54,13 @@ fun ItemConfirmScreen(redirector: (String) -> Unit = {}, model: EstraderViewMode
         Modifier
             .background(AppColors.WHITE)
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
     ) {
         Column {
             TopAnchor(redirector, isMenuVisible, onMenuToggle = { isMenuVisible = !isMenuVisible })
             ItemBox(itemSearchData = itemSearchData, model = model)
-            Buttonn(redirector)
-
+            ItemConfirmButton(redirector)
         }
-
     }
 }
 
@@ -79,28 +78,22 @@ fun ItemBox(itemSearchData: ItemSearchData, model: EstraderViewModel) {
             modifier = Modifier
                 .padding(top = 16.dp)
                 .padding(horizontal = 16.dp)
-                .verticalScroll(rememberScrollState())
-
         ) {
             if (!itemSearchData.image.isNullOrEmpty()) {
                 val imageUrl = itemSearchData.image
-                imageUrl?.let {
-                    AsyncImage(
-                        model = ImageRequest.Builder(LocalContext.current).data(it).crossfade(true)
-                            .build(),
-                        placeholder = painterResource(R.drawable.ic_add), //로딩, 오류 이미지 추후 추가
-                        error = painterResource(R.drawable.ic_add),
-                        contentDescription = "Item Image",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(300.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                    )
-                }
+                AsyncImage(
+                    model = ImageRequest.Builder(LocalContext.current).data(imageUrl).crossfade(true)
+                        .build(),
+                    placeholder = painterResource(R.drawable.ic_add), //로딩, 오류 이미지 추후 추가
+                    error = painterResource(R.drawable.ic_add),
+                    contentDescription = "Item Image",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(300.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                )
             }
-
-
         }
         Text(
             text = "사건 번호: ${itemSearchData.caseNumber.ifEmpty { "없음" }}",
@@ -154,7 +147,7 @@ fun ItemBox(itemSearchData: ItemSearchData, model: EstraderViewModel) {
 
 }
 @Composable
-fun Buttonn(redirector: (String) -> Unit = {}) {
+fun ItemConfirmButton(redirector: (String) -> Unit = {}) {
     Row(
         modifier = Modifier
             .fillMaxWidth()

@@ -1,4 +1,4 @@
-package kr.easw.bidzone.activity.user
+package kr.easw.bidzone.activity.unused
 
 import android.widget.LinearLayout
 import android.widget.Toast
@@ -21,7 +21,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
-
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -44,13 +43,11 @@ import com.naver.maps.map.CameraUpdate
 import com.naver.maps.map.MapView
 import com.naver.maps.map.NaverMap
 import kr.easw.bidzone.activity.EstraderScreen
-import kr.easw.bidzone.util.UserScreenNavigator
-
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 @Preview
-fun UserMapScreenInternal(navigator: UserScreenNavigator = { _, _ -> }) {
+fun MapScreenInternal() {
     val context = LocalContext.current
     val coffeeDrinks = arrayOf("전체", "아파트")
     var expanded by remember { mutableStateOf(false) }
@@ -66,6 +63,7 @@ fun UserMapScreenInternal(navigator: UserScreenNavigator = { _, _ -> }) {
                         it.uiSettings.isLocationButtonEnabled = true
                     }
                 }
+                LinearLayout(context)
             }, modifier = Modifier
                 .fillMaxSize()
         )
@@ -153,7 +151,5 @@ fun UserMapScreenInternal(navigator: UserScreenNavigator = { _, _ -> }) {
     }
 }
 
-
 @Composable
-fun EstraderScreen.Companion.UserMapScreen(navigator: UserScreenNavigator) =
-    UserMapScreenInternal(navigator)
+fun EstraderScreen.Companion.MapScreen() = MapScreenInternal()

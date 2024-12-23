@@ -112,7 +112,7 @@ fun WebViewExtractDataBackground(
                             Log.e("WebViewExtract", "Error parsing JSON", e)
                             onDataExtracted(emptyMap())
                         } finally {
-                            view?.destroy()
+                            view.destroy()
                         }
                     }
                 }

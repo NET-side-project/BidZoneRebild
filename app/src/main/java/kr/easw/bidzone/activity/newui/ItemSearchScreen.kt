@@ -37,10 +37,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.PopupProperties
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kr.easw.bidzone.activity.newui.anchors.TopAnchor
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.ItemSearchData
 import kr.easw.bidzone.data.model.EstraderViewModel
-
 
 @Composable
 @Preview
@@ -83,13 +83,12 @@ fun Sogae() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewModel()) {
+fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel) {
     var saYear by remember { mutableStateOf("") }
     var saSer by remember { mutableStateOf("") }
     var jiwonNm by remember { mutableStateOf("") }
     var webUrl by remember { mutableStateOf<String?>(null) }
     var expanded by remember { mutableStateOf(false) }
-    var extractedData by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     val courtNames = listOf(
         "서울중앙지방법원",
         "서울동부지방법원",
@@ -270,34 +269,26 @@ fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewMod
         WebViewExtractDataBackground(context = LocalContext.current,
             url = webUrl!!,
             onDataExtracted = { data ->
-                extractedData = data
-                Log.d("Extracted Data", extractedData.toString())
+                if (data.isNotEmpty()) {
+                    Log.d("서울서부지방법원", data.toString())
 
+                    val itemSearchData = ItemSearchData(
+                        caseNumber = data["caseNumber"] ?: "",
+                        caseHandler = data["caseHandler"] ?: "",
+                        auctionDate = data["auctionDate"] ?: "",
+                        minimumPrice = data["minimumPrice"] ?: "",
+                        appraisalValue = data["appraisalValue"] ?: "",
+                        propertyType = data["propertyType"] ?: "",
+                        propertyNote = data["propertyNote"] ?: "",
+                        image = data["image"] ?: ""
+                    )
+
+                    model.saveItemSearchData(itemSearchData)
+                    redirector("item_confirm")
+                }
             })
 
-        if (extractedData.isNotEmpty()) {
-
-            Log.d("서울서부지방법원", extractedData.toString())
-
-            Text("데이터를 불러오는..", modifier = Modifier.fillMaxSize())
-            val itemSearchData = ItemSearchData(
-                caseNumber = extractedData["caseNumber"] ?: "",
-                caseHandler = extractedData["caseHandler"] ?: "",
-                auctionDate = extractedData["auctionDate"] ?: "",
-                minimumPrice = extractedData["minimumPrice"] ?: "",
-                appraisalValue = extractedData["appraisalValue"] ?: "",
-                propertyType = extractedData["propertyType"] ?: "",
-                propertyNote = extractedData["propertyNote"] ?: "",
-                image = extractedData["image"] ?: ""
-            )
-
-            model.saveItemSearchData(itemSearchData)
-            redirector("item_confirm")
-
-
-        } else {
-            Text("데이터를 불러오는 중입니다...", modifier = Modifier.fillMaxSize())
-        }
+        Text("데이터를 불러오는 중입니다...", modifier = Modifier.fillMaxSize())
     }
 }
 

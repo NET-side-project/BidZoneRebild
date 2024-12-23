@@ -1,15 +1,20 @@
-package kr.easw.bidzone.activity
+package kr.easw.bidzone.activity.newui
 
 import android.content.Context
-import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -30,28 +36,38 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
-import kr.easw.bidzone.util.HorizontalAlignedColumn
 import kr.easw.bidzone.util.VerticalSpacer
 import kr.easw.bidzone.util.WrappedText
 
-
 @Composable
-fun FindPWScreenInternal(navigator: (String) -> Unit, model: EstraderViewModel = viewModel()) {
+fun NewFindPWScreen(navigator: (String) -> Unit, model: EstraderViewModel = viewModel()) {
     val context = LocalContext.current
     val isLoading = remember { mutableStateOf(false) }
-    HorizontalAlignedColumn(
+    Box(
         modifier = Modifier
-            .background(Color(255, 255, 255))
             .fillMaxSize()
+            .padding(20.dp)
     ) {
+        IconButton(
+            onClick = { navigator("back") },
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .size(50.dp)
+        ) {
+            Icon(
+                painter = rememberVectorPainter(image = Icons.AutoMirrored.Filled.ArrowBack),
+                contentDescription = ""
+            )
+        }
         VerticalSpacer(30.dp)
         Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 40.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .fillMaxSize()
+                .padding(horizontal = 20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
         ) {
-            FindIDBox(context, navigator=navigator, isLoading, model)
+            FindIDBox(context, navigator = navigator, isLoading, model)
         }
     }
 }
@@ -142,7 +158,3 @@ private fun FindPWButton(
         }
     }
 }
-
-@Composable
-fun EstraderScreen.Companion.FindPWScreen(navigator: (String) -> Unit) =
-    FindPWScreenInternal(navigator=navigator)

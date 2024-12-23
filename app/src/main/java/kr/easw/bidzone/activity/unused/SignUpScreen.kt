@@ -1,3 +1,6 @@
+package kr.easw.bidzone.activity.unused
+
+import PhoneNumberTransformation
 import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -16,7 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -40,7 +42,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
@@ -53,7 +54,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import kr.easw.bidzone.activity.EstraderScreen
 import kr.easw.bidzone.activity.realtor.RealtorMainPanelActivity
-import kr.easw.bidzone.activity.user.UserMainActivity
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
 import kr.easw.bidzone.data.requests.RegisterRequest
@@ -282,7 +282,7 @@ fun SignUpInternalPhase1(
                             isLoading = true
                             model.authenticator.register(
                                 context, RegisterRequest(
-                                    id, password, name, phoneNumber
+                                    id, password, name, phoneNumber, null, null, "USER", null
                                 )
                             ) {
                                 it.onLeft {

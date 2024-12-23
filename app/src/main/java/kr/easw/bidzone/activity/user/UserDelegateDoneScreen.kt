@@ -1,5 +1,7 @@
 package kr.easw.bidzone.activity.user
 
+import android.app.Activity
+import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -11,10 +13,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -33,41 +32,44 @@ import kr.easw.bidzone.util.VerticalSpacer
 import kr.easw.bidzone.util.WrappedText
 import kr.easw.bidzone.util.containerContents
 
-
 @Composable
 @Preview
 fun UserDelegateDoneScreenInternal(
     navigator: UserScreenNavigator = {_, _ ->},
     model: EstraderViewModel = viewModel()
 ) {
-    UserDelegateDoneScreenLayout(navigator)
+    val context = LocalContext.current
+    UserDelegateDoneScreenLayout(context, navigator)
 }
 
 @Composable
-private fun UserDelegateDoneScreenLayout( navigator: UserScreenNavigator = {_, _ ->}) {
+private fun UserDelegateDoneScreenLayout(
+    context: Context,
+    navigator: UserScreenNavigator = {_, _ ->}
+) {
     AlignedColumn(
         Modifier
             .fillMaxSize()
-            .background(AppColors.MAIN_COLOR)
+            .background(AppColors.WHITE)
     ) {
         VerticalSpacer(100.dp)
         Icon(
             imageVector = Icons.Outlined.CheckCircle,
             contentDescription = "label",
             modifier = Modifier.size(128.dp),
-            tint = AppColors.WHITE
+            tint = AppColors.MAIN_COLOR
         )
         VerticalSpacer(REGULAR_ELEMENT_PADDING * 10)
         FilledRow {
             HorizontalSpacer(REGULAR_ELEMENT_PADDING)
-            WrappedText("대리 위임이 \n완료 되었습니다!", 30.sp, AppColors.WHITE, FontWeight.ExtraBold)
+            WrappedText("대리 위임이 \n완료 되었습니다!", 30.sp, AppColors.MAIN_COLOR, FontWeight.ExtraBold)
         }
         VerticalSpacer(REGULAR_ELEMENT_PADDING * 2)
 
         Button(modifier = Modifier.containerContents().padding(horizontal = 30.dp), colors = ButtonDefaults.buttonColors(
             AppColors.MAIN_COLOR_BUTTON
-        ), shape = RoundedCornerShape(10.dp), onClick = { navigator("home", true) }) {
-            WrappedText("돌아가기", 20.sp, Color.White, weight = FontWeight.ExtraBold)
+        ), shape = RoundedCornerShape(10.dp), onClick = { (context as? Activity)?.finish() }) {
+            WrappedText("돌아가기", 20.sp, AppColors.WHITE, weight = FontWeight.ExtraBold)
         }
     }
 }

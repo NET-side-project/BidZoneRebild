@@ -1,5 +1,6 @@
 package kr.easw.bidzone.activity.user
 
+import android.app.Activity
 import android.content.Context
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -84,7 +85,7 @@ private fun onRequestRecruitment(
     model.backend.client.requestRecruitmentTo(context, itemId, pricing) { result ->
         result.onLeft {
             context.toastShort("입찰 신청에 실패했습니다.")
-            navigator("home", true)
+            (context as? Activity)?.finish()
         }.onRight { recruitmentId ->
             navigator("await/${recruitmentId}", false)
         }

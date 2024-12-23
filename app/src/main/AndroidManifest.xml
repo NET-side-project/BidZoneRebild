@@ -51,7 +51,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".activity.MainScreenActivity"
+            android:name=".activity.unused.MainScreenActivity"
             android:exported="true"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar"
             android:windowSoftInputMode="adjustPan">
@@ -59,7 +59,7 @@
 
         <activity android:name=".activity.ErrorActivity" />
         <activity
-            android:name=".activity.user.UserMainActivity"
+            android:name=".activity.unused.UserMainActivity"
             android:exported="true"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar"
             android:windowSoftInputMode="adjustPan">
@@ -74,6 +74,12 @@
                     android:scheme="estrader" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".activity.user.UserMainPanelActivity"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:windowSoftInputMode="adjustPan"/>
 
         <activity
             android:name=".activity.realtor.RealtorMainPanelActivity"
@@ -91,7 +97,6 @@
             </intent-filter>
         </activity>
 
-
         <meta-data
             android:name="com.naver.maps.map.CLIENT_ID"
             android:value="7inutxmd3x" />
@@ -103,6 +108,19 @@
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
-        <!-- 기본 알림 아이콘 및 색상 설정 -->
+
+        <!-- Required: set your sentry.io project identifier (DSN) -->
+        <meta-data android:name="io.sentry.dsn" android:value="https://219910e30cce118bc9acf0fa9bef6636@o4508510163238912.ingest.us.sentry.io/4508510173659136" />
+
+        <!-- enable automatic breadcrumbs for user interactions (clicks, swipes, scrolls) -->
+        <meta-data android:name="io.sentry.traces.user-interaction.enable" android:value="true" />
+        <!-- enable screenshot for crashes -->
+        <meta-data android:name="io.sentry.attach-screenshot" android:value="true" />
+        <!-- enable view hierarchy for crashes -->
+        <meta-data android:name="io.sentry.attach-view-hierarchy" android:value="true" />
+
+        <!-- enable the performance API by setting a sample-rate, adjust in production env -->
+        <meta-data android:name="io.sentry.traces.sample-rate" android:value="1.0" />
+
     </application>
 </manifest>

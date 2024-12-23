@@ -1,5 +1,7 @@
 package kr.easw.bidzone.activity.user
 
+import android.app.Activity
+import android.content.Context
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -64,7 +66,7 @@ fun UserConfirmScreenScreenInternal(
             WrappedText("데이터 불러오는 중...", 20.sp, weight = FontWeight.Bold)
         }
     } else {
-        UserConfirmScreenLayout(navigator, snapshotRecruitment, snapshotItem)
+        UserConfirmScreenLayout(context, navigator, snapshotRecruitment, snapshotItem)
     }
     LaunchedEffect(Unit) {
         model.backend.shared.requestRecruitmentData(context, recruitmentId) {
@@ -87,6 +89,7 @@ fun UserConfirmScreenScreenInternal(
 
 @Composable
 private fun UserConfirmScreenLayout(
+    context: Context,
     navigator: UserScreenNavigator,
     items: RecruitmentDetail,
     itemData: EstateDetail
@@ -94,7 +97,7 @@ private fun UserConfirmScreenLayout(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppColors.MAIN_COLOR),
+            .background(AppColors.WHITE),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Column(
@@ -105,19 +108,19 @@ private fun UserConfirmScreenLayout(
 
             CenteredText(
                 "대리위임 신청이\n완료 되었습니다!",
-                32.sp, AppColors.WHITE, FontWeight.ExtraBold
+                32.sp, AppColors.MAIN_COLOR, FontWeight.ExtraBold
             )
             Spacer(modifier = Modifier.height(50.dp))
 
             CenteredText(
                 "등록하신 법원 경매 매수신청이\n대리인들에게 전달되었습니다.",
-                24.sp, AppColors.WHITE, FontWeight.ExtraBold
+                24.sp, AppColors.MAIN_COLOR, FontWeight.ExtraBold
             )
             Spacer(modifier = Modifier.height(20.dp))
 
             CenteredText(
                 "대리인의 수락을 받는 즉시\n알림을 드리겠습니다.",
-                24.sp, AppColors.WHITE, FontWeight.ExtraBold
+                24.sp, AppColors.MAIN_COLOR, FontWeight.ExtraBold
             )
         }
 
@@ -190,7 +193,7 @@ private fun UserConfirmScreenLayout(
                 .containerContents()
                 .padding(horizontal = 30.dp), colors = ButtonDefaults.buttonColors(
                 AppColors.MAIN_COLOR_BUTTON
-            ), shape = RoundedCornerShape(10.dp), onClick = { navigator("home", true) }) {
+            ), shape = RoundedCornerShape(10.dp), onClick = { (context as? Activity)?.finish() }) {
                 WrappedText("돌아가기", 20.sp, Color.White, weight = FontWeight.ExtraBold)
             }
         }

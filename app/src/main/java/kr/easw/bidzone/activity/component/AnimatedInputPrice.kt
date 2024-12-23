@@ -1,7 +1,6 @@
 package kr.easw.bidzone.activity.component
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -9,14 +8,14 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.with
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -29,14 +28,13 @@ import androidx.compose.ui.unit.sp
 import kr.easw.bidzone.util.REGULAR_ELEMENT_PADDING
 import java.text.DecimalFormat
 
-@OptIn(ExperimentalAnimationApi::class)
 @Composable
 fun AnimatedInputPrice(
     price: Long,
     modifier: Modifier = Modifier
 ) {
     val priceFormat = DecimalFormat("#,###원")
-    var oldPrice by remember { mutableStateOf(price) }
+    var oldPrice by remember { mutableLongStateOf(price) }
     SideEffect { oldPrice = price }
     val priceString = priceFormat.format(price)
     Row(
@@ -49,11 +47,13 @@ fun AnimatedInputPrice(
                     targetState = "$char$index",
                     transitionSpec = {
                         if (char.toString() != ",") {
-                            slideInVertically { -it } + fadeIn(tween(800)) with slideOutVertically { -it } + fadeOut(tween(800))
+                            (slideInVertically { -it } + fadeIn(tween(800))).togetherWith(
+                                slideOutVertically { -it } + fadeOut(tween(800)))
                         } else {
-                            slideInHorizontally { -it } + fadeIn(tween(800)) with slideOutHorizontally { -it } + fadeOut(tween(800))
+                            (slideInHorizontally { -it } + fadeIn(tween(800))).togetherWith(
+                                slideOutHorizontally { -it } + fadeOut(tween(800)))
                         }
-                    }
+                    }, label = ""
                 ) { state ->
                     Text(
                         text = state.first().toString(),

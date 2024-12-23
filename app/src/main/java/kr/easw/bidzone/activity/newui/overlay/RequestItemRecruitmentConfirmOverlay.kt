@@ -1,5 +1,7 @@
 package kr.easw.bidzone.activity.newui.overlay
 
+import android.content.Context
+import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -30,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kr.easw.bidzone.activity.user.UserMainPanelActivity
 import kr.easw.bidzone.data.requests.EstateDetail
 import kr.easw.bidzone.util.AlignedColumn
 import kr.easw.bidzone.util.VerticalSpacer
@@ -37,7 +40,7 @@ import kr.easw.bidzone.util.VerticalSpacer
 
 @Composable
 fun RequestItemRecruitmentConfirmOverlay(
-    visible: Boolean, itemId: Long, data: EstateDetail, redirector: (String) -> Unit, closeAction: () -> Unit
+    context: Context, visible: Boolean, itemId: Long, data: EstateDetail, redirector: (String) -> Unit, closeAction: () -> Unit
 ) {
     AnimatedVisibility(
         visible = visible,
@@ -77,7 +80,12 @@ fun RequestItemRecruitmentConfirmOverlay(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     TextButton(
-                        onClick = { redirector("suggestPrice/${itemId}") }, modifier = Modifier
+                        onClick = {
+                            val intent = Intent(context, UserMainPanelActivity::class.java)
+                            intent.putExtra("itemId", itemId)
+                            context.startActivity(intent)
+                        },
+                        modifier = Modifier
                             .clip(
                                 RoundedCornerShape(15.dp)
                             )
