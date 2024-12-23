@@ -91,12 +91,12 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
 //            Icon(
 //                Icons.Outlined.Warning,
 //                "Warning",
-//                tint = Color.White,
+//                tint = AppColors.WHITE,
 //                modifier = Modifier.size(16.dp)
 //            )
 //        },
 //        Triple(Color(119, 191, 146), "2명의 중개사가 당신의 매물에 관심을 보이고 있습니다.") {
-//            Icon(Icons.Outlined.Boy, "Warning", tint = Color.White, modifier = Modifier.size(16.dp))
+//            Icon(Icons.Outlined.Boy, "Warning", tint = AppColors.WHITE, modifier = Modifier.size(16.dp))
 //        },
     )
     var isMenuVisible by remember { mutableStateOf(false) }
@@ -149,7 +149,7 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
                     Modifier
                         .width(250.dp)
                         .fillMaxHeight()
-                        .background(Color.White)
+                        .background(AppColors.WHITE)
                         .padding(16.dp)
                         .noIndicationClickable { }
                 ) {
@@ -358,7 +358,7 @@ private fun WeeklyItemStats() {
                 Modifier
                     .clip(RoundedCornerShape(12.dp))
                     .background(AppColors.NAVER_BACKGROUND)
-                    .border(0.dp, Color.White, RoundedCornerShape(12.dp))
+                    .border(0.dp, AppColors.WHITE, RoundedCornerShape(12.dp))
                     .padding(10.dp)
                     .align(alignment = Alignment.CenterVertically)
                     .weight(1f)
@@ -413,7 +413,7 @@ private fun WeeklyItemStats() {
                 Modifier
                     .clip(RoundedCornerShape(12.dp))
                     .background(AppColors.NAVER_BACKGROUND)
-                    .border(0.dp, Color.White, RoundedCornerShape(12.dp))
+                    .border(0.dp, AppColors.WHITE, RoundedCornerShape(12.dp))
                     .padding(10.dp)
                     .align(alignment = Alignment.CenterVertically)
                     .weight(1f)
@@ -488,14 +488,14 @@ private fun StatusComponent(color: Color, text: String, icon: @Composable () -> 
             HorizontalSpacer(10.dp)
             icon()
             HorizontalSpacer(10.dp)
-            Text(text = text, fontSize = 11.sp, color = Color.White)
+            Text(text = text, fontSize = 11.sp, color = AppColors.WHITE)
         }
         IconButton(
             onClick = { /*TODO*/ }, modifier = Modifier
                 .align(Alignment.CenterEnd)
                 .size(16.dp)
         ) {
-            Icon(Icons.Default.Clear, "Clear", tint = Color.White)
+            Icon(Icons.Default.Clear, "Clear", tint = AppColors.WHITE)
         }
     }
 }
@@ -520,11 +520,11 @@ private fun SearchScreen(navigator: (String) -> Unit) {
             value = searchText,
             onValueChange = { searchText = it },
             colors = TextFieldDefaults.colors(
-                unfocusedContainerColor = Color.White,
-                focusedContainerColor = Color.White,
-                disabledContainerColor = Color.White,
-                unfocusedIndicatorColor = Color.Transparent,
-                focusedIndicatorColor = Color.Transparent,
+                unfocusedContainerColor = AppColors.WHITE,
+                focusedContainerColor = AppColors.WHITE,
+                disabledContainerColor = AppColors.WHITE,
+                unfocusedIndicatorColor = AppColors.Transparent,
+                focusedIndicatorColor = AppColors.Transparent,
             ),
             shape = RoundedCornerShape(10.dp),
             modifier = Modifier
@@ -537,7 +537,7 @@ private fun SearchScreen(navigator: (String) -> Unit) {
                     "검색어를 입력해주세요.",
                     fontSize = 12.sp,
                     lineHeight = 12.sp,
-                    color = Color.Gray
+                    color = AppColors.Gray500
                 )
             },
             textStyle = TextStyle.Default.copy(fontSize = 12.sp, lineHeight = 12.sp)
@@ -564,7 +564,7 @@ private fun HelloUserComponent(navigator: (String) -> Unit) {
         Text(
             "부동산 경매의 든든한 파트너, 지금 만나보세요.",
             fontSize = 18.sp,
-            color = Color.Black,
+            color = AppColors.BLACK,
             fontWeight = FontWeight.ExtraBold
         )
         SearchScreen(navigator = navigator)
@@ -621,7 +621,7 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
             sampleItems.size
         }
         Text(
-            "요즘 뜨는 매물", fontSize = 18.sp, color = Color.Black, fontWeight = FontWeight.ExtraBold
+            "요즘 뜨는 매물", fontSize = 18.sp, color = AppColors.BLACK, fontWeight = FontWeight.ExtraBold
         )
         VerticalSpacer(15.dp)
         HorizontalPager(
@@ -654,7 +654,7 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
                     modifier = Modifier
                         .fillMaxSize()
                         .clip(RoundedCornerShape(10.dp))
-                        .border(1.dp, Color.LightGray),
+                        .border(1.dp, AppColors.Gray300),
                     contentScale = ContentScale.FillBounds
                 )
                 Icon(
@@ -665,25 +665,25 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
                         .size(32.dp)
                         .align(Alignment.TopEnd)
                         .clickable { onIconClick() },
-                    tint = if (isFavorited) Color.Red else Color.Gray
+                    tint = if (isFavorited) AppColors.ArrowRed else AppColors.Gray500
                 )
                 Column(
                     Modifier
                         .padding(start = 10.dp, bottom = 10.dp)
-                        .background(Color.Black)
-                        .border(1.dp, Color.White)
+                        .background(AppColors.BLACK)
+                        .border(1.dp, AppColors.WHITE)
                         .padding(5.dp)
                         .align(Alignment.BottomStart)
                 ) {
                     Text(
                         text = item.address,
-                        color = Color.White,
+                        color = AppColors.WHITE,
                         fontSize = 10.sp,
                         lineHeight = 10.sp
                     )
                     Text(
                         text = PRICE_FORMAT.format(item.appraisalValue),
-                        color = Color.LightGray,
+                        color = AppColors.Gray300,
                         fontSize = 8.sp,
                         lineHeight = 8.sp
                     )
@@ -699,7 +699,7 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
             horizontalArrangement = Arrangement.Center
         ) {
             repeat(pagerState.pageCount) { iteration ->
-                val color = if (pagerState.currentPage == iteration) Color.Gray else Color.LightGray
+                val color = if (pagerState.currentPage == iteration) AppColors.Gray500 else AppColors.Gray300
                 HorizontalSpacer(5.dp)
                 Box(
                     modifier = Modifier
@@ -721,7 +721,7 @@ private fun FrequencyAskComponent() {
             .padding(horizontal = 30.dp)
     ) {
         Text(
-            "많이 물어보는 질문", fontSize = 18.sp, color = Color.Black, fontWeight = FontWeight.ExtraBold
+            "많이 물어보는 질문", fontSize = 18.sp, color = AppColors.BLACK, fontWeight = FontWeight.ExtraBold
         )
         VerticalSpacer(15.dp)
         QnAComponent(
@@ -760,7 +760,7 @@ private fun FrequencyAskComponent() {
 private fun QnAComponent(title: String, description: String) {
     var display by remember { mutableStateOf(false) }
 
-    HorizontalDivider(color = Color.LightGray)
+    HorizontalDivider(color = AppColors.Gray300)
     VerticalSpacer(10.dp)
     Box(
         Modifier
@@ -769,7 +769,7 @@ private fun QnAComponent(title: String, description: String) {
                 MutableInteractionSource()
             }, null) { display = !display }) {
         Text(
-            text = title, fontSize = 12.sp, color = Color.Black, fontWeight = FontWeight.Bold
+            text = title, fontSize = 12.sp, color = AppColors.BLACK, fontWeight = FontWeight.Bold
         )
         IconButton(
             onClick = { }, modifier = Modifier
@@ -786,7 +786,7 @@ private fun QnAComponent(title: String, description: String) {
         Text(
             text = description.trimIndent(),
             fontSize = 10.sp,
-            color = Color.DarkGray,
+            color = AppColors.Gray700,
             modifier = Modifier.padding(start = 20.dp)
         )
     }

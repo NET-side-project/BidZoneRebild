@@ -82,7 +82,7 @@ private fun FindIDBox(
     val nameState = remember { mutableStateOf("") }
     val phoneState = remember { mutableStateOf("") }
     val isLoading by loadingState
-    WrappedText("회원가입시 입력한 정보를 적어주세요", 16.sp, weight = FontWeight.Bold, color = Color.Gray)
+    WrappedText("회원가입시 입력한 정보를 적어주세요", 16.sp, weight = FontWeight.Bold, color = AppColors.Gray500)
 
     FindIDNameField(nameState, isLoading)
     VerticalSpacer(16.dp)
@@ -139,7 +139,7 @@ private fun FindIDButton(
     ) {
         Box(Modifier.fillMaxWidth()) {
             WrappedText(
-                Modifier.fillMaxWidth(), "아이디 찾기", 16.sp, Color.White, align = TextAlign.Center
+                Modifier.fillMaxWidth(), "아이디 찾기", 16.sp, AppColors.WHITE, align = TextAlign.Center
             )
         }
     }

@@ -26,7 +26,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -82,7 +81,7 @@ private fun FindIDBox(
     val nameState = remember { mutableStateOf("") }
     val phoneState = remember { mutableStateOf("") }
     val isLoading by loadingState
-    WrappedText("회원가입시 입력한 정보를 적어주세요", 16.sp, weight = FontWeight.Bold, color = Color.Gray)
+    WrappedText("회원가입시 입력한 정보를 적어주세요", 16.sp, weight = FontWeight.Bold, color = AppColors.Gray500)
 
     FindPWNameField(nameState, isLoading)
     VerticalSpacer(16.dp)
@@ -153,7 +152,7 @@ private fun FindPWButton(
     ) {
         Box(Modifier.fillMaxWidth()) {
             WrappedText(
-                Modifier.fillMaxWidth(), "비밀번호 찾기", 16.sp, Color.White, align = TextAlign.Center
+                Modifier.fillMaxWidth(), "비밀번호 찾기", 16.sp, AppColors.WHITE, align = TextAlign.Center
             )
         }
     }
