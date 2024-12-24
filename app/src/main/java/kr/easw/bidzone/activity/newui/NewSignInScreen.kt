@@ -30,7 +30,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -40,6 +39,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kr.easw.bidzone.R
+import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.enumeration.NetworkCommunicationState
 import kr.easw.bidzone.data.model.EstraderViewModel
 import kr.easw.bidzone.util.AlignedColumn
@@ -109,8 +109,8 @@ fun NewSignInScreen(
                         }
                         loading.value = false
                     }
-                }, Modifier.fillMaxWidth().padding(horizontal = 30.dp).background(Color.Blue.copy(0.8f)), shape = RoundedCornerShape(5.dp)) {
-                    Text("로그인", color = Color.White)
+                }, Modifier.fillMaxWidth().padding(horizontal = 30.dp).background(AppColors.MAIN_COLOR.copy(0.8f)), shape = RoundedCornerShape(5.dp)) {
+                    Text("로그인", color = AppColors.WHITE)
                 }
             }
         }
@@ -162,13 +162,13 @@ private fun SignInToolBar(navigator: (String) -> Unit, loadingState: State<Boole
             .padding(top = 16.dp),
         horizontalArrangement = Arrangement.SpaceEvenly
     ) {
-        Text(text = "회원가입", color = Color.Black, modifier = Modifier.clickable {
+        Text(text = "회원가입", color = AppColors.BLACK, modifier = Modifier.clickable {
             if (!isLoading) navigator("member_type")
         })
-        Text(text = "아이디 찾기", color = Color.Black, modifier = Modifier.clickable {
+        Text(text = "아이디 찾기", color = AppColors.BLACK, modifier = Modifier.clickable {
             if (!isLoading) navigator("findId")
         })
-        Text(text = "비밀번호 찾기", color = Color.Black, modifier = Modifier.clickable {
+        Text(text = "비밀번호 찾기", color = AppColors.BLACK, modifier = Modifier.clickable {
             if (!isLoading) navigator("findpw")
         })
     }

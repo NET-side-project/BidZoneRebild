@@ -22,7 +22,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -76,7 +75,7 @@ private fun GoToButton(
     model: EstraderViewModel
 ) {
     val isLoading by loadingState
-    WrappedText("가입할 회원 가입 유형을 선택해주세요.", 16.sp, weight = FontWeight.Bold, color = Color.Gray)
+    WrappedText("가입할 회원 가입 유형을 선택해주세요.", 16.sp, weight = FontWeight.Bold, color = AppColors.Gray500)
     VerticalSpacer(16.dp)
     UserButton(navigator, isLoading)
     VerticalSpacer(16.dp)
@@ -102,7 +101,7 @@ fun TraderButton(
     ) {
         Box(Modifier.fillMaxWidth()) {
             WrappedText(
-                Modifier.fillMaxWidth(), "대리인 회원 가입", 16.sp, Color.White, align = TextAlign.Center
+                Modifier.fillMaxWidth(), "대리인 회원 가입", 16.sp, AppColors.WHITE, align = TextAlign.Center
             )
         }
     }
@@ -126,7 +125,7 @@ fun UserButton(
     ) {
         Box(Modifier.fillMaxWidth()) {
             WrappedText(
-                Modifier.fillMaxWidth(), "사용자 회원 가입", 16.sp, Color.White, align = TextAlign.Center
+                Modifier.fillMaxWidth(), "사용자 회원 가입", 16.sp, AppColors.WHITE, align = TextAlign.Center
             )
         }
     }
