@@ -86,6 +86,7 @@ import kr.easw.bidzone.util.HorizontalSpacer
 import kr.easw.bidzone.util.PRICE_FORMAT
 import kr.easw.bidzone.util.VerticalSpacer
 import kr.easw.bidzone.R
+import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.requests.EstateDetail
 
 import kotlin.math.ceil
@@ -191,13 +192,13 @@ private fun BoxScope.MapTopAnchor(redirector: (String) -> Unit) {
             modifier = Modifier
                 .clip(RoundedCornerShape(5.dp))
                 .size(50.dp)
-                .background(Color.White)
-                .border(1.dp, Color.LightGray, RoundedCornerShape(5.dp))
+                .background(AppColors.WHITE)
+                .border(1.dp, AppColors.Gray300, RoundedCornerShape(5.dp))
         ) {
             Icon(
                 painter = rememberVectorPainter(image = Icons.Default.ArrowBackIosNew),
                 contentDescription = "",
-                tint = Color.Black
+                tint = AppColors.BLACK
             )
         }
         HorizontalSpacer(10.dp)
@@ -227,10 +228,10 @@ private fun BoxScope.ItemDrawer(
                 .clip(RoundedCornerShape(topStart = 45.dp, topEnd = 45.dp))
                 .align(Alignment.BottomCenter)
                 .border(
-                    1.dp, Color.LightGray, RoundedCornerShape(topStart = 45.dp, topEnd = 45.dp)
+                    1.dp, AppColors.Gray300, RoundedCornerShape(topStart = 45.dp, topEnd = 45.dp)
                 )
                 .shadow(20.dp, shape = RoundedCornerShape(topStart = 45.dp, topEnd = 45.dp))
-                .background(Color.White)
+                .background(AppColors.WHITE)
                 .padding(top = 15.dp)
                 .clickable(remember { MutableInteractionSource() }, null) {},
             state = scrollState,
@@ -271,7 +272,7 @@ private fun MapItemInfoDrawer(
     Column(
         horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier
             .background(
-                Color.White
+                AppColors.WHITE
             )
             .padding(horizontal = 40.dp)
     ) {
@@ -284,7 +285,7 @@ private fun MapItemInfoDrawer(
             Modifier.fillMaxWidth()
         ) {
             Text(text = "44km")
-            Text(text = " | 아파트", color = Color.Gray)
+            Text(text = " | 아파트", color =AppColors.Gray500)
         }
         VerticalSpacer(20.dp)
         HorizontalDivider()
@@ -293,13 +294,13 @@ private fun MapItemInfoDrawer(
             Icon(
                 painter = rememberVectorPainter(image = Icons.Outlined.AlignVerticalCenter),
                 contentDescription = "",
-                tint = Color.LightGray
+                tint = AppColors.Gray300
             )
             HorizontalSpacer(10.dp)
             Column {
                 Text(text = "감정가", fontWeight = FontWeight.Bold)
                 Text(text = PRICE_FORMAT.format(data.summary.appraisalValue))
-                Text(text = convertNumberToKorean(data.summary.appraisalValue), color = Color.Gray)
+                Text(text = convertNumberToKorean(data.summary.appraisalValue), color =AppColors.Gray500)
             }
         }
         VerticalSpacer(20.dp)
@@ -307,7 +308,7 @@ private fun MapItemInfoDrawer(
             Icon(
                 painter = rememberVectorPainter(image = Icons.Outlined.LocationOn),
                 contentDescription = "",
-                tint = Color.LightGray
+                tint = AppColors.Gray300
             )
             HorizontalSpacer(10.dp)
             Column {
@@ -320,7 +321,7 @@ private fun MapItemInfoDrawer(
             Icon(
                 painter = rememberVectorPainter(image = Icons.Outlined.CurtainsClosed),
                 contentDescription = "",
-                tint = Color.LightGray
+                tint = AppColors.Gray300
             )
             HorizontalSpacer(10.dp)
             Column {
@@ -336,7 +337,7 @@ private fun MapItemInfoDrawer(
             Icon(
                 painter = rememberVectorPainter(image = Icons.Outlined.Compare),
                 contentDescription = "",
-                tint = Color.LightGray
+                tint = AppColors.Gray300
             )
             HorizontalSpacer(10.dp)
             Text(text = "매물 사진", fontWeight = FontWeight.Bold)
@@ -356,7 +357,7 @@ private fun MapItemInfoDrawer(
                             .size(100.dp)
                             .padding(10.dp)
                             .clip(RoundedCornerShape(5.dp))
-                            .border(1.dp, Color.Gray),
+                            .border(1.dp,AppColors.Gray500),
                     ) {
                         Image(
                             painter = rememberAsyncImagePainter(
@@ -365,7 +366,7 @@ private fun MapItemInfoDrawer(
                                 error = painterResource(id = R.drawable.background_temp)
                             ),
                             contentDescription = "Image",
-                            modifier = Modifier.border(1.dp, Color.LightGray),
+                            modifier = Modifier.border(1.dp, AppColors.Gray300),
                             contentScale = ContentScale.FillBounds
                         )
                     }
@@ -388,25 +389,25 @@ private fun SearchScreen() {
                 value = searchText,
                 onValueChange = { searchText = it },
                 colors = TextFieldDefaults.colors(
-                    unfocusedContainerColor = Color.White,
-                    focusedContainerColor = Color.White,
-                    disabledContainerColor = Color.White,
-                    unfocusedIndicatorColor = Color.Transparent,
-                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedContainerColor = AppColors.WHITE,
+                    focusedContainerColor = AppColors.WHITE,
+                    disabledContainerColor = AppColors.WHITE,
+                    unfocusedIndicatorColor = AppColors.Transparent,
+                    focusedIndicatorColor = AppColors.Transparent,
                 ),
                 shape = RoundedCornerShape(10.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp)
                     .padding(end = 60.dp)
-                    .border(1.dp, Color.LightGray),
+                    .border(1.dp, AppColors.Gray300),
                 singleLine = true,
                 placeholder = {
                     Text(
                         "경기도 성남시 분당구 미지로 113-4",
                         fontSize = 12.sp,
                         lineHeight = 12.sp,
-                        color = Color.Gray
+                        color =AppColors.Gray500
                     )
                 },
 
@@ -423,7 +424,7 @@ private fun SearchScreen() {
                     .size(50.dp)
                     .background(Color(36, 36, 36))
             ) {
-                Icon(Icons.Default.ArrowForward, "Cart", tint = Color.White)
+                Icon(Icons.Default.ArrowForward, "Cart", tint = AppColors.WHITE)
             }
 
         }
@@ -480,13 +481,13 @@ private fun ItemInfoTitle(
                     .clip(CircleShape)
                     .background(Color(66, 76, 255))
                     .border(
-                        1.dp, Color.Blue, CircleShape
+                        1.dp, AppColors.MAIN_COLOR, CircleShape
                     )
             ) {
                 Icon(
                     painter = rememberVectorPainter(image = Icons.Outlined.ShoppingCart),
                     contentDescription = "",
-                    tint = Color.White,
+                    tint = AppColors.WHITE,
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -498,9 +499,9 @@ private fun ItemInfoTitle(
                 modifier = Modifier
                     .size(40.dp)
                     .clip(CircleShape)
-                    .background(Color.White)
+                    .background(AppColors.WHITE)
                     .border(
-                        1.dp, Color.LightGray, CircleShape
+                        1.dp, AppColors.Gray300, CircleShape
                     )
             ) {
                 Icon(

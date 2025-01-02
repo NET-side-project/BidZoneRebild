@@ -19,5 +19,8 @@ object AppColors {
     val NAVER_BACKGROUND = Color(0xFFF4F6F8)
     val ArrowRed = Color(0xFFEE3A3A)
     val Gray700 = Color(0xFF6E6E6E)
+    val Gray500 = Color(0xFFE0E0E0)
+    val Gray300 = Color(0xFFE0E0E0)
+    val Transparent = Color(0x00000000)
     val ArrowBlue = Color(0xFF3E8CE8)
 }

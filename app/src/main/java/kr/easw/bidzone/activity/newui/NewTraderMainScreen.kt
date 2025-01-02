@@ -53,7 +53,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -114,7 +113,7 @@ fun NewTraderMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewMo
                     Modifier
                         .width(250.dp)
                         .fillMaxHeight()
-                        .background(Color.White)
+                        .background(AppColors.WHITE)
                         .padding(16.dp)
                         .noIndicationClickable { }
                 ) {
@@ -179,13 +178,13 @@ fun NewTraderMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewMo
                         Icon(
                             imageVector = Icons.AutoMirrored.Outlined.Logout,
                             contentDescription = "Logout Icon",
-                            tint = Color(255, 70, 0),
+                            tint = AppColors.ArrowRed,
                             modifier = Modifier.padding(end = 8.dp)
                         )
                         Text(
                             "로그아웃",
                             fontSize = 16.sp,
-                            color = Color(255, 70, 0)
+                            color = AppColors.ArrowRed
                         )
                     }
                 }
@@ -323,7 +322,7 @@ private fun WeeklyItemStats() {
                 Modifier
                     .clip(RoundedCornerShape(12.dp))
                     .background(AppColors.NAVER_BACKGROUND)
-                    .border(0.dp, Color.White, RoundedCornerShape(12.dp))
+                    .border(0.dp, AppColors.WHITE, RoundedCornerShape(12.dp))
                     .padding(10.dp)
                     .align(alignment = Alignment.CenterVertically)
                     .weight(1f)
@@ -378,7 +377,7 @@ private fun WeeklyItemStats() {
                 Modifier
                     .clip(RoundedCornerShape(12.dp))
                     .background(AppColors.NAVER_BACKGROUND)
-                    .border(0.dp, Color.White, RoundedCornerShape(12.dp))
+                    .border(0.dp, AppColors.WHITE, RoundedCornerShape(12.dp))
                     .padding(10.dp)
                     .align(alignment = Alignment.CenterVertically)
                     .weight(1f)
@@ -476,7 +475,7 @@ private fun HelloUserComponent(navigator: (String) -> Unit) {
         Text(
             "부동산 경매의 든든한 파트너, 지금 만나보세요.",
             fontSize = 18.sp,
-            color = Color.Black,
+            color = AppColors.BLACK,
             fontWeight = FontWeight.ExtraBold
         )
         SearchScreen(navigator = navigator)
@@ -506,7 +505,7 @@ private fun TrendingScreen(context: Context,  state: EstraderViewModel, navigato
             Text(
                 "대리 위임 신청하기",
                 fontSize = 18.sp,
-                color = Color.Black,
+                color = AppColors.BLACK,
                 fontWeight = FontWeight.ExtraBold
             )
         }
@@ -522,7 +521,7 @@ private fun FrequencyAskComponent() {
             .padding(horizontal = 30.dp)
     ) {
         Text(
-            "많이 물어보는 질문", fontSize = 18.sp, color = Color.Black, fontWeight = FontWeight.ExtraBold
+            "많이 물어보는 질문", fontSize = 18.sp, color = AppColors.BLACK, fontWeight = FontWeight.ExtraBold
         )
         VerticalSpacer(15.dp)
         QnAComponent(
@@ -561,7 +560,7 @@ private fun FrequencyAskComponent() {
 private fun QnAComponent(title: String, description: String) {
     var display by remember { mutableStateOf(false) }
 
-    HorizontalDivider(color = Color.LightGray)
+    HorizontalDivider(color = AppColors.Gray300)
     VerticalSpacer(10.dp)
     Box(
         Modifier
@@ -570,7 +569,7 @@ private fun QnAComponent(title: String, description: String) {
                 MutableInteractionSource()
             }, null) { display = !display }) {
         Text(
-            text = title, fontSize = 12.sp, color = Color.Black, fontWeight = FontWeight.Bold
+            text = title, fontSize = 12.sp, color = AppColors.BLACK, fontWeight = FontWeight.Bold
         )
         IconButton(
             onClick = { }, modifier = Modifier
@@ -587,7 +586,7 @@ private fun QnAComponent(title: String, description: String) {
         Text(
             text = description.trimIndent(),
             fontSize = 10.sp,
-            color = Color.DarkGray,
+            color = AppColors.Gray700,
             modifier = Modifier.padding(start = 20.dp)
         )
     }

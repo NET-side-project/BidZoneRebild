@@ -270,7 +270,7 @@ fun NewTraderSignUpScreen(
                     Text(
                         text = "비밀번호는 영어, 숫자, 특수문자를\n 이용해 8~16글자 이내로 설정해주세요.",
                         fontSize = 12.sp,
-                        color = Color.Gray,
+                        color = AppColors.Gray500,
                         modifier = Modifier.padding(start = 16.dp, top = 4.dp)
                     )
                     OutlinedTextField(
@@ -298,7 +298,7 @@ fun NewTraderSignUpScreen(
             ) {
                 Column(modifier = Modifier.wrapContentSize()) {
                     for (violation in violations) {
-                        Text(text = violation, color = Color.Red, fontSize = 12.sp)
+                        Text(text = violation, color = AppColors.ArrowRed, fontSize = 12.sp)
                     }
                 }
             }
