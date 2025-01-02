@@ -10,14 +10,14 @@ import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
-import androidx.navigation.NavDeepLinkBuilder
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
+import io.sentry.Sentry
 import kotlinx.coroutines.runBlocking
+import kr.easw.bidzone.R
 import kr.easw.bidzone.data.ContractStorage
 import kr.easw.bidzone.data.DealerData
 import kr.easw.bidzone.data.RecruitmentStorage
-import kr.easw.bidzone.R
 
 
 class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
@@ -66,6 +66,7 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
         runCatching {
             handleMessage(message)
         }.onFailure {
+            Sentry.captureException(it)
             it.printStackTrace()
         }
     }

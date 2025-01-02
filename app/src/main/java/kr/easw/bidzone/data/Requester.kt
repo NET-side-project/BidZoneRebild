@@ -17,6 +17,7 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 import io.ktor.serialization.kotlinx.json.json
+import io.sentry.Sentry
 import kotlinx.serialization.json.Json
 import kr.easw.bidzone.data.requests.Request
 import kr.easw.bidzone.data.requests.Response
@@ -81,6 +82,7 @@ class Requester(
                 }
             }
         }.getOrElse {
+            Sentry.captureException(it)
             it.printStackTrace()
             HttpStatusCode.ServiceUnavailable.left()
         }
