@@ -20,9 +20,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -33,9 +37,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kr.easw.bidzone.activity.EstraderScreen
 import kr.easw.bidzone.activity.animations.PingingLoadingIcon
 import kr.easw.bidzone.activity.component.debouncedClickable
@@ -70,10 +81,37 @@ fun RealtorWaitScreenInternal(
     } else {
         RealtorWaitScreenPlaceholder()
     }
-    LaunchedEffect(Unit) {
-        while (true) {
-            viewModel.backend.realtor.heartBeat(context)
-            delay(3000L)
+
+    // Create a coroutine scope tied to the composition.
+    val coroutineScope = rememberCoroutineScope()
+
+    // Create a state to hold the Job of our heartbeat
+    var heartbeatJob by remember { mutableStateOf<Job?>(null) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+
+    DisposableEffect(lifecycleOwner) {
+        val observer = object : DefaultLifecycleObserver {
+            override fun onStart(owner: LifecycleOwner) {
+                // Start the heartbeat when entering foreground.
+                heartbeatJob = coroutineScope.launch(Dispatchers.IO) {
+                    while (isActive) {
+                        viewModel.backend.realtor.heartBeat(context)
+                        delay(3000L)
+                    }
+                }
+            }
+
+            override fun onStop(owner: LifecycleOwner) {
+                // Cancel the heartbeat when leaving foreground.
+                heartbeatJob?.cancel()
+            }
+        }
+
+        lifecycleOwner.lifecycle.addObserver(observer)
+
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            heartbeatJob?.cancel()
         }
     }
 }

@@ -40,16 +40,14 @@ class RealtorBackendRequester (
     }
 
 
-    fun heartBeat(context: Context) {
-        taskManager.runAtIo {
-            requester.request(
-                context,
-                HttpMethod.Post,
-                "/api/v1/dealer/heartbeat",
-                MemberHeartbeatRequest,
-                authenticator
-            )
-        }
+    suspend fun heartBeat(context: Context) {
+        requester.request(
+            context,
+            HttpMethod.Post,
+            "/api/v1/dealer/heartbeat",
+            MemberHeartbeatRequest,
+            authenticator
+        )
     }
 
 }
