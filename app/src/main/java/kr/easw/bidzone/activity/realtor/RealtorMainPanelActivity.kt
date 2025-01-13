@@ -30,6 +30,12 @@ class RealtorMainPanelActivity : AppCompatActivity(){
     @Composable
     fun RealtorMainPanelScreen() {
         val host = rememberNavController()
+        val redirectorAndPopUp: (String) -> Unit = {
+            host.navigate(it) {
+                popUpTo(host.graph.id) { inclusive = true }
+                launchSingleTop = true
+            }
+        }
         Box {
             Column(verticalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxSize()) {
                 NavHost(
@@ -39,35 +45,36 @@ class RealtorMainPanelActivity : AppCompatActivity(){
                         .fillMaxWidth()
                         .weight(1f)
                 ) {
-                    composable("realtorAwait") {
-                        EstraderScreen.RealtorAwaitScreen {
-                            host.navigate(it)
-                        }
+                    composable(
+                        route = "realtorAwait",
+                        deepLinks = listOf(
+                            navDeepLink {
+                                uriPattern = "estrader://realtor_main"
+                            }
+                        )
+                    ) {
+                        EstraderScreen.RealtorAwaitScreen(redirectorAndPopUp)
                     }
-                    composable("realtorPdf", deepLinks = listOf(
-                        navDeepLink {
-                            uriPattern = "estrader://dealer_pdf"
-                        }
-                    )) {
-                        EstraderScreen.RealtorPdfScreen {
-                            host.navigate(it)
-                        }
-                    }
+
+                    // Recently, the PDF viewing feature has been temporarily removed as it was not implemented.
+//                    composable("realtorPdf", deepLinks = listOf(
+//                        navDeepLink {
+//                            uriPattern = "estrader://dealer_pdf"
+//                        }
+//                    )) {
+//                        EstraderScreen.RealtorPdfScreen {
+//                            host.navigate(it)
+//                        }
+//                    }
                     composable("realtorWaitAccept") {
-                        EstraderScreen.RealtorSelectAwaitScreen {
-                            host.navigate(it)
-                        }
+                        EstraderScreen.RealtorSelectAwaitScreen (redirectorAndPopUp)
                     }
 
                     composable("realtorContractFailed") {
-                        EstraderScreen.RealtorFailScreen {
-                            host.navigate(it)
-                        }
+                        EstraderScreen.RealtorFailScreen (redirectorAndPopUp)
                     }
                     composable("realtorContractComplete") {
-                        EstraderScreen.RealtorSuccessScreen {
-                            host.navigate(it)
-                        }
+                        EstraderScreen.RealtorSuccessScreen (redirectorAndPopUp)
                     }
                     composable(
                         "realtorItemDetail/{itemId}/{recruitmentId}",
@@ -77,18 +84,18 @@ class RealtorMainPanelActivity : AppCompatActivity(){
                     ) {
                         EstraderScreen.RealtorItemDetailScreen(
                             itemId = it.arguments!!.getLong("itemId"),
-                            recruitmentId = it.arguments!!.getLong("recruitmentId")
-                        ) {
-                            host.navigate(it)
-                        }
+                            recruitmentId = it.arguments!!.getLong("recruitmentId"),
+                            navigator = redirectorAndPopUp
+                        )
                     }
                     composable(
                         "realtorSuggestPrice/{recruitmentId}",
                         arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
                     ) {
-                        EstraderScreen.RealtorPriceInputScreen(it.arguments!!.getLong("recruitmentId")) {
-                            host.navigate(it)
-                        }
+                        EstraderScreen.RealtorPriceInputScreen(
+                            recruitmentId = it.arguments!!.getLong("recruitmentId"),
+                            navigator = redirectorAndPopUp
+                        )
                     }
                 }
             }
