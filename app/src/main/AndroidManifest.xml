@@ -31,6 +31,31 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".activity.user.UserMainPanelActivity"
+            android:parentActivityName=".activity.newui.NewMainScreenActivity"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+            android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="user_select"
+                    android:scheme="estrader" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".activity.realtor.RealtorMainPanelActivity"
+            android:parentActivityName=".activity.newui.NewMainScreenActivity"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
@@ -48,56 +73,12 @@
                 <category android:name="android.intent.category.BROWSABLE" />
 
                 <data
-                    android:host="realtor_pdf"
-                    android:scheme="estrader" />
-            </intent-filter>
-        </activity>
-        <activity
-            android:name=".activity.unused.MainScreenActivity"
-            android:exported="true"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
-            android:windowSoftInputMode="adjustPan">
-        </activity>
-
-        <activity android:name=".activity.ErrorActivity" />
-        <activity
-            android:name=".activity.unused.UserMainActivity"
-            android:exported="true"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
-            android:windowSoftInputMode="adjustPan">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:host="user_select"
-                    android:scheme="estrader" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".activity.user.UserMainPanelActivity"
-            android:exported="true"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
-            android:windowSoftInputMode="adjustPan"/>
-
-        <activity
-            android:name=".activity.realtor.RealtorMainPanelActivity"
-            android:exported="true"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
                     android:host="dealer_pdf"
                     android:scheme="estrader" />
             </intent-filter>
         </activity>
+
+        <activity android:name=".activity.ErrorActivity" />
 
         <meta-data
             android:name="com.naver.maps.map.CLIENT_ID"

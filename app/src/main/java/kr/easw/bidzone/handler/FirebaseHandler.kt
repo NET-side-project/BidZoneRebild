@@ -3,6 +3,7 @@ package kr.easw.bidzone.handler
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.app.TaskStackBuilder
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
@@ -106,11 +107,14 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
                             )
                         )
                     }
-                    PendingIntent.getActivity(this, 0, Intent().apply {
-                        action = Intent.ACTION_VIEW
-                        data =
-                            "estrader://realtor_main".toUri()
-                    }, getPendingIntentFlags())
+                    with (TaskStackBuilder.create(this)) {
+                        addNextIntentWithParentStack(Intent().apply {
+                            action = Intent.ACTION_VIEW
+                            data =
+                                "estrader://realtor_main".toUri()
+                        })
+                        getPendingIntent(0, getPendingIntentFlags())
+                    }
                 }
 
                 "join" -> {
@@ -124,11 +128,14 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
                             )
                         )
                     }
-                    PendingIntent.getActivity(this, 0, Intent().apply {
-                        action = Intent.ACTION_VIEW
-                        data =
-                            "estrader://user_select/${message.data["recruitment_id"]}".toUri()
-                    }, getPendingIntentFlags())
+                    with (TaskStackBuilder.create(this)) {
+                        addNextIntentWithParentStack(Intent().apply {
+                            action = Intent.ACTION_VIEW
+                            data =
+                                "estrader://user_select/${message.data["recruitment_id"]}".toUri()
+                        })
+                        getPendingIntent(0, getPendingIntentFlags())
+                    }
                 }
 
                 "contract" -> {
@@ -140,15 +147,16 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
                             )
                         )
                     }
-                    if (message.data["contract_succeed"].toBoolean()) {
-                        PendingIntent.getActivity(this, 0, Intent().apply {
-                            action = Intent.ACTION_VIEW
-                            data =
-                                "estrader://dealer_pdf".toUri()
-                        }, getPendingIntentFlags())
-                    } else {
+                    // Recently, the PDF viewing feature has been temporarily removed as it was not implemented.
+//                    if (message.data["contract_succeed"].toBoolean()) {
+//                        PendingIntent.getActivity(this, 0, Intent().apply {
+//                            action = Intent.ACTION_VIEW
+//                            data =
+//                                "estrader://dealer_pdf".toUri()
+//                        }, getPendingIntentFlags())
+//                    } else {
                         null
-                    }
+//                    }
                 }
 
                 else -> null
@@ -182,7 +190,7 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
 
     private fun getPendingIntentFlags(): Int {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE // or FLAG_IMMUTABLE if suitable
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE // or FLAG_IMMUTABLE if suitable
         else
             PendingIntent.FLAG_UPDATE_CURRENT
     }
