@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.runBlocking
 import kr.easw.bidzone.activity.EstraderScreen
+import kr.easw.bidzone.activity.component.DebouncedButton
 import kr.easw.bidzone.activity.component.PriceInputPanel
 import kr.easw.bidzone.activity.user.component.TitleBarComponentInternal
 import kr.easw.bidzone.data.AppColors
@@ -54,7 +55,7 @@ fun RealtorPriceInputScreenInternal(
 
             EstraderScreen.Component.PriceInputPanel(priceState)
 
-            Button(
+            DebouncedButton(
                 onClick = {
                     applyToRecruitment(
                         recruitmentId, context, pricing, model, navigator

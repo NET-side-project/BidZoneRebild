@@ -6,6 +6,8 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.asLiveData
+import io.sentry.Sentry
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kr.easw.bidzone.data.model.dataStore
 
@@ -33,6 +35,9 @@ class ContractStorage {
                     it[KEY_CONTRACT_SUCCEED] ?: false
                 )
             }
+        }.catch { exception ->
+            Sentry.captureException(exception)
+            emit(null) // Emit a default value or handle accordingly
         }.asLiveData()
     }
 

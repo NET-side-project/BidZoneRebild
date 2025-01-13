@@ -11,6 +11,8 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.asLiveData
+import io.sentry.Sentry
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kr.easw.bidzone.data.model.dataStore
@@ -18,7 +20,6 @@ import kotlin.reflect.KClass
 import kotlin.reflect.KParameter
 import kotlin.reflect.KProperty
 import kotlin.reflect.full.memberProperties
-import kotlin.reflect.javaType
 import kotlin.reflect.jvm.javaType
 
 /**
@@ -97,11 +98,14 @@ data class PersistentDataProvider<T : Any>(private val kls: KClass<T>) {
     fun fromPreference(context: Context): LiveData<T?> {
         return context.dataStore.data.map {
             if(!exists(it)) null else fromPreference(it)
+        }.catch { exception ->
+            Sentry.captureException(exception)
+            emit(null) // Emit a default value or handle accordingly
         }.asLiveData()
     }
 
     suspend fun extractFromPreference(context: Context): T {
-        return context.dataStore.data.map { fromPreference(it) }.first()
+        return context.dataStore.data.map { fromPreference(it) }.catch { Sentry.captureException(it) }.first()
     }
 
     suspend fun toPreference(context: Context, item: T) {
@@ -111,7 +115,7 @@ data class PersistentDataProvider<T : Any>(private val kls: KClass<T>) {
     }
 
     suspend fun exists(context: Context): Boolean {
-        return context.dataStore.data.map { exists(it) }.first()
+        return context.dataStore.data.map { exists(it) }.catch { Sentry.captureException(it) }.first()
     }
 
     suspend fun erase(context: Context) {

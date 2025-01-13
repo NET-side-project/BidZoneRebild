@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kr.easw.bidzone.activity.EstraderScreen
+import kr.easw.bidzone.activity.component.DebouncedButton
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
 import kr.easw.bidzone.data.requests.EstateDetail
@@ -189,7 +190,7 @@ private fun UserConfirmScreenLayout(
                 }
             }
             VerticalSpacer(REGULAR_ELEMENT_PADDING * 2)
-            Button(modifier = Modifier
+            DebouncedButton(modifier = Modifier
                 .containerContents()
                 .padding(horizontal = 30.dp), colors = ButtonDefaults.buttonColors(
                 AppColors.MAIN_COLOR_BUTTON

@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.bidzone.activity.EstraderScreen
+import kr.easw.bidzone.activity.component.DebouncedButton
 import kr.easw.bidzone.activity.realtor.component.RealtorItemDetailTable
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
@@ -126,7 +127,7 @@ private fun RealtorItemDetail(
         }
         VerticalSpacer(REGULAR_ELEMENT_PADDING)
         EstraderScreen.Component.RealtorItemDetailTable(item, recruitmentDetail)
-        Button(modifier = Modifier
+        DebouncedButton(modifier = Modifier
             .containerContents()
             .padding(top = 40.dp)
             .padding(horizontal = 30.dp),

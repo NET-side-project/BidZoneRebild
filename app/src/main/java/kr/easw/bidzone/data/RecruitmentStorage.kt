@@ -6,6 +6,8 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.asLiveData
+import io.sentry.Sentry
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kr.easw.bidzone.data.model.dataStore
 
@@ -39,6 +41,9 @@ class RecruitmentStorage {
                     it[KEY_OFFERING_PRICE] ?: 0L
                 )
             }
+        }.catch { exception ->
+            Sentry.captureException(exception)
+            emit(null) // Emit a default value or handle accordingly
         }.asLiveData()
     }
 

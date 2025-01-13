@@ -9,6 +9,7 @@ import arrow.core.right
 import com.google.firebase.messaging.FirebaseMessaging
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
+import io.sentry.Sentry
 import kr.easw.bidzone.data.enumeration.NetworkCommunicationState
 import kr.easw.bidzone.data.requests.AndroidAuthRequest
 import kr.easw.bidzone.data.requests.CheckIdExistsRequest
@@ -52,6 +53,7 @@ class Authenticator(
                 }
             }
         }.addOnFailureListener {
+            Sentry.captureException(it)
             it.printStackTrace()
             taskManager.runAtUI { onResult(NetworkCommunicationState.UNKNOWN_ERROR.left()) }
         }

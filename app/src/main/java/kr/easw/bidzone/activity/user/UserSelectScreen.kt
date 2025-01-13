@@ -1,8 +1,8 @@
 package kr.easw.bidzone.activity.user
 
 import android.app.Activity
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,6 +30,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
 import kr.easw.bidzone.activity.EstraderScreen
+import kr.easw.bidzone.activity.component.CustomAlertDialog
+import kr.easw.bidzone.activity.component.debouncedClickable
 import kr.easw.bidzone.data.model.EstraderViewModel
 import kr.easw.bidzone.data.requests.EstateDetail
 import kr.easw.bidzone.data.requests.RecruitmentDetail
@@ -69,6 +71,25 @@ fun UserSelectScreenInternal(
         }
     }
 
+    // Retrieve the current Activity
+    val activity = LocalContext.current as? Activity
+
+    // State to control whether the confirmation dialog is shown.
+    var showExitDialog by remember { mutableStateOf(false) }
+
+    // Handle the back button press to show the exit confirmation dialog.
+    BackHandler {
+        showExitDialog = true
+    }
+
+    // Show an AlertDialog if the user pressed the back button.
+    if (showExitDialog) {
+        CustomAlertDialog(
+            onClickConfirm = { activity?.finish() },
+            onClickCancel = { showExitDialog = false }
+        )
+    }
+
     if (items == null || itemData == null) {
         AlignedColumn {
             WrappedText("데이터 불러오는 중...", 20.sp, weight = FontWeight.Bold)
@@ -103,7 +124,7 @@ fun UserSelectScreenInternal(
                         .padding(horizontal = 25.dp)
                         .fillMaxWidth()
                         .wrapContentHeight()
-                        .clickable {
+                        .debouncedClickable {
                             model.backend.client.requestContractComplete(
                                 context,
                                 recruitmentId,

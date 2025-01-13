@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kr.easw.bidzone.activity.EstraderScreen
+import kr.easw.bidzone.activity.component.DebouncedButton
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.model.EstraderViewModel
 import kr.easw.bidzone.util.AlignedColumn
@@ -60,7 +61,7 @@ private fun RealtorSuccessScreenLayout(context: Context, navigator: (String) -> 
         }
         VerticalSpacer(REGULAR_ELEMENT_PADDING * 2)
 
-        Button(modifier = Modifier.containerContents().padding(horizontal = 30.dp), colors = ButtonDefaults.buttonColors(
+        DebouncedButton(modifier = Modifier.containerContents().padding(horizontal = 30.dp), colors = ButtonDefaults.buttonColors(
             AppColors.MAIN_COLOR_BUTTON
         ), shape = RoundedCornerShape(10.dp), onClick = { (context as? Activity)?.finish() }) {
             WrappedText("돌아가기", 20.sp, AppColors.WHITE, weight = FontWeight.ExtraBold)

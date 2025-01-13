@@ -3,6 +3,7 @@ package kr.easw.bidzone.handler
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.app.TaskStackBuilder
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
@@ -10,14 +11,14 @@ import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
-import androidx.navigation.NavDeepLinkBuilder
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
+import io.sentry.Sentry
 import kotlinx.coroutines.runBlocking
+import kr.easw.bidzone.R
 import kr.easw.bidzone.data.ContractStorage
 import kr.easw.bidzone.data.DealerData
 import kr.easw.bidzone.data.RecruitmentStorage
-import kr.easw.bidzone.R
 
 
 class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
@@ -66,6 +67,7 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
         runCatching {
             handleMessage(message)
         }.onFailure {
+            Sentry.captureException(it)
             it.printStackTrace()
         }
     }
@@ -105,11 +107,14 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
                             )
                         )
                     }
-                    PendingIntent.getActivity(this, 0, Intent().apply {
-                        action = Intent.ACTION_VIEW
-                        data =
-                            "estrader://realtor_main".toUri()
-                    }, PendingIntent.FLAG_UPDATE_CURRENT)
+                    with (TaskStackBuilder.create(this)) {
+                        addNextIntentWithParentStack(Intent().apply {
+                            action = Intent.ACTION_VIEW
+                            data =
+                                "estrader://realtor_main".toUri()
+                        })
+                        getPendingIntent(0, getPendingIntentFlags())
+                    }
                 }
 
                 "join" -> {
@@ -123,11 +128,14 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
                             )
                         )
                     }
-                    PendingIntent.getActivity(this, 0, Intent().apply {
-                        action = Intent.ACTION_VIEW
-                        data =
-                            "estrader://user_select/${message.data["recruitment_id"]}".toUri()
-                    }, PendingIntent.FLAG_UPDATE_CURRENT)
+                    with (TaskStackBuilder.create(this)) {
+                        addNextIntentWithParentStack(Intent().apply {
+                            action = Intent.ACTION_VIEW
+                            data =
+                                "estrader://user_select/${message.data["recruitment_id"]}".toUri()
+                        })
+                        getPendingIntent(0, getPendingIntentFlags())
+                    }
                 }
 
                 "contract" -> {
@@ -139,15 +147,16 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
                             )
                         )
                     }
-                    if (message.data["contract_succeed"].toBoolean()) {
-                        PendingIntent.getActivity(this, 0, Intent().apply {
-                            action = Intent.ACTION_VIEW
-                            data =
-                                "estrader://dealer_pdf".toUri()
-                        }, PendingIntent.FLAG_UPDATE_CURRENT)
-                    } else {
+                    // Recently, the PDF viewing feature has been temporarily removed as it was not implemented.
+//                    if (message.data["contract_succeed"].toBoolean()) {
+//                        PendingIntent.getActivity(this, 0, Intent().apply {
+//                            action = Intent.ACTION_VIEW
+//                            data =
+//                                "estrader://dealer_pdf".toUri()
+//                        }, getPendingIntentFlags())
+//                    } else {
                         null
-                    }
+//                    }
                 }
 
                 else -> null
@@ -177,5 +186,12 @@ class FirebaseHandler : FirebaseMessagingService(), LifecycleEventObserver {
     override fun onNewToken(token: String) {
         super.onNewToken(token)
         println("New Token provided")
+    }
+
+    private fun getPendingIntentFlags(): Int {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE // or FLAG_IMMUTABLE if suitable
+        else
+            PendingIntent.FLAG_UPDATE_CURRENT
     }
 }

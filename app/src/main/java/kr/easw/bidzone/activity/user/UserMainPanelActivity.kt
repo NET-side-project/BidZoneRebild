@@ -8,6 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import androidx.navigation.navDeepLink
 import kr.easw.bidzone.activity.EstraderScreen
 import kr.easw.bidzone.util.UserScreenNavigator
 
@@ -37,7 +38,8 @@ class UserMainPanelActivity : AppCompatActivity() {
             }
             val routerAndPopUp: UserScreenNavigator = { route, header ->
                 controller.navigate(route) {
-                    popUpTo(controller.graph.startDestinationId) { inclusive = true }
+                    popUpTo(controller.graph.id) { inclusive = true }
+                    launchSingleTop = true
                 }
             }
             val itemId = intent.getLongExtra("itemId", 0)
@@ -51,35 +53,40 @@ class UserMainPanelActivity : AppCompatActivity() {
                 ) {
                     EstraderScreen.UserPriceInputScreen(
                         itemId = it.arguments!!.getLong("itemId"),
-                        router
+                        routerAndPopUp
                     )
                 }
                 composable(
                     "await/{recruitmentId}",
                     arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
                 ) {
-                    EstraderScreen.UserAwaitScreen(it.arguments!!.getLong("recruitmentId"), router)
+                    EstraderScreen.UserAwaitScreen(it.arguments!!.getLong("recruitmentId"), routerAndPopUp)
                 }
                 composable(
                     "recruitmentResult/{recruitmentId}",
-                    arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
+                    arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType }),
+                    deepLinks = listOf(
+                        navDeepLink {
+                            uriPattern = "estrader://user_select/{recruitmentId}"
+                        }
+                    )
                 ) {
                     EstraderScreen.UserSelectScreen(
                         recruitmentId = it.arguments!!.getLong("recruitmentId"),
-                        router
+                        routerAndPopUp
                     )
                 }
                 composable("contractComplete") {
-                    EstraderScreen.UserDelegateDoneScreen(router)
+                    EstraderScreen.UserDelegateDoneScreen(routerAndPopUp)
                 }
                 composable("contractFailed") {
-                    EstraderScreen.UserDelegateFailedScreen(router)
+                    EstraderScreen.UserDelegateFailedScreen(routerAndPopUp)
                 }
                 composable(
                     "confirmScreen/{recruitmentId}",
                     arguments = listOf(navArgument("recruitmentId") { type = NavType.LongType })
                 ) {
-                    EstraderScreen.UserConfirmScreen(it.arguments!!.getLong("recruitmentId"), router)
+                    EstraderScreen.UserConfirmScreen(it.arguments!!.getLong("recruitmentId"), routerAndPopUp)
                 }
             }
         }
