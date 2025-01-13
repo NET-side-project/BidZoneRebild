@@ -2,17 +2,31 @@ package kr.easw.bidzone.activity.newui
 
 import ItemDetailScreen
 import WebViewScreen
+import android.Manifest
+import android.app.AlertDialog
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS
+import android.provider.Settings.EXTRA_APP_PACKAGE
+import android.widget.Toast
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import io.sentry.Sentry
 import kr.easw.bidzone.activity.ErrorScreen
 import kr.easw.bidzone.activity.EstraderScreen
 import kr.easw.bidzone.activity.user.UserProfileChangeScreen
@@ -124,6 +138,79 @@ class NewMainScreenActivity : AppCompatActivity() {
                     NewFindPWScreen(navigator = redirector)
                 }
             }
+        }
+
+        askNotificationPermission()
+    }
+
+    // Declare the launcher at the top of your Activity/Fragment:
+    private val requestPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { isGranted: Boolean ->
+        if (isGranted) {
+            // FCM SDK (and your app) can post notifications.
+            Toast.makeText(this, "POST NOTIFICATIONS permission are accepted.", Toast.LENGTH_SHORT).show()
+        } else {
+            // TODO: Inform user that that your app will not show notifications.
+            Toast.makeText(this, "POST NOTIFICATIONS permission are not accepted.", Toast.LENGTH_SHORT).show()
+            finish()
+        }
+    }
+
+    private fun askNotificationPermission() {
+        // This is only necessary for API level >= 33 (TIRAMISU)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) ==
+                PackageManager.PERMISSION_GRANTED
+            ) {
+                // FCM SDK (and your app) can post notifications.
+            } else if (shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) {
+                // TODO: display an educational UI explaining to the user the features that will be enabled
+                //       by them granting the POST_NOTIFICATION permission. This UI should provide the user
+                //       "OK" and "No thanks" buttons. If the user selects "OK," directly request the permission.
+                //       If the user selects "No thanks," allow the user to continue without notifications.
+                alertPermission(this)
+            } else {
+                // Directly ask for the permission
+                requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+    }
+
+    /**
+     * The user clicks positive Button, the app will pop up ACTION_APP_NOTIFICATION_SETTINGS.
+     * This ACTION_APP_NOTIFICATION_SETTINGS can set up notification permission.
+     */
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun alertPermission(context: Context) {
+        AlertDialog.Builder(this).apply {
+            setTitle("Permission Required")
+            setMessage("This app requires permission to access the post notification.")
+            setCancelable(false)
+            setPositiveButton("Accept") { dialog, _ ->
+                dialog.dismiss()
+                Toast.makeText(context, "If you didn't accept the permission, you not receiving push notification.", Toast.LENGTH_SHORT).show()
+                notificationInfoActivity()
+            }
+            setNegativeButton("Cancel") { dialog, _ ->
+                dialog.dismiss()
+                Toast.makeText(context, "POST NOTIFICATIONS permission are not accepted.", Toast.LENGTH_SHORT).show()
+                finish()
+            }
+            create()
+            show()
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun notificationInfoActivity() {
+        val intent = Intent(ACTION_APP_NOTIFICATION_SETTINGS)
+        intent.putExtra(EXTRA_APP_PACKAGE, packageName)
+        try {
+            startActivity(intent)
+        } catch (e: ActivityNotFoundException) {
+            Sentry.captureException(e)
+            finish()
         }
     }
 }
