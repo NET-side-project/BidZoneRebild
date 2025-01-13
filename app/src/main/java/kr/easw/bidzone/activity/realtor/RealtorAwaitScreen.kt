@@ -5,7 +5,6 @@ import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -39,6 +38,7 @@ import coil.compose.rememberAsyncImagePainter
 import kotlinx.coroutines.delay
 import kr.easw.bidzone.activity.EstraderScreen
 import kr.easw.bidzone.activity.animations.PingingLoadingIcon
+import kr.easw.bidzone.activity.component.debouncedClickable
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.DealerData
 import kr.easw.bidzone.data.model.EstraderViewModel
@@ -46,9 +46,7 @@ import kr.easw.bidzone.util.AlignedColumn
 import kr.easw.bidzone.util.REGULAR_ELEMENT_PADDING
 import kr.easw.bidzone.util.VerticalSpacer
 import kr.easw.bidzone.util.WrappedText
-
 import java.text.DecimalFormat
-
 
 private val format = DecimalFormat("#,###원")
 
@@ -120,7 +118,7 @@ private fun RealtorWaitScreenWithContents(
                     .fillMaxWidth()
                     .wrapContentHeight()
                     .border(2.dp, AppColors.BLACK)
-                    .clickable {
+                    .debouncedClickable {
                         navigator("realtorItemDetail/${snapshot.itemId}/${snapshot.recruitmentId}")
                     },
                 verticalAlignment = Alignment.CenterVertically,
