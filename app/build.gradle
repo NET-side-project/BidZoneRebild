@@ -30,7 +30,7 @@ android {
         applicationId "kr.easw.bidzone"
         minSdk 24
         targetSdk 35
-        versionCode 1
+        versionCode 5
         versionName app_version
     }
 
@@ -137,7 +137,6 @@ dependencies {
 
     // Coil 이미지 로딩 라이브러리
     implementation(libs.coil.compose)
-    implementation(libs.coil.gif)
 
     implementation libs.firebase.core
     implementation libs.firebase.messaging
