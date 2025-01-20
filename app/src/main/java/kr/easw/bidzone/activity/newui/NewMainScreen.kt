@@ -606,7 +606,7 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
     LaunchedEffect(key1 = Unit) {
         state.backend.opened.requestItemData(context) { it ->
             it.onRight {
-                sampleItems = it.values.take(5).toList()
+                sampleItems = it.values.toList()
             }
         }
     }
