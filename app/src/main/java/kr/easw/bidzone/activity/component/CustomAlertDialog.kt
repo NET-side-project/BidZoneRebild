@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 
 @Composable
 fun CustomAlertDialog(
+    text: String,
     onClickConfirm: () -> Unit,
     onClickCancel: () -> Unit
 ) {
@@ -16,7 +17,7 @@ fun CustomAlertDialog(
             onClickCancel()
         },
         title = { Text("Exit") },
-        text = { Text("Are you sure you want to exit the app?") },
+        text = { Text(text) },
         confirmButton = {
             TextButton(
                 onClick = {

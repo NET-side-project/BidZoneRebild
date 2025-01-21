@@ -85,6 +85,7 @@ fun UserSelectScreenInternal(
     // Show an AlertDialog if the user pressed the back button.
     if (showExitDialog) {
         CustomAlertDialog(
+            text = "Are you sure you want to exit the app?",
             onClickConfirm = { activity?.finish() },
             onClickCancel = { showExitDialog = false }
         )

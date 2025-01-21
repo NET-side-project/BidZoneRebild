@@ -46,11 +46,17 @@ import kr.easw.bidzone.data.model.EstraderViewModel
 @Composable
 @Preview
 fun ItemSearchScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewModel()) {
-    var isMenuVisible by remember { mutableStateOf(false) }
+//    var isMenuVisible by remember { mutableStateOf(false) }
     Column(
         Modifier.background(AppColors.WHITE)
     ) {
-        TopAnchor(redirector, isMenuVisible, onMenuToggle = { isMenuVisible = !isMenuVisible })
+        TopAnchor(
+            redirector,
+//            isMenuVisible,
+            onMenuToggle = {
+//                isMenuVisible = !isMenuVisible
+            }
+        )
         Column(
             Modifier
                 .background(AppColors.WHITE)

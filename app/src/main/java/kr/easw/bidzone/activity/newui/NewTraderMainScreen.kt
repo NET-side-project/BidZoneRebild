@@ -3,12 +3,8 @@ package kr.easw.bidzone.activity.newui
 import android.content.Context
 import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -20,7 +16,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -32,10 +27,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.ArrowDropUp
-import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.rounded.BookmarkAdd
@@ -45,6 +38,8 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -54,6 +49,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -67,7 +63,7 @@ import kr.easw.bidzone.util.VerticalSpacer
 @Composable
 fun NewTraderMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewModel()) {
     val scrollState = rememberLazyListState()
-    var isMenuVisible by remember { mutableStateOf(false) }
+//    var isMenuVisible by remember { mutableStateOf(false) }
     val context = LocalContext.current
     Box(
         Modifier
@@ -75,7 +71,13 @@ fun NewTraderMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewMo
         .fillMaxSize()
     ) {
         Column {
-            TopAnchor(redirector, isMenuVisible, onMenuToggle = { isMenuVisible = !isMenuVisible })
+            TopAnchor(
+                redirector,
+//                isMenuVisible,
+                onMenuToggle = {
+//                    isMenuVisible = !isMenuVisible
+                }
+            )
             LazyColumn(
                 state = scrollState,
                 modifier = Modifier
@@ -91,7 +93,7 @@ fun NewTraderMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewMo
                         VerticalSpacer(20.dp)
                         TrendingScreen(context, model, redirector)
                         VerticalSpacer(20.dp)
-                        BiddingProcessLayout()
+//                        BiddingProcessLayout()
                         VerticalSpacer(20.dp)
                         FrequencyAskComponent()
                     }
@@ -99,97 +101,97 @@ fun NewTraderMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewMo
             }
         }
 
-        AnimatedVisibility(
-            visible = isMenuVisible,
-            enter = slideInHorizontally(initialOffsetX = { -it }) + expandHorizontally(),
-            exit = slideOutHorizontally(targetOffsetX = { -it }) + shrinkHorizontally()
-        ) {
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .noIndicationClickable { isMenuVisible = false }
-            ) {
-                Column(
-                    Modifier
-                        .width(250.dp)
-                        .fillMaxHeight()
-                        .background(AppColors.WHITE)
-                        .padding(16.dp)
-                        .noIndicationClickable { }
-                ) {
-                    Row(
-                        Modifier
-                            .fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Spacer(modifier = Modifier.width(24.dp))
-                        IconButton(onClick = { isMenuVisible = false }) {
-                            Icon(Icons.Default.Clear, contentDescription = "Close")
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    Text(
-                        "나의 정보",
-                        Modifier
-                            .noIndicationClickable { redirector("profile") }
-                            .padding(vertical = 16.dp),
-                        fontSize = 16.sp
-                    )
-                    Text(
-                        "물건 보기",
-                        Modifier
-                            .noIndicationClickable { /*TODO*/ }
-                            .padding(vertical = 16.dp),
-                        fontSize = 16.sp
-                    )
-                    Text(
-                        "지도",
-                        Modifier
-                            .noIndicationClickable { /*TODO*/ }
-                            .padding(vertical = 16.dp),
-                        fontSize = 16.sp
-                    )
-                    Text(
-                        "이벤트",
-                        Modifier
-                            .noIndicationClickable { /*TODO*/ }
-                            .padding(vertical = 16.dp),
-                        fontSize = 16.sp
-                    )
-                    Text(
-                        "문의하기",
-                        Modifier
-                            .noIndicationClickable { /*TODO*/ }
-                            .padding(vertical = 16.dp),
-                        fontSize = 16.sp
-                    )
-                    Spacer(modifier = Modifier.weight(1f))
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 16.dp)
-                            .align(Alignment.CenterHorizontally)
-                            .noIndicationClickable { /*TODO*/ },
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.Logout,
-                            contentDescription = "Logout Icon",
-                            tint = AppColors.ArrowRed,
-                            modifier = Modifier.padding(end = 8.dp)
-                        )
-                        Text(
-                            "로그아웃",
-                            fontSize = 16.sp,
-                            color = AppColors.ArrowRed
-                        )
-                    }
-                }
-            }
-        }
+//        AnimatedVisibility(
+//            visible = isMenuVisible,
+//            enter = slideInHorizontally(initialOffsetX = { -it }) + expandHorizontally(),
+//            exit = slideOutHorizontally(targetOffsetX = { -it }) + shrinkHorizontally()
+//        ) {
+//            Box(
+//                Modifier
+//                    .fillMaxSize()
+//                    .noIndicationClickable { isMenuVisible = false }
+//            ) {
+//                Column(
+//                    Modifier
+//                        .width(250.dp)
+//                        .fillMaxHeight()
+//                        .background(AppColors.WHITE)
+//                        .padding(16.dp)
+//                        .noIndicationClickable { }
+//                ) {
+//                    Row(
+//                        Modifier
+//                            .fillMaxWidth(),
+//                            horizontalArrangement = Arrangement.SpaceBetween,
+//                            verticalAlignment = Alignment.CenterVertically
+//                    ) {
+//                        Spacer(modifier = Modifier.width(24.dp))
+//                        IconButton(onClick = { isMenuVisible = false }) {
+//                            Icon(Icons.Default.Clear, contentDescription = "Close")
+//                        }
+//                    }
+//
+//                    Spacer(modifier = Modifier.height(16.dp))
+//
+//                    Text(
+//                        "나의 정보",
+//                        Modifier
+//                            .noIndicationClickable { redirector("profile") }
+//                            .padding(vertical = 16.dp),
+//                        fontSize = 16.sp
+//                    )
+//                    Text(
+//                        "물건 보기",
+//                        Modifier
+//                            .noIndicationClickable { /*TODO*/ }
+//                            .padding(vertical = 16.dp),
+//                        fontSize = 16.sp
+//                    )
+//                    Text(
+//                        "지도",
+//                        Modifier
+//                            .noIndicationClickable { /*TODO*/ }
+//                            .padding(vertical = 16.dp),
+//                        fontSize = 16.sp
+//                    )
+//                    Text(
+//                        "이벤트",
+//                        Modifier
+//                            .noIndicationClickable { /*TODO*/ }
+//                            .padding(vertical = 16.dp),
+//                        fontSize = 16.sp
+//                    )
+//                    Text(
+//                        "문의하기",
+//                        Modifier
+//                            .noIndicationClickable { /*TODO*/ }
+//                            .padding(vertical = 16.dp),
+//                        fontSize = 16.sp
+//                    )
+//                    Spacer(modifier = Modifier.weight(1f))
+//                    Row(
+//                        modifier = Modifier
+//                            .fillMaxWidth()
+//                            .padding(vertical = 16.dp)
+//                            .align(Alignment.CenterHorizontally)
+//                            .noIndicationClickable { /*TODO*/ },
+//                        verticalAlignment = Alignment.CenterVertically
+//                    ) {
+//                        Icon(
+//                            imageVector = Icons.AutoMirrored.Outlined.Logout,
+//                            contentDescription = "Logout Icon",
+//                            tint = AppColors.ArrowRed,
+//                            modifier = Modifier.padding(end = 8.dp)
+//                        )
+//                        Text(
+//                            "로그아웃",
+//                            fontSize = 16.sp,
+//                            color = AppColors.ArrowRed
+//                        )
+//                    }
+//                }
+//            }
+//        }
     }
 }
 
@@ -438,29 +440,61 @@ private fun Modifier.noIndicationClickable(onClick: () -> Unit) = clickable(
 
 @Composable
 private fun SearchScreen(navigator: (String) -> Unit) {
-    Column {
-        VerticalSpacer(20.dp)
-        Box(
-            Modifier
+    var searchText by remember { mutableStateOf("") }
+
+    VerticalSpacer(20.dp)
+    Box(
+        Modifier
+            .clickable { navigator("ItemSearchScreen") }
+            .fillMaxWidth()
+            .border(
+                width = 1.dp,
+                color = AppColors.DEFAULT_COLOR,
+                shape = RoundedCornerShape(10.dp)
+            )
+    ) {
+        TextField(
+            enabled = false,
+            value = searchText,
+            onValueChange = { searchText = it },
+            colors = TextFieldDefaults.colors(
+                unfocusedContainerColor = AppColors.WHITE,
+                focusedContainerColor = AppColors.WHITE,
+                disabledContainerColor = AppColors.WHITE,
+                unfocusedIndicatorColor = AppColors.Transparent,
+                focusedIndicatorColor = AppColors.Transparent,
+            ),
+            shape = RoundedCornerShape(10.dp),
+            modifier = Modifier
                 .fillMaxWidth()
-                .border(
-                    width = 1.dp,
-                    color = AppColors.DEFAULT_COLOR,
-                    shape = RoundedCornerShape(10.dp)
+                .height(50.dp)
+                .background(AppColors.WHITE),
+            singleLine = true,
+            placeholder = {
+                Text(
+                    "검색어를 입력해주세요.",
+                    fontSize = 12.sp,
+                    lineHeight = 12.sp,
+                    color = AppColors.Gray500
                 )
-        ) {
-            IconButton(
-                onClick = {
-                    navigator("ItemSearchScreen")
-                },
-                modifier = Modifier
-                    .align(Alignment.CenterEnd)
-                    .background(AppColors.WHITE)
-            ) {
-                Icon(Icons.Default.Search, "Search", Modifier.background(AppColors.WHITE))
-            }
-        }
-        VerticalSpacer(20.dp)
+            },
+            textStyle = TextStyle.Default.copy(fontSize = 12.sp, lineHeight = 12.sp)
+        )
+//        IconButton(
+//            onClick = {},
+//            modifier = Modifier
+//                .align(Alignment.CenterEnd)
+//                .background(AppColors.WHITE)
+//        ) {
+        Icon(
+            Icons.Default.Search,
+            "Search",
+            modifier = Modifier
+                .padding(10.dp)
+                .align(Alignment.CenterEnd)
+                .background(AppColors.WHITE)
+        )
+//        }
     }
 }
 

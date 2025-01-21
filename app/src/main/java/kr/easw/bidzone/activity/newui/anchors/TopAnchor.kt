@@ -7,10 +7,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.DensityMedium
+import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.PinDrop
-import androidx.compose.material.icons.outlined.ShoppingBag
 import androidx.compose.material.icons.outlined.Web
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -22,7 +21,6 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun TopAnchor(
     redirector: (String) -> Unit,
-    isMenuVisible: Boolean,
     onMenuToggle: () -> Unit
 ) {
     Box(
@@ -31,14 +29,20 @@ fun TopAnchor(
             .wrapContentHeight()
             .padding(horizontal = 15.dp, vertical = 10.dp)
     ) {
-        IconButton(
-            onClick = { onMenuToggle() },
-            Modifier
-                .align(Alignment.CenterStart)
-                .size(50.dp)
-        ) {
-            Icon(Icons.Outlined.DensityMedium, "Menu")
-        }
+//        IconButton(
+//            onClick = { onMenuToggle() },
+//            Modifier
+//                .align(Alignment.CenterStart)
+//                .size(50.dp)
+//        ) {
+            Icon(
+                Icons.Outlined.Home,
+                "Home",
+                Modifier
+                    .align(Alignment.CenterStart)
+                    .size(30.dp)
+            )
+//        }
         Row(Modifier.align(Alignment.CenterEnd)) {
             IconButton(
                 onClick = { redirector("webview?url=https://oncorp.kamco.or.kr:9449/program/courtauction-link.jsp") },
@@ -52,11 +56,11 @@ fun TopAnchor(
             ) {
                 Icon(Icons.Outlined.PinDrop, "Contract")
             }
-            IconButton(
-                onClick = { }, Modifier.size(50.dp)
-            ) {
-                Icon(Icons.Outlined.ShoppingBag, "Contract")
-            }
+//            IconButton(
+//                onClick = { }, Modifier.size(50.dp)
+//            ) {
+//                Icon(Icons.Outlined.ShoppingBag, "Contract")
+//            }
             IconButton(
                 onClick = { redirector("profile") }, Modifier.size(50.dp)
             ) {

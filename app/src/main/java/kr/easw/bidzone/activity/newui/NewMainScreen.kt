@@ -1,12 +1,8 @@
 package kr.easw.bidzone.activity.newui
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -20,7 +16,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -35,7 +30,6 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.ArrowDropUp
 import androidx.compose.material.icons.filled.Clear
@@ -99,7 +93,7 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
 //            Icon(Icons.Outlined.Boy, "Warning", tint = AppColors.WHITE, modifier = Modifier.size(16.dp))
 //        },
     )
-    var isMenuVisible by remember { mutableStateOf(false) }
+//    var isMenuVisible by remember { mutableStateOf(false) }
     Box(
         Modifier
 //            .background(AppColors.NAVER_BACKGROUND)
@@ -107,7 +101,13 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
             .fillMaxSize()
     ) {
         Column {
-            TopAnchor(redirector, isMenuVisible, onMenuToggle = { isMenuVisible = !isMenuVisible })
+            TopAnchor(
+                redirector,
+//            isMenuVisible,
+                onMenuToggle = {
+//                    isMenuVisible = !isMenuVisible
+                }
+            )
             LazyColumn(
                 state = scrollState,
                 modifier = Modifier
@@ -127,7 +127,7 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
                         VerticalSpacer(20.dp)
                         TrendingScreen(model, redirector)
                         VerticalSpacer(20.dp)
-                        BiddingProcessLayout()
+//                        BiddingProcessLayout()
                         VerticalSpacer(20.dp)
                         FrequencyAskComponent()
                     }
@@ -135,97 +135,97 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
             }
         }
 
-        AnimatedVisibility(
-            visible = isMenuVisible,
-            enter = slideInHorizontally(initialOffsetX = { -it }) + expandHorizontally(),
-            exit = slideOutHorizontally(targetOffsetX = { -it }) + shrinkHorizontally()
-        ) {
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .noIndicationClickable { isMenuVisible = false }
-            ) {
-                Column(
-                    Modifier
-                        .width(250.dp)
-                        .fillMaxHeight()
-                        .background(AppColors.WHITE)
-                        .padding(16.dp)
-                        .noIndicationClickable { }
-                ) {
-                    Row(
-                        Modifier
-                            .fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Spacer(modifier = Modifier.width(24.dp))
-                        IconButton(onClick = { isMenuVisible = false }) {
-                            Icon(Icons.Default.Clear, contentDescription = "Close")
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    Text(
-                        "나의 정보",
-                        Modifier
-                            .noIndicationClickable { redirector("profile") }
-                            .padding(vertical = 16.dp),
-                        fontSize = 16.sp
-                    )
-                    Text(
-                        "물건 보기",
-                        Modifier
-                            .noIndicationClickable { /*TODO*/ }
-                            .padding(vertical = 16.dp),
-                        fontSize = 16.sp
-                    )
-                    Text(
-                        "지도",
-                        Modifier
-                            .noIndicationClickable { /*TODO*/ }
-                            .padding(vertical = 16.dp),
-                        fontSize = 16.sp
-                    )
-                    Text(
-                        "이벤트",
-                        Modifier
-                            .noIndicationClickable { /*TODO*/ }
-                            .padding(vertical = 16.dp),
-                        fontSize = 16.sp
-                    )
-                    Text(
-                        "문의하기",
-                        Modifier
-                            .noIndicationClickable { /*TODO*/ }
-                            .padding(vertical = 16.dp),
-                        fontSize = 16.sp
-                    )
-                    Spacer(modifier = Modifier.weight(1f))
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 16.dp)
-                            .align(Alignment.CenterHorizontally)
-                            .noIndicationClickable { /*TODO*/ },
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.Logout,
-                            contentDescription = "Logout Icon",
-                            tint = Color(255, 70, 0),
-                            modifier = Modifier.padding(end = 8.dp)
-                        )
-                        Text(
-                            "로그아웃",
-                            fontSize = 16.sp,
-                            color = Color(255, 70, 0)
-                        )
-                    }
-                }
-            }
-        }
+//        AnimatedVisibility(
+//            visible = isMenuVisible,
+//            enter = slideInHorizontally(initialOffsetX = { -it }) + expandHorizontally(),
+//            exit = slideOutHorizontally(targetOffsetX = { -it }) + shrinkHorizontally()
+//        ) {
+//            Box(
+//                Modifier
+//                    .fillMaxSize()
+//                    .noIndicationClickable { isMenuVisible = false }
+//            ) {
+//                Column(
+//                    Modifier
+//                        .width(250.dp)
+//                        .fillMaxHeight()
+//                        .background(AppColors.WHITE)
+//                        .padding(16.dp)
+//                        .noIndicationClickable { }
+//                ) {
+//                    Row(
+//                        Modifier
+//                            .fillMaxWidth(),
+//                            horizontalArrangement = Arrangement.SpaceBetween,
+//                            verticalAlignment = Alignment.CenterVertically
+//                    ) {
+//                        Spacer(modifier = Modifier.width(24.dp))
+//                        IconButton(onClick = { isMenuVisible = false }) {
+//                            Icon(Icons.Default.Clear, contentDescription = "Close")
+//                        }
+//                    }
+//
+//                    Spacer(modifier = Modifier.height(16.dp))
+//
+//                    Text(
+//                        "나의 정보",
+//                        Modifier
+//                            .noIndicationClickable { redirector("profile") }
+//                            .padding(vertical = 16.dp),
+//                        fontSize = 16.sp
+//                    )
+//                    Text(
+//                        "물건 보기",
+//                        Modifier
+//                            .noIndicationClickable { /*TODO*/ }
+//                            .padding(vertical = 16.dp),
+//                        fontSize = 16.sp
+//                    )
+//                    Text(
+//                        "지도",
+//                        Modifier
+//                            .noIndicationClickable { /*TODO*/ }
+//                            .padding(vertical = 16.dp),
+//                        fontSize = 16.sp
+//                    )
+//                    Text(
+//                        "이벤트",
+//                        Modifier
+//                            .noIndicationClickable { /*TODO*/ }
+//                            .padding(vertical = 16.dp),
+//                        fontSize = 16.sp
+//                    )
+//                    Text(
+//                        "문의하기",
+//                        Modifier
+//                            .noIndicationClickable { /*TODO*/ }
+//                            .padding(vertical = 16.dp),
+//                        fontSize = 16.sp
+//                    )
+//                    Spacer(modifier = Modifier.weight(1f))
+//                    Row(
+//                        modifier = Modifier
+//                            .fillMaxWidth()
+//                            .padding(vertical = 16.dp)
+//                            .align(Alignment.CenterHorizontally)
+//                            .noIndicationClickable { /*TODO*/ },
+//                        verticalAlignment = Alignment.CenterVertically
+//                    ) {
+//                        Icon(
+//                            imageVector = Icons.AutoMirrored.Outlined.Logout,
+//                            contentDescription = "Logout Icon",
+//                            tint = Color(255, 70, 0),
+//                            modifier = Modifier.padding(end = 8.dp)
+//                        )
+//                        Text(
+//                            "로그아웃",
+//                            fontSize = 16.sp,
+//                            color = Color(255, 70, 0)
+//                        )
+//                    }
+//                }
+//            }
+//        }
     }
 }
 
@@ -542,14 +542,21 @@ private fun SearchScreen(navigator: (String) -> Unit) {
             },
             textStyle = TextStyle.Default.copy(fontSize = 12.sp, lineHeight = 12.sp)
         )
-        IconButton(
-            onClick = {},
-            modifier = Modifier
-                .align(Alignment.CenterEnd)
-                .background(AppColors.WHITE)
-        ) {
-            Icon(Icons.Default.Search, "Search", Modifier.background(AppColors.WHITE))
-        }
+//        IconButton(
+//            onClick = {},
+//            modifier = Modifier
+//                .align(Alignment.CenterEnd)
+//                .background(AppColors.WHITE)
+//        ) {
+            Icon(
+                Icons.Default.Search,
+                "Search",
+                modifier = Modifier
+                    .padding(10.dp)
+                    .align(Alignment.CenterEnd)
+                    .background(AppColors.WHITE)
+            )
+//        }
     }
 }
 
