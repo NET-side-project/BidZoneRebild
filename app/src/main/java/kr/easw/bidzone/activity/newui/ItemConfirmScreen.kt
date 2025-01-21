@@ -36,6 +36,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import kr.easw.bidzone.R
+import kr.easw.bidzone.activity.component.CustomAlertDialog
 import kr.easw.bidzone.activity.newui.anchors.TopAnchor
 import kr.easw.bidzone.data.AppColors
 import kr.easw.bidzone.data.ItemSearchData
@@ -44,12 +45,26 @@ import kr.easw.bidzone.data.model.EstraderViewModel
 @Composable
 @Preview
 fun ItemConfirmScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewModel()) {
-    var isMenuVisible by remember { mutableStateOf(false) }
+//    var isMenuVisible by remember { mutableStateOf(false) }
+
+    // State to control whether the confirmation dialog is shown.
+    var showExitDialog by remember { mutableStateOf(false) }
+
     val itemSearchData = model.itemSearchData
     if (itemSearchData == null) {
         Text("데이터 없음", modifier = Modifier.fillMaxSize())
         return
     }
+
+    // Show an AlertDialog if the user pressed the back button.
+    if (showExitDialog) {
+        CustomAlertDialog(
+            text = "현재 검색한 물건에 대한 대리 위임은 미구현입니다.",
+            onClickConfirm = { showExitDialog = false },
+            onClickCancel = { showExitDialog = false }
+        )
+    }
+
     Box(
         Modifier
             .background(AppColors.WHITE)
@@ -57,9 +72,15 @@ fun ItemConfirmScreen(redirector: (String) -> Unit = {}, model: EstraderViewMode
             .verticalScroll(rememberScrollState())
     ) {
         Column {
-            TopAnchor(redirector, isMenuVisible, onMenuToggle = { isMenuVisible = !isMenuVisible })
+            TopAnchor(
+                redirector,
+//                isMenuVisible,
+                onMenuToggle = {
+//                    isMenuVisible = !isMenuVisible
+                }
+            )
             ItemBox(itemSearchData = itemSearchData, model = model)
-            ItemConfirmButton(redirector)
+            ItemConfirmButton(redirector) { showExitDialog = true }
         }
     }
 }
@@ -147,7 +168,10 @@ fun ItemBox(itemSearchData: ItemSearchData, model: EstraderViewModel) {
 
 }
 @Composable
-fun ItemConfirmButton(redirector: (String) -> Unit = {}) {
+fun ItemConfirmButton(
+    redirector: (String) -> Unit = {},
+    showExitDialog: () -> Unit
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -155,9 +179,7 @@ fun ItemConfirmButton(redirector: (String) -> Unit = {}) {
             .height(50.dp),
     ) {
         Button(
-            onClick = {
-                redirector("ItemSearchScreen")
-            },
+            onClick = showExitDialog,
             colors = ButtonDefaults.buttonColors(
                 containerColor = AppColors.ArrowRed
             ),
