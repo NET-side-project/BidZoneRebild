@@ -30,7 +30,7 @@ android {
         applicationId "kr.easw.bidgaza"
         minSdk 24
         targetSdk 35
-        versionCode 6
+        versionCode 1
         versionName app_version
     }
 
