@@ -1,0 +1,8 @@
+package kr.easw.bidgaza.data.enumeration
+
+enum class NetworkCommunicationState {
+    NETWORK_FAILURE,
+    AUTHORIZATION_FAILED,
+    BAD_REQUEST,
+    UNKNOWN_ERROR
+}
