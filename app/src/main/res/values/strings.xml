@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">Estrader 2</string>
+
+    <!-- Naver Maps Client ID -->
+    <string name="naver_maps_client_id">7inutxmd3x</string>
 </resources>

@@ -7,8 +7,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.PinDrop
 import androidx.compose.material.icons.outlined.Web
 import androidx.compose.material3.Icon
@@ -45,7 +45,7 @@ fun TopAnchor(
 //        }
         Row(Modifier.align(Alignment.CenterEnd)) {
             IconButton(
-                onClick = { redirector("webview?url=https://oncorp.kamco.or.kr:9449/program/courtauction-link.jsp") },
+                onClick = { redirector("webview?url=https://www.auction1.co.kr/") },
                 Modifier.size(50.dp)
             ) {
                 Icon(Icons.Outlined.Web, "WebView")
@@ -54,7 +54,7 @@ fun TopAnchor(
             IconButton(
                 onClick = { redirector("map") }, Modifier.size(50.dp)
             ) {
-                Icon(Icons.Outlined.PinDrop, "Contract")
+                Icon(Icons.Outlined.PinDrop, "Map")
             }
 //            IconButton(
 //                onClick = { }, Modifier.size(50.dp)
@@ -62,9 +62,9 @@ fun TopAnchor(
 //                Icon(Icons.Outlined.ShoppingBag, "Contract")
 //            }
             IconButton(
-                onClick = { redirector("profile") }, Modifier.size(50.dp)
+                onClick = { redirector("userinfochange") }, Modifier.size(50.dp)
             ) {
-                Icon(Icons.Outlined.Notifications, "Contract")
+                Icon(Icons.Default.AccountCircle, "Info")
             }
         }
     }
