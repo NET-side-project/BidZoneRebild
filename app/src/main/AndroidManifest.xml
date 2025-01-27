@@ -81,9 +81,10 @@
 
         <activity android:name=".activity.ErrorActivity" />
 
+        <!-- Naver Maps Client ID -->
         <meta-data
             android:name="com.naver.maps.map.CLIENT_ID"
-            android:value="7inutxmd3x" />
+            android:value="@string/naver_maps_client_id" />
 
         <service
             android:name=".handler.FirebaseHandler"

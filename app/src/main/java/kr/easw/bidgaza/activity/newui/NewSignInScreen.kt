@@ -165,11 +165,11 @@ private fun SignInToolBar(navigator: (String) -> Unit, loadingState: State<Boole
         Text(text = "회원가입", color = AppColors.BLACK, modifier = Modifier.clickable {
             if (!isLoading) navigator("member_type")
         })
-        Text(text = "아이디 찾기", color = AppColors.BLACK, modifier = Modifier.clickable {
-            if (!isLoading) navigator("findId")
-        })
-        Text(text = "비밀번호 찾기", color = AppColors.BLACK, modifier = Modifier.clickable {
-            if (!isLoading) navigator("findpw")
-        })
+//        Text(text = "아이디 찾기", color = AppColors.BLACK, modifier = Modifier.clickable {
+//            if (!isLoading) navigator("findId")
+//        })
+//        Text(text = "비밀번호 찾기", color = AppColors.BLACK, modifier = Modifier.clickable {
+//            if (!isLoading) navigator("findpw")
+//        })
     }
 }
