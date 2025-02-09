@@ -40,6 +40,16 @@ data class EstateSummary(
     val appraisalValue: Long,
 
     /**
+     * 경매 매물의 최저매각가격입니다.
+     */
+    val minimumSellValue: Long,
+
+    /**
+     * 경매 매물의 매각기일입니다.
+     */
+    val saleDate: String,
+
+    /**
      * 경매 매물의 형태입니다.
      * 이 매물이 어떠한 매물인지를 나타냅니다. 아파트와 토지와 같은 데이터가 있습니다.
      */
@@ -60,9 +70,4 @@ data class EstateSummary(
      * 이 값은 데이터가 비어있거나 여러 개의 URL을 가질 수 있습니다.
      */
     val photos: List<String>,
-
-    /**
-     * 경매 매물이 사이트에 올라온 기준 날짜입니다.
-     */
-    val standardDate: String,
 )

@@ -18,5 +18,6 @@ data class EstateDetail(
 data class EstateBidDetail(
     val appraisalValue: Long,
     val minimumSellValue: Long,
-    val droppedCount: Int
+    val droppedCount: Int,
+    val saleDate: String,
 )
