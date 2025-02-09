@@ -36,7 +36,7 @@ class RegisterRequest(
         val addressValidator = Validator().withRangeRestriction(10..128, "주소는 최소 10자, 최대 128자여야 합니다.")
 
         val corporationRegistrationNumberValidator =
-            Validator().withPatternMatchRule(Regex("[0-9]{6}[0-9]{7}"), "사업자등록번호는 6자리-7자리 형식이어야 합니다.")
+            Validator().withPatternMatchRule(Regex("[0-9]{3}[0-9]{2}[0-9]{5}"), "사업자등록번호는 3자리-2자리-5자리 형식이어야 합니다.")
 
         val preferredTypeValidator = Validator().withRangeRestriction(2..32, "선호 매물은 최소 2자, 최대 32자여야 합니다.")
             .withPatternWhitelist(Regex("[가-힣a-zA-Z0-9_]"), "선호 매물은 한글, 영문, 숫자, 언더바만 사용할 수 있습니다.")
