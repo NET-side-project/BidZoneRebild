@@ -597,12 +597,13 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
                             address = "경기도 성남시 분당구 미지로 113-4",
                             court = "Sample Court ${x}",
                             appraisalValue = 18287738991,
+                            minimumSellValue = 18287738991,
+                            saleDate = "날짜",
                             caseNumber = "Sample CaseId ${x}",
                             type = "상가, 오피스텔, 근린시설",
                             coordinateX = 35.1535741,
                             coordinateY = 129.0540614,
                             id = 1,
-                            standardDate = "날짜"
                         )
                     )
                 }

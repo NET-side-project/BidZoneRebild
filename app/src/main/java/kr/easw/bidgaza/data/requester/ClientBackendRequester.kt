@@ -56,7 +56,7 @@ class ClientBackendRequester(
         coordinateX: Double = 0.0,
         coordinateY: Double = 0.0,
         photos: List<String>,
-        standardDate: String,
+        saleDate: String,
         appraisalValue: Long,
         minimumSellValue: Long,
         droppedCount: Int,
@@ -76,16 +76,18 @@ class ClientBackendRequester(
                             court = court,
                             address = address,
                             appraisalValue = appraisalValue,
+                            minimumSellValue = minimumSellValue,
+                            saleDate = saleDate,
                             type = type,
                             coordinateX = coordinateX,
                             coordinateY = coordinateY,
                             photos = photos,
-                            standardDate = standardDate,
                         ),
                         bid = EstateBidDetail(
                             appraisalValue = appraisalValue,
                             minimumSellValue = minimumSellValue,
-                            droppedCount = droppedCount
+                            droppedCount = droppedCount,
+                            saleDate = saleDate
                         ),
                         note = note
                     )
