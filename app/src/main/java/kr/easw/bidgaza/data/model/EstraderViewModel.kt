@@ -41,7 +41,7 @@ class EstraderViewModel : ViewModel() {
     val isLoggedIn = mutableStateOf(false)
 
     //    val requester = Requester("https://estrader.easw.trinarywolf.net/")
-    val requester = Requester("https://api.thejk.store/")
+    val requester = Requester("https://easwc409.cbnu.ac.kr")
 
     val taskManager = ScopeTaskManager(viewModelScope)
 
