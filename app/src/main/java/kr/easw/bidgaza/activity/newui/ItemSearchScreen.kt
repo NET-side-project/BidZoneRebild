@@ -15,15 +15,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,8 +32,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -46,20 +49,16 @@ import kr.easw.bidgaza.data.model.EstraderViewModel
 @Composable
 @Preview
 fun ItemSearchScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewModel()) {
-//    var isMenuVisible by remember { mutableStateOf(false) }
     Column(
-        Modifier.background(AppColors.WHITE)
+        Modifier.background(AppColors.SoftBackground)
     ) {
         TopAnchor(
             redirector,
-//            isMenuVisible,
-            onMenuToggle = {
-//                isMenuVisible = !isMenuVisible
-            }
+            onMenuToggle = {}
         )
         Column(
             Modifier
-                .background(AppColors.WHITE)
+                .background(AppColors.SoftBackground)
                 .fillMaxSize(),
         ) {
             Sogae()
@@ -72,20 +71,25 @@ fun ItemSearchScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel
 fun Sogae() {
     Column(
         modifier = Modifier
-            .padding(10.dp)
+            .padding(vertical = 24.dp, horizontal = 20.dp)
             .fillMaxWidth(),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "의뢰하실 경매 사건을\n입력해주세요",
-            style = MaterialTheme.typography.headlineLarge,
-            fontSize = 36.sp,
-            color = AppColors.BLACK,
-            modifier = Modifier
+            text = "의뢰하실 경매 사건을",
+            fontSize = 28.sp,
+            fontWeight = FontWeight.Bold,
+            color = AppColors.TextPrimary
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = "입력해주세요",
+            fontSize = 28.sp,
+            fontWeight = FontWeight.Bold,
+            color = AppColors.AccentBlue
         )
     }
-
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -161,126 +165,174 @@ fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel) {
     )
 
     if (showErrorDialog) {
-        AlertDialog(onDismissRequest = { showErrorDialog = false },
-            title = { Text(text = "오류") },
-            text = { Text("없는 물건번호 입니다.") },
+        AlertDialog(
+            onDismissRequest = { showErrorDialog = false },
+            title = { Text(text = "오류", fontWeight = FontWeight.Bold) },
+            text = { Text("없는 물건번호 입니다.", color = AppColors.TextSecondary) },
             confirmButton = {
-                Button(onClick = { showErrorDialog = false }) {
-                    Text("확인")
+                Button(
+                    onClick = { showErrorDialog = false },
+                    colors = ButtonDefaults.buttonColors(AppColors.AccentBlue)
+                ) {
+                    Text("확인", color = AppColors.WHITE)
                 }
-            })
+            },
+            containerColor = AppColors.WHITE
+        )
     }
 
-    if (webUrl == null) {
-        Column(
-            modifier = Modifier
-                .padding(horizontal = 16.dp)
-                .fillMaxSize(),
-            verticalArrangement = Arrangement.Center,
-        ) {
-            Text(
-                text = "사건연도", fontSize = 14.sp, color = AppColors.BLACK, modifier = Modifier
-            )
-            TextField(
-                value = saYear,
-                onValueChange = { saYear = it },
-                colors = TextFieldDefaults.colors(
-                    unfocusedContainerColor = AppColors.WHITE, focusedContainerColor = AppColors.WHITE
-                ),
-                shape = RoundedCornerShape(10.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(60.dp),
-                singleLine = true,
-                placeholder = {
-                    Text(
-                        "타경 앞의 4자리 숫자 예) 2021", fontSize = 14.sp, color = AppColors.Gray700
-                    )
-                },
-                textStyle = TextStyle.Default.copy(fontSize = 12.sp)
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = "사건번호", fontSize = 14.sp, color = AppColors.BLACK, modifier = Modifier
-            )
-            TextField(
-                value = saSer,
-                onValueChange = { saSer = it },
-                colors = TextFieldDefaults.colors(
-                    unfocusedContainerColor = AppColors.WHITE, focusedContainerColor = AppColors.WHITE
-                ),
-                shape = RoundedCornerShape(10.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(60.dp),
-                singleLine = true,
-                placeholder = { Text("타경 뒤의 숫자 예) 12345", fontSize = 14.sp, color = AppColors.Gray700) },
-                textStyle = TextStyle.Default.copy(fontSize = 12.sp)
-            )
-            Spacer(modifier = Modifier.height(8.dp))
+    val textFieldColors = OutlinedTextFieldDefaults.colors(
+        focusedBorderColor = AppColors.AccentBlue,
+        unfocusedBorderColor = AppColors.DividerColor,
+        focusedLabelColor = AppColors.AccentBlue,
+        cursorColor = AppColors.AccentBlue,
+        focusedContainerColor = AppColors.WHITE,
+        unfocusedContainerColor = AppColors.WHITE
+    )
 
-            Text(
-                text = "관할법원", fontSize = 14.sp, color = AppColors.BLACK, modifier = Modifier
-            )
-            ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = {
-                expanded = !expanded
-            }) {
-                TextField(value = jiwonNm,
-                    onValueChange = {
-                        jiwonNm = it
-                        expanded = true
+    if (webUrl == null) {
+        Card(
+            modifier = Modifier
+                .padding(horizontal = 20.dp)
+                .fillMaxWidth()
+                .shadow(
+                    elevation = 8.dp,
+                    shape = RoundedCornerShape(20.dp),
+                    spotColor = AppColors.ShadowColor
+                ),
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(containerColor = AppColors.WHITE)
+        ) {
+            Column(
+                modifier = Modifier
+                    .padding(24.dp)
+                    .fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Text(
+                    text = "사건연도",
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = AppColors.TextPrimary
+                )
+                OutlinedTextField(
+                    value = saYear,
+                    onValueChange = { saYear = it },
+                    colors = textFieldColors,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    placeholder = {
+                        Text(
+                            "타경 앞의 4자리 숫자 예) 2021",
+                            fontSize = 14.sp,
+                            color = AppColors.TextMuted
+                        )
+                    }
+                )
+
+                Text(
+                    text = "사건번호",
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = AppColors.TextPrimary
+                )
+                OutlinedTextField(
+                    value = saSer,
+                    onValueChange = { saSer = it },
+                    colors = textFieldColors,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    placeholder = {
+                        Text(
+                            "타경 뒤의 숫자 예) 12345",
+                            fontSize = 14.sp,
+                            color = AppColors.TextMuted
+                        )
+                    }
+                )
+
+                Text(
+                    text = "관할법원",
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = AppColors.TextPrimary
+                )
+                ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = {
+                    expanded = !expanded
+                }) {
+                    OutlinedTextField(
+                        value = jiwonNm,
+                        onValueChange = {
+                            jiwonNm = it
+                            expanded = true
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .menuAnchor(),
+                        colors = textFieldColors,
+                        shape = RoundedCornerShape(12.dp),
+                        singleLine = true,
+                        placeholder = {
+                            Text(
+                                "법원을 입력해주세요",
+                                fontSize = 14.sp,
+                                color = AppColors.TextMuted
+                            )
+                        },
+                        trailingIcon = {
+                            ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
+                        }
+                    )
+
+                    val filteredCourtNames = courtNames.filter {
+                        it.contains(jiwonNm, ignoreCase = true)
+                    }
+
+                    DropdownMenu(
+                        expanded = expanded && filteredCourtNames.isNotEmpty(),
+                        onDismissRequest = { expanded = false },
+                        properties = PopupProperties(focusable = false)
+                    ) {
+                        filteredCourtNames.forEach { court ->
+                            DropdownMenuItem(
+                                text = { Text(court, color = AppColors.TextPrimary) },
+                                onClick = {
+                                    jiwonNm = court
+                                    expanded = false
+                                }
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Button(
+                    onClick = {
+                        if (saYear.isNotBlank() && saSer.isNotBlank() && jiwonNm.isNotBlank()) {
+                            webUrl = generateUrl(saYear, saSer, jiwonNm)
+                            Log.d("Generated URL", webUrl ?: "null")
+                        }
                     },
+                    enabled = saYear.isNotBlank() && saSer.isNotBlank() && jiwonNm.isNotBlank(),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = AppColors.AccentBlue,
+                        disabledContainerColor = AppColors.DividerColor
+                    ),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .menuAnchor(),
-                    colors = TextFieldDefaults.colors(
-                        unfocusedContainerColor = AppColors.WHITE, focusedContainerColor = AppColors.WHITE
-                    ),
-                    shape = RoundedCornerShape(10.dp),
-                    singleLine = true,
-                    placeholder = { Text("법원을 입력해주세요", fontSize = 12.sp, color = AppColors.Gray700) },
-                    trailingIcon = {
-                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
-                    })
-
-                val filteredCourtNames = courtNames.filter {
-                    it.contains(jiwonNm, ignoreCase = true)
-                }
-
-                DropdownMenu(
-                    expanded = expanded && filteredCourtNames.isNotEmpty(),
-                    onDismissRequest = { expanded = false },
-                    properties = PopupProperties(focusable = false)
+                        .height(52.dp),
+                    shape = RoundedCornerShape(14.dp)
                 ) {
-                    filteredCourtNames.forEach { court ->
-                        DropdownMenuItem(text = { Text(court) }, onClick = {
-                            jiwonNm = court
-                            expanded = false
-                        })
-                    }
+                    Text(
+                        "사건조회",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = AppColors.WHITE
+                    )
                 }
-            }
-
-            Spacer(modifier = Modifier.height(32.dp))
-            Button(
-                onClick = {
-                    if (saYear.isNotBlank() && saSer.isNotBlank() && jiwonNm.isNotBlank()) {
-                        webUrl = generateUrl(saYear, saSer, jiwonNm)
-                        Log.d("Generated URL", webUrl ?: "null")
-                    }
-                },
-                enabled = saYear.isNotBlank() && saSer.isNotBlank() && jiwonNm.isNotBlank(),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = AppColors.SECONDARY_MAIN_COLOR,
-                    disabledContainerColor = AppColors.Gray500
-                ),
-                modifier = Modifier
-                    .padding(top = 32.dp)
-                    .fillMaxWidth()
-                    .height(50.dp),
-                shape = RoundedCornerShape(10.dp)
-            ) {
-                Text("사건조회", fontSize = 16.sp)
             }
         }
     } else {
@@ -311,8 +363,9 @@ fun Search(redirector: (String) -> Unit = {}, model: EstraderViewModel) {
                     }
                 })
             Text(
-                "데이터를 불러오는 중입니다.", modifier = Modifier
-                    .fillMaxSize()
+                "데이터를 불러오는 중입니다.",
+                color = AppColors.TextSecondary,
+                modifier = Modifier
                     .align(Alignment.Center)
             )
         }

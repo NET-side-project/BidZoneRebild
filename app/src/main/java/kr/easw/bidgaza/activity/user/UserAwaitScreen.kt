@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kr.easw.bidgaza.activity.EstraderScreen
 import kr.easw.bidgaza.activity.animations.PingingLoadingIcon
 import kr.easw.bidgaza.data.AppColors
@@ -48,18 +49,24 @@ fun UserAwaitScreenInternal(
         lastData = dataReceived
     }
     UserAwaitScreenLayout(count, leftTime)
-    LaunchedEffect(Unit) {
+    LaunchedEffect(recruitmentId) {
         model.recruitmentDataForContract.eraseLastData(context)
         count = 0
-        while (leftTime > 0) {
-            delay(1000L)
-            leftTime -= 1
-        }
-        if (count == 0) {
-//            navigator("contractFailed", false)
-            navigator("confirmScreen/${recruitmentId}", false)
-        } else {
-            navigator("recruitmentResult/${dataReceived!!.id}", true)
+        try {
+            while (leftTime > 0 && isActive) {
+                delay(1000L)
+                leftTime -= 1
+            }
+            if (isActive) {
+                if (count == 0) {
+//                    navigator("contractFailed", false)
+                    navigator("confirmScreen/${recruitmentId}", false)
+                } else {
+                    navigator("recruitmentResult/${dataReceived!!.id}", true)
+                }
+            }
+        } catch (e: Exception) {
+            // Coroutine was cancelled, cleanup if needed
         }
     }
 }

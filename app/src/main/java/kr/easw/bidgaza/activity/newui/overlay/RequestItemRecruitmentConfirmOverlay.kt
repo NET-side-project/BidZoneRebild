@@ -57,28 +57,50 @@ fun RequestItemRecruitmentConfirmOverlay(
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             AlignedColumn(
                 Modifier
-                    .width(300.dp)
-                    .height(160.dp)
-                    .clip(RoundedCornerShape(15.dp))
+                    .width(320.dp)
+                    .clip(RoundedCornerShape(24.dp))
                     .background(Color.White)
-                    .padding(20.dp),
+                    .padding(28.dp),
 
                 ) {
+                Text(
+                    text = "매물 접수 신청",
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF1A1A1A)
+                )
+                
+                VerticalSpacer(16.dp)
+                
                 Text(buildAnnotatedString {
-                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                    withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = Color(0xFF424CFF))) {
                         append(data.summary.caseNumber)
                     }
                     append(" 매물에 접수 신청을 하시겠습니까?")
-                }, fontSize = 19.sp, lineHeight = 19.sp)
+                }, fontSize = 16.sp, lineHeight = 24.sp, color = Color(0xFF4A4A4A))
 
-                VerticalSpacer(20.dp)
+                VerticalSpacer(28.dp)
 
                 Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .height(60.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
+                    TextButton(
+                        onClick = { closeAction() },
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(52.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color(0xFFF5F5F5))
+                    ) {
+                        Text(
+                            "취소",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 16.sp,
+                            color = Color(0xFF666666)
+                        )
+                    }
+
                     TextButton(
                         onClick = {
                             val intent = Intent(context, UserMainPanelActivity::class.java)
@@ -86,26 +108,17 @@ fun RequestItemRecruitmentConfirmOverlay(
                             context.startActivity(intent)
                         },
                         modifier = Modifier
-                            .clip(
-                                RoundedCornerShape(15.dp)
-                            )
-                            .background(Color(66, 76, 255))
-                            .border(1.dp, Color.LightGray, RoundedCornerShape(15.dp))
-                            .padding(10.dp)
+                            .weight(1f)
+                            .height(52.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color(0xFF424CFF))
                     ) {
-                        Text("예", color = Color.White, fontWeight = FontWeight.ExtraBold)
-                    }
-
-                    TextButton(
-                        onClick = { closeAction() }, modifier = Modifier
-                            .clip(
-                                RoundedCornerShape(15.dp)
-                            )
-                            .background(Color.White)
-                            .border(1.dp, Color.LightGray, RoundedCornerShape(15.dp))
-                            .padding(10.dp)
-                    ) {
-                        Text("아니오", fontWeight = FontWeight.ExtraBold)
+                        Text(
+                            "확인",
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 16.sp
+                        )
                     }
                 }
             }

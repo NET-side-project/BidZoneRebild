@@ -23,4 +23,23 @@ object AppColors {
     val Gray300 = Color(0xFFE0E0E0)
     val Transparent = Color(0x00000000)
     val ArrowBlue = Color(0xFF3E8CE8)
+
+    // Modern Color Palette
+    val PrimaryDark = Color(0xFF1A1F36)
+    val PrimaryLight = Color(0xFF2D3748)
+    val AccentBlue = Color(0xFF667EEA)
+    val AccentPurple = Color(0xFF764BA2)
+    val AccentGradientStart = Color(0xFF667EEA)
+    val AccentGradientEnd = Color(0xFF764BA2)
+    val SoftBackground = Color(0xFFF7F8FC)
+    val CardBackground = Color(0xFFFFFFFF)
+    val TextPrimary = Color(0xFF1A1F36)
+    val TextSecondary = Color(0xFF718096)
+    val TextMuted = Color(0xFFA0AEC0)
+    val DividerColor = Color(0xFFE2E8F0)
+    val ShadowColor = Color(0x1A000000)
+    val SuccessGreen = Color(0xFF48BB78)
+    val WarningOrange = Color(0xFFED8936)
+    val SoftBlue = Color(0xFFEBF4FF)
+    val SoftPurple = Color(0xFFF3E8FF)
 }

@@ -34,51 +34,15 @@ fun AnimatedInputPrice(
     modifier: Modifier = Modifier
 ) {
     val priceFormat = DecimalFormat("#,###원")
-    var oldPrice by remember { mutableLongStateOf(price) }
-    SideEffect { oldPrice = price }
     val priceString = priceFormat.format(price)
-    Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        priceString.forEachIndexed { index, char ->
-            if ((!char.isDigit() && char.toString() != "원") || (index == priceString.length - 2 && price >= oldPrice)) {
-                AnimatedContent(
-                    targetState = "$char$index",
-                    transitionSpec = {
-                        if (char.toString() != ",") {
-                            (slideInVertically { -it } + fadeIn(tween(800))).togetherWith(
-                                slideOutVertically { -it } + fadeOut(tween(800)))
-                        } else {
-                            (slideInHorizontally { -it } + fadeIn(tween(800))).togetherWith(
-                                slideOutHorizontally { -it } + fadeOut(tween(800)))
-                        }
-                    }, label = ""
-                ) { state ->
-                    Text(
-                        text = state.first().toString(),
-                        fontSize = 35.sp,
-                        color = Color.Black,
-                        fontWeight = FontWeight.ExtraBold,
-                        modifier = Modifier
-                            .padding(bottom = 15.dp/2),
-                        textAlign = TextAlign.Center,
-                        softWrap = false
-                    )
-                }
-            } else {
-                Text(
-                    text = char.toString(),
-                    fontSize = 35.sp,
-                    color = Color.Black,
-                    fontWeight = FontWeight.ExtraBold,
-                    modifier = Modifier
-                        .padding(top = REGULAR_ELEMENT_PADDING)
-                        .padding(bottom = 30.dp),
-                    textAlign = TextAlign.Center,
-                    softWrap = false
-                )
-            }
-        }
-    }
+    
+    Text(
+        text = priceString,
+        fontSize = 35.sp,
+        color = Color.Black,
+        fontWeight = FontWeight.ExtraBold,
+        textAlign = TextAlign.Center,
+        softWrap = false,
+        modifier = modifier
+    )
 }

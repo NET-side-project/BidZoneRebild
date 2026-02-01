@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentSize
@@ -44,52 +45,71 @@ private val DIGITS = listOf(
 fun PriceInputPanelInternal(priceState: MutableState<Long> = mutableLongStateOf(0L)) {
     val context = LocalContext.current
     val price by priceState
-    HorizontalAlignedColumn(Modifier.containerContents()) {
-        AnimatedInputPrice(price = price, modifier = Modifier)
-        LocalizedNumberDisplay(priceState)
-        DigitPanel(context = context, state = priceState)
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        // 가격 표시 영역
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            AnimatedInputPrice(
+                price = price,
+                modifier = Modifier
+            )
+            
+            // 한글 표기
+            LocalizedNumberDisplay(priceState)
+        }
+        
+        // 숫자 키패드
+        DigitPanel(
+            context = context,
+            state = priceState,
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
 
 @Composable
 private fun LocalizedNumberDisplay(state: State<Long>) {
     val value by state
-    Column(
-        modifier = Modifier
-            .wrapContentSize()
-            .border(1.dp, AppColors.SUB_COLOR, RoundedCornerShape(20.dp)),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            text = convertNumberToKorean(value),
-            fontSize = 15.sp,
-            fontWeight = FontWeight.ExtraBold,
-            modifier = Modifier
-                .padding(start = 10.dp)
-                .padding(end = 10.dp),
-            textAlign = TextAlign.Center
-        )
-    }
+    Text(
+        text = convertNumberToKorean(value),
+        fontSize = 14.sp,
+        fontWeight = FontWeight.Medium,
+        color = Color(0xFF666666),
+        modifier = Modifier.padding(vertical = 8.dp),
+        textAlign = TextAlign.Center
+    )
 }
 
 @Composable
-private fun DigitPanel(context: Context, state: MutableState<Long>) {
+private fun DigitPanel(
+    context: Context,
+    state: MutableState<Long>,
+    modifier: Modifier = Modifier
+) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(3),
-        modifier = Modifier
-            .containerContents()
-            .padding(top = REGULAR_ELEMENT_PADDING)
+        modifier = modifier
     ) {
         items(DIGITS.size) { index ->
             val digit = DIGITS[index]
-            Text(text = digit ?: "삭제",
-                fontSize = 30.sp,
-                color = Color.Black,
-                fontWeight = FontWeight.ExtraBold,
+            Text(
+                text = digit ?: "삭제",
+                fontSize = 32.sp,
+                color = if (digit != null) Color(0xFF1A1A1A) else Color(0xFFFF4444),
+                fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
-                    .heightIn(REGULAR_ELEMENT_PADDING * 3)
-                    .clickable { onClickDigit(context, state, digit) })
+                    .heightIn(72.dp)
+                    .clickable { onClickDigit(context, state, digit) }
+                    .padding(vertical = 16.dp)
+            )
         }
     }
 }

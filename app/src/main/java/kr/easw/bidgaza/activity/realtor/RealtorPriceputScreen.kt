@@ -18,7 +18,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kr.easw.bidgaza.activity.EstraderScreen
 import kr.easw.bidgaza.activity.component.DebouncedButton
 import kr.easw.bidgaza.activity.component.PriceInputPanel
@@ -87,7 +89,7 @@ private fun applyToRecruitment(
             context.toastShort("입찰에 실패했습니다.")
             navigator("realtorAwait")
         }.onRight {
-            runBlocking {
+            CoroutineScope(Dispatchers.IO).launch {
                 model.dealerDataForContract.eraseLastData(context)
                 model.contractDataForContract.eraseLastData(context)
             }

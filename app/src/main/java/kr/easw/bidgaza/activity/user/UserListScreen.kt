@@ -28,7 +28,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -200,33 +199,28 @@ private fun RowScope.UserListScreenItemRowDescription(item: EstateSummary) {
 @Composable
 fun HeartIcon() {
     var isLiked by remember { mutableStateOf(false) }
-    val coroutineScope = rememberCoroutineScope()
     val scale = remember { Animatable(1f) }
     var firstLaunch by remember { mutableStateOf(true) }
 
     // Define animated values
     val tint by animateColorAsState(
         targetValue = if (isLiked) Color.Red else Color.Gray,
-        animationSpec = tween(durationMillis = 300)
+        animationSpec = tween(durationMillis = 300),
+        label = "heartTint"
     )
 
     LaunchedEffect(isLiked) {
         if (firstLaunch) {
             firstLaunch = false
         } else {
-            coroutineScope.launch {
-                scale.animateTo(1.2f, animationSpec = tween(200))
-                scale.animateTo(1f, animationSpec = tween(200))
-            }
+            scale.animateTo(1.2f, animationSpec = tween(200))
+            scale.animateTo(1f, animationSpec = tween(200))
         }
     }
+    
     IconButton(
         onClick = {
-            coroutineScope.launch {
-                isLiked = !isLiked
-                scale.animateTo(1.2f, animationSpec = tween(200))
-                scale.animateTo(1f, animationSpec = tween(200))
-            }
+            isLiked = !isLiked
         },
         modifier = Modifier
             .size(24.dp * scale.value)

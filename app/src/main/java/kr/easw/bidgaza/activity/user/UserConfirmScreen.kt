@@ -175,7 +175,7 @@ private fun UserConfirmScreenLayout(
                         20.sp, AppColors.BLACK, FontWeight.Bold
                     )
                     WrappedText(
-                        "매각 기일 : 2024년 7월 21일",
+                        "매각 기일 : ${itemData.bid.saleDate}",
                         20.sp, AppColors.BLACK, FontWeight.Bold
                     )
                     WrappedText(

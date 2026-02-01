@@ -42,32 +42,47 @@ fun UserPriceInputScreenInternal(
     model: EstraderViewModel = viewModel()
 ) {
     val context = LocalContext.current
-    AlignedColumn(modifier = Modifier.fillMaxSize()) {
+    AlignedColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 24.dp, vertical = 16.dp)
+    ) {
         val pricingState = remember { mutableLongStateOf(0L) }
         val pricing by pricingState
-        HorizontalAlignedColumn {
-            Text(
-                text = "입찰 신청 가격",
-                fontSize = 20.sp,
-                color = Color.Black,
-                fontWeight = FontWeight.ExtraBold,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = REGULAR_ELEMENT_PADDING * 3),
-                textAlign = TextAlign.Center
-            )
+        
+        // 헤더
+        Text(
+            text = "입찰 가격 입력",
+            fontSize = 22.sp,
+            color = Color(0xFF1A1A1A),
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 8.dp, bottom = 20.dp),
+            textAlign = TextAlign.Center
+        )
+        
+        // 가격 입력 패널
+        HorizontalAlignedColumn(modifier = Modifier.weight(1f)) {
             EstraderScreen.Component.PriceInputPanel(pricingState)
+        }
 
-            DebouncedButton(
-                onClick = { onRequestRecruitment(context, model, navigator, itemId, pricing) },
-                modifier = Modifier
-                    .containerContents()
-                    .padding(20.dp),
-                colors = ButtonDefaults.buttonColors(AppColors.MAIN_COLOR),
-                shape = RoundedCornerShape(10.dp)
-            ) {
-                Text(text = "위임 신청", fontSize = 20.sp, color = Color.White)
-            }
+        // 하단 버튼
+        DebouncedButton(
+            onClick = { onRequestRecruitment(context, model, navigator, itemId, pricing) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 12.dp, bottom = 8.dp),
+            colors = ButtonDefaults.buttonColors(Color(0xFF424CFF)),
+            shape = RoundedCornerShape(12.dp)
+        ) {
+            Text(
+                text = "위임 신청",
+                fontSize = 18.sp,
+                color = Color.White,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(vertical = 4.dp)
+            )
         }
     }
 }

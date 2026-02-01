@@ -1,6 +1,9 @@
 package kr.easw.bidgaza.activity.newui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
@@ -34,14 +37,19 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.ArrowDropUp
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.rounded.BookmarkAdd
 import androidx.compose.material.icons.rounded.BookmarkAdded
 import androidx.compose.material.icons.rounded.Bookmarks
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -55,6 +63,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -79,34 +90,17 @@ import kr.easw.bidgaza.util.VerticalSpacer
 @Preview
 fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = viewModel()) {
     val scrollState = rememberLazyListState()
-    // 사이드 알림탭으로 통일 예정
-    val sampleStatus = listOf<Triple<Color, String, @Composable () -> Unit>>(
-//        Triple(Color.Red, "5월 31일 오후 3시에 정기 정검이 예정되어 있습니다.") {
-//            Icon(
-//                Icons.Outlined.Warning,
-//                "Warning",
-//                tint = AppColors.WHITE,
-//                modifier = Modifier.size(16.dp)
-//            )
-//        },
-//        Triple(Color(119, 191, 146), "2명의 중개사가 당신의 매물에 관심을 보이고 있습니다.") {
-//            Icon(Icons.Outlined.Boy, "Warning", tint = AppColors.WHITE, modifier = Modifier.size(16.dp))
-//        },
-    )
-//    var isMenuVisible by remember { mutableStateOf(false) }
+    val sampleStatus = listOf<Triple<Color, String, @Composable () -> Unit>>()
+
     Box(
         Modifier
-//            .background(AppColors.NAVER_BACKGROUND)
-            .background(AppColors.WHITE)
+            .background(AppColors.SoftBackground)
             .fillMaxSize()
     ) {
         Column {
             TopAnchor(
                 redirector,
-//            isMenuVisible,
-                onMenuToggle = {
-//                    isMenuVisible = !isMenuVisible
-                }
+                onMenuToggle = {}
             )
             LazyColumn(
                 state = scrollState,
@@ -123,17 +117,110 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
                             StatusComponent(it.first, it.second, it.third)
                             VerticalSpacer(10.dp)
                         }
-                        HelloUserComponent(redirector)
-                        VerticalSpacer(20.dp)
+                        // Hero Section
+                        HeroSection(redirector)
+                        VerticalSpacer(24.dp)
                         TrendingScreen(model, redirector)
-                        VerticalSpacer(20.dp)
-//                        BiddingProcessLayout()
-                        VerticalSpacer(20.dp)
+                        VerticalSpacer(24.dp)
                         FrequencyAskComponent()
+                        VerticalSpacer(32.dp)
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun HeroSection(navigator: (String) -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp)
+    ) {
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .shadow(
+                    elevation = 8.dp,
+                    shape = RoundedCornerShape(20.dp),
+                    spotColor = AppColors.AccentBlue.copy(alpha = 0.15f)
+                ),
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(containerColor = AppColors.WHITE)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(24.dp)
+            ) {
+                // Gradient accent bar
+                Box(
+                    modifier = Modifier
+                        .width(40.dp)
+                        .height(4.dp)
+                        .clip(RoundedCornerShape(2.dp))
+                        .background(
+                            Brush.horizontalGradient(
+                                colors = listOf(AppColors.AccentBlue, AppColors.AccentPurple)
+                            )
+                        )
+                )
+                VerticalSpacer(16.dp)
+                Text(
+                    "부동산 경매의\n든든한 파트너",
+                    fontSize = 26.sp,
+                    color = AppColors.TextPrimary,
+                    fontWeight = FontWeight.Bold,
+                    lineHeight = 34.sp
+                )
+                VerticalSpacer(8.dp)
+                Text(
+                    "지금 바로 원하는 매물을 검색해보세요",
+                    fontSize = 14.sp,
+                    color = AppColors.TextSecondary,
+                    fontWeight = FontWeight.Normal
+                )
+                VerticalSpacer(20.dp)
+                ModernSearchBar(navigator = navigator)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ModernSearchBar(navigator: (String) -> Unit) {
+    var searchText by remember { mutableStateOf("") }
+
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { navigator("ItemSearchScreen") },
+        shape = RoundedCornerShape(16.dp),
+        color = AppColors.SoftBackground,
+        shadowElevation = 0.dp
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                Icons.Default.Search,
+                contentDescription = "Search",
+                tint = AppColors.AccentBlue,
+                modifier = Modifier.size(22.dp)
+            )
+            HorizontalSpacer(12.dp)
+            Text(
+                "지역, 매물 유형으로 검색",
+                fontSize = 14.sp,
+                color = AppColors.TextMuted
+            )
+        }
+    }
+}
 
 //        AnimatedVisibility(
 //            visible = isMenuVisible,
@@ -226,117 +313,64 @@ fun NewMainScreen(redirector: (String) -> Unit = {}, model: EstraderViewModel = 
 //                }
 //            }
 //        }
-    }
-}
+
+
 
 @Composable
 private fun BiddingProcessLayout() {
     Column(
         Modifier
-            .padding(horizontal = 30.dp)
+            .padding(horizontal = 20.dp)
     ) {
         Row(
             Modifier
                 .fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Row(
-                Modifier
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(AppColors.NAVER_BACKGROUND)
-                    .padding(10.dp)
-                    .weight(1f)
-            ) {
-                Column(
+            listOf(
+                Triple(Icons.Rounded.BookmarkAdd, "계약 시작", AppColors.SoftBlue),
+                Triple(Icons.Rounded.Bookmarks, "계약 중", AppColors.SoftPurple),
+                Triple(Icons.Rounded.BookmarkAdded, "계약 완료", AppColors.SoftBackground)
+            ).forEach { (icon, label, bgColor) ->
+                Card(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(10.dp)
+                        .weight(1f)
+                        .shadow(
+                            elevation = 4.dp,
+                            shape = RoundedCornerShape(16.dp),
+                            spotColor = AppColors.ShadowColor
+                        ),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = AppColors.WHITE)
                 ) {
-                    Icon(
-                        Icons.Rounded.BookmarkAdd,
+                    Column(
                         modifier = Modifier
-                            .align(Alignment.CenterHorizontally)
-                            .size(32.dp),
-                        contentDescription = "계약 시작"
-                    )
-
-                    VerticalSpacer(10.dp)
-
-                    Text(
-                        "계약 시작",
-                        modifier = Modifier
-                            .align(Alignment.CenterHorizontally),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Normal,
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.width(10.dp))
-
-            Row(
-                Modifier
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(AppColors.NAVER_BACKGROUND)
-                    .padding(10.dp)
-                    .weight(1f)
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(10.dp)
-                ) {
-                    Icon(
-                        Icons.Rounded.Bookmarks,
-                        modifier = Modifier
-                            .align(Alignment.CenterHorizontally)
-                            .size(32.dp),
-                        contentDescription = "계약 중"
-                    )
-
-                    VerticalSpacer(10.dp)
-
-                    Text(
-                        "계약 중",
-                        modifier = Modifier
-                            .align(Alignment.CenterHorizontally),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Normal,
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.width(10.dp))
-
-            Row(
-                Modifier
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(AppColors.NAVER_BACKGROUND)
-                    .padding(10.dp)
-                    .weight(1f)
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(10.dp)
-                ) {
-                    Icon(
-                        Icons.Rounded.BookmarkAdded,
-                        modifier = Modifier
-                            .align(Alignment.CenterHorizontally)
-                            .size(32.dp),
-                        contentDescription = "계약 완료"
-                    )
-
-                    VerticalSpacer(10.dp)
-
-                    Text(
-                        "계약 완료",
-                        modifier = Modifier
-                            .align(Alignment.CenterHorizontally),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Normal,
-                    )
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(48.dp)
+                                .clip(CircleShape)
+                                .background(bgColor),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                icon,
+                                modifier = Modifier.size(24.dp),
+                                contentDescription = label,
+                                tint = AppColors.AccentBlue
+                            )
+                        }
+                        VerticalSpacer(12.dp)
+                        Text(
+                            label,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = AppColors.TextPrimary
+                        )
+                    }
                 }
             }
         }
@@ -346,117 +380,145 @@ private fun BiddingProcessLayout() {
 @Composable
 private fun WeeklyItemStats() {
     Column(
-        Modifier
-            .padding(horizontal = 30.dp)
+        Modifier.padding(horizontal = 20.dp)
     ) {
         Row(
-            Modifier
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Row(
-                Modifier
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(AppColors.NAVER_BACKGROUND)
-                    .border(0.dp, AppColors.WHITE, RoundedCornerShape(12.dp))
-                    .padding(10.dp)
-                    .align(alignment = Alignment.CenterVertically)
+            // 추가 물건 카드
+            Card(
+                modifier = Modifier
                     .weight(1f)
+                    .shadow(
+                        elevation = 6.dp,
+                        shape = RoundedCornerShape(16.dp),
+                        spotColor = AppColors.ShadowColor
+                    ),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = AppColors.WHITE)
             ) {
-                Column {
+                Column(
+                    modifier = Modifier.padding(16.dp)
+                ) {
                     Text(
-                        "지난 거래 물건 대비",
+                        "지난 거래 대비",
                         fontSize = 12.sp,
-                        color = AppColors.Gray700,
+                        color = AppColors.TextSecondary,
                         fontWeight = FontWeight.Normal,
                     )
+                    VerticalSpacer(8.dp)
                     Row(
-                        Modifier.padding(top = 5.dp, bottom = 10.dp)
-                    )
-                    {
-                        Icon(
-                            Icons.Default.ArrowDropUp,
-                            "ArrowDropUp",
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
                             modifier = Modifier
-                                .size(24.dp),
-                            tint = AppColors.ArrowRed
-
-                        )
+                                .size(28.dp)
+                                .clip(CircleShape)
+                                .background(AppColors.ArrowRed.copy(alpha = 0.1f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                Icons.Default.ArrowDropUp,
+                                "ArrowDropUp",
+                                modifier = Modifier.size(20.dp),
+                                tint = AppColors.ArrowRed
+                            )
+                        }
+                        HorizontalSpacer(8.dp)
                         Text(
                             "추가 물건",
-                            fontSize = 14.sp,
+                            fontSize = 13.sp,
                             color = AppColors.ArrowRed,
-                            fontWeight = FontWeight.ExtraBold
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
-                    Row {
+                    VerticalSpacer(12.dp)
+                    Row(
+                        verticalAlignment = Alignment.Bottom
+                    ) {
                         Text(
                             text = "0",
-                            fontSize = 24.sp,
-                            color = AppColors.Gray700,
+                            fontSize = 28.sp,
+                            color = AppColors.TextPrimary,
                             fontWeight = FontWeight.Bold
                         )
+                        HorizontalSpacer(4.dp)
                         Text(
-                            text = " 건",
-                            fontSize = 12.sp,
-                            color = AppColors.Gray700,
+                            text = "건",
+                            fontSize = 14.sp,
+                            color = AppColors.TextSecondary,
                             fontWeight = FontWeight.Normal,
-                            modifier = Modifier.padding(top = 10.dp)
+                            modifier = Modifier.padding(bottom = 4.dp)
                         )
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.width(10.dp))
-
-            Row(
-                Modifier
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(AppColors.NAVER_BACKGROUND)
-                    .border(0.dp, AppColors.WHITE, RoundedCornerShape(12.dp))
-                    .padding(10.dp)
-                    .align(alignment = Alignment.CenterVertically)
+            // 마감된 물건 카드
+            Card(
+                modifier = Modifier
                     .weight(1f)
+                    .shadow(
+                        elevation = 6.dp,
+                        shape = RoundedCornerShape(16.dp),
+                        spotColor = AppColors.ShadowColor
+                    ),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = AppColors.WHITE)
             ) {
-                Column {
+                Column(
+                    modifier = Modifier.padding(16.dp)
+                ) {
                     Text(
-                        "지난 거래 물건 대비",
+                        "지난 거래 대비",
                         fontSize = 12.sp,
-                        color = AppColors.Gray700,
+                        color = AppColors.TextSecondary,
                         fontWeight = FontWeight.Normal,
                     )
+                    VerticalSpacer(8.dp)
                     Row(
-                        Modifier.padding(top = 5.dp, bottom = 10.dp)
-                    )
-                    {
-                        Icon(
-                            Icons.Default.ArrowDropDown,
-                            "ArrowDropUp",
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
                             modifier = Modifier
-                                .size(24.dp),
-                            tint = AppColors.ArrowBlue
-
-                        )
+                                .size(28.dp)
+                                .clip(CircleShape)
+                                .background(AppColors.ArrowBlue.copy(alpha = 0.1f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                Icons.Default.ArrowDropDown,
+                                "ArrowDropDown",
+                                modifier = Modifier.size(20.dp),
+                                tint = AppColors.ArrowBlue
+                            )
+                        }
+                        HorizontalSpacer(8.dp)
                         Text(
                             "마감된 물건",
-                            fontSize = 14.sp,
+                            fontSize = 13.sp,
                             color = AppColors.ArrowBlue,
-                            fontWeight = FontWeight.ExtraBold
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
-                    Row {
+                    VerticalSpacer(12.dp)
+                    Row(
+                        verticalAlignment = Alignment.Bottom
+                    ) {
                         Text(
                             text = "0",
-                            fontSize = 24.sp,
-                            color = AppColors.Gray700,
+                            fontSize = 28.sp,
+                            color = AppColors.TextPrimary,
                             fontWeight = FontWeight.Bold
                         )
+                        HorizontalSpacer(4.dp)
                         Text(
-                            text = " 건",
-                            fontSize = 12.sp,
-                            color = AppColors.Gray700,
+                            text = "건",
+                            fontSize = 14.sp,
+                            color = AppColors.TextSecondary,
                             fontWeight = FontWeight.Normal,
-                            modifier = Modifier.padding(top = 10.dp)
+                            modifier = Modifier.padding(bottom = 4.dp)
                         )
                     }
                 }
@@ -474,107 +536,34 @@ private fun Modifier.noIndicationClickable(onClick: () -> Unit) = clickable(
 
 @Composable
 private fun StatusComponent(color: Color, text: String, icon: @Composable () -> Unit) {
-    Box(
-        Modifier
+    Card(
+        modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp)
-            .clip(RoundedCornerShape(20.dp))
-            .background(color)
-            .padding(horizontal = 10.dp, vertical = 10.dp),
-        contentAlignment = Alignment.CenterStart
+            .padding(horizontal = 20.dp),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = color)
     ) {
-        VerticalSpacer(20.dp)
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            HorizontalSpacer(10.dp)
-            icon()
-            HorizontalSpacer(10.dp)
-            Text(text = text, fontSize = 11.sp, color = AppColors.WHITE)
-        }
-        IconButton(
-            onClick = { /*TODO*/ }, modifier = Modifier
-                .align(Alignment.CenterEnd)
-                .size(16.dp)
-        ) {
-            Icon(Icons.Default.Clear, "Clear", tint = AppColors.WHITE)
-        }
-    }
-}
-
-@Composable
-private fun SearchScreen(navigator: (String) -> Unit) {
-    var searchText by remember { mutableStateOf("") }
-
-    VerticalSpacer(20.dp)
-    Box(
-        Modifier
-            .clickable { navigator("ItemSearchScreen") }
-            .fillMaxWidth()
-            .border(
-                width = 1.dp,
-                color = AppColors.DEFAULT_COLOR,
-                shape = RoundedCornerShape(10.dp)
-            )
-    ) {
-        TextField(
-            enabled = false,
-            value = searchText,
-            onValueChange = { searchText = it },
-            colors = TextFieldDefaults.colors(
-                unfocusedContainerColor = AppColors.WHITE,
-                focusedContainerColor = AppColors.WHITE,
-                disabledContainerColor = AppColors.WHITE,
-                unfocusedIndicatorColor = AppColors.Transparent,
-                focusedIndicatorColor = AppColors.Transparent,
-            ),
-            shape = RoundedCornerShape(10.dp),
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(50.dp)
-                .background(AppColors.WHITE),
-            singleLine = true,
-            placeholder = {
-                Text(
-                    "검색어를 입력해주세요.",
-                    fontSize = 12.sp,
-                    lineHeight = 12.sp,
-                    color = AppColors.Gray500
-                )
-            },
-            textStyle = TextStyle.Default.copy(fontSize = 12.sp, lineHeight = 12.sp)
-        )
-//        IconButton(
-//            onClick = {},
-//            modifier = Modifier
-//                .align(Alignment.CenterEnd)
-//                .background(AppColors.WHITE)
-//        ) {
-            Icon(
-                Icons.Default.Search,
-                "Search",
-                modifier = Modifier
-                    .padding(10.dp)
-                    .align(Alignment.CenterEnd)
-                    .background(AppColors.WHITE)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            icon()
+            HorizontalSpacer(12.dp)
+            Text(
+                text = text,
+                fontSize = 13.sp,
+                color = AppColors.WHITE,
+                modifier = Modifier.weight(1f)
             )
-//        }
-    }
-}
-
-@Composable
-private fun HelloUserComponent(navigator: (String) -> Unit) {
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 30.dp)
-    ) {
-        VerticalSpacer(10.dp)
-        Text(
-            "부동산 경매의 든든한 파트너, 지금 만나보세요.",
-            fontSize = 18.sp,
-            color = AppColors.BLACK,
-            fontWeight = FontWeight.ExtraBold
-        )
-        SearchScreen(navigator = navigator)
+            IconButton(
+                onClick = { },
+                modifier = Modifier.size(20.dp)
+            ) {
+                Icon(Icons.Default.Clear, "Clear", tint = AppColors.WHITE.copy(alpha = 0.8f))
+            }
+        }
     }
 }
 
@@ -583,10 +572,6 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
     val context = LocalContext.current
     val authData by state.authenticator.acquireAuthenticationLastData(context).observeAsState()
 
-    var isFavorited by remember { mutableStateOf(false) }
-    val onIconClick: () -> Unit = {
-        isFavorited = !isFavorited //추후 찜 목록 API 구성
-    }
     var sampleItems by remember {
         mutableStateOf(
             mutableListOf<EstateSummary>().apply {
@@ -622,28 +607,56 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
     Column(
         Modifier
             .wrapContentHeight()
-            .clip(RoundedCornerShape(10.dp))
-            .padding(horizontal = 30.dp)
+            .padding(horizontal = 20.dp)
     ) {
         val pagerState = rememberPagerState {
             sampleItems.size
         }
-        Text(
-            "요즘 뜨는 매물", fontSize = 18.sp, color = AppColors.BLACK, fontWeight = FontWeight.ExtraBold
-        )
-        VerticalSpacer(15.dp)
+        
+        // Section Header with gradient accent
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .width(4.dp)
+                    .height(24.dp)
+                    .clip(RoundedCornerShape(2.dp))
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(AppColors.AccentBlue, AppColors.AccentPurple)
+                        )
+                    )
+            )
+            HorizontalSpacer(12.dp)
+            Text(
+                "요즘 뜨는 매물",
+                fontSize = 20.sp,
+                color = AppColors.TextPrimary,
+                fontWeight = FontWeight.Bold
+            )
+        }
+        VerticalSpacer(16.dp)
+        
         HorizontalPager(
             modifier = Modifier.fillMaxWidth(),
             state = pagerState,
-            contentPadding = PaddingValues(end = 30.dp),
-            pageSpacing = 20.dp
-        ) {
-            val item = sampleItems[it]
-            Box(
-                Modifier
-                    .clip(RoundedCornerShape(10.dp))
+            contentPadding = PaddingValues(end = 20.dp),
+            pageSpacing = 16.dp
+        ) { index ->
+            val item = sampleItems[index]
+            var isFavorited by remember { mutableStateOf(false) }
+            
+            Card(
+                modifier = Modifier
                     .fillMaxWidth()
-                    .height(200.dp)
+                    .height(220.dp)
+                    .shadow(
+                        elevation = 8.dp,
+                        shape = RoundedCornerShape(20.dp),
+                        spotColor = AppColors.ShadowColor
+                    )
                     .clickable {
                         if (authData?.isLoggedIn == true) {
                             navigator("map/${item.id}")
@@ -651,70 +664,127 @@ private fun TrendingScreen(state: EstraderViewModel, navigator: (String) -> Unit
                             navigator("signin")
                         }
                     },
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = AppColors.WHITE)
             ) {
-                Image(
-                    painter = rememberAsyncImagePainter(
-                        item.photos[0],
-                        placeholder = painterResource(id = R.drawable.background_temp),
-                        error = painterResource(id = R.drawable.background_temp)
-                    ),
-                    contentDescription = "Image",
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .clip(RoundedCornerShape(10.dp))
-                        .border(1.dp, AppColors.Gray300),
-                    contentScale = ContentScale.FillBounds
-                )
-                Icon(
-                    Icons.Filled.Favorite,
-                    contentDescription = if (isFavorited) "Favorited" else "Unfavorite",
-                    modifier = Modifier
-                        .padding(top = 10.dp, end = 10.dp)
-                        .size(32.dp)
-                        .align(Alignment.TopEnd)
-                        .clickable { onIconClick() },
-                    tint = if (isFavorited) AppColors.ArrowRed else AppColors.Gray500
-                )
-                Column(
-                    Modifier
-                        .padding(start = 10.dp, bottom = 10.dp)
-                        .background(AppColors.BLACK)
-                        .border(1.dp, AppColors.WHITE)
-                        .padding(5.dp)
-                        .align(Alignment.BottomStart)
-                ) {
-                    Text(
-                        text = item.address,
-                        color = AppColors.WHITE,
-                        fontSize = 10.sp,
-                        lineHeight = 10.sp
+                Box(modifier = Modifier.fillMaxSize()) {
+                    // Image
+                    Image(
+                        painter = rememberAsyncImagePainter(
+                            item.photos[0],
+                            placeholder = painterResource(id = R.drawable.background_temp),
+                            error = painterResource(id = R.drawable.background_temp)
+                        ),
+                        contentDescription = "Image",
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Crop
                     )
-                    Text(
-                        text = PRICE_FORMAT.format(item.appraisalValue),
-                        color = AppColors.Gray300,
-                        fontSize = 8.sp,
-                        lineHeight = 8.sp
+                    
+                    // Gradient overlay
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(
+                                Brush.verticalGradient(
+                                    colors = listOf(
+                                        Color.Transparent,
+                                        Color.Black.copy(alpha = 0.7f)
+                                    ),
+                                    startY = 100f
+                                )
+                            )
                     )
+                    
+                    // Favorite button
+                    val heartColor by animateColorAsState(
+                        targetValue = if (isFavorited) AppColors.ArrowRed else AppColors.TextSecondary,
+                        animationSpec = tween(300),
+                        label = "heartColor"
+                    )
+                    Box(
+                        modifier = Modifier
+                            .padding(10.dp)
+                            .size(32.dp)
+                            .align(Alignment.TopEnd)
+                            .clip(CircleShape)
+                            .background(AppColors.WHITE.copy(alpha = 0.95f))
+                            .clickable { isFavorited = !isFavorited },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            if (isFavorited) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                            contentDescription = "Favorite",
+                            tint = heartColor,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                    
+                    // Info overlay
+                    Column(
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .padding(16.dp)
+                    ) {
+                        // Type badge
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = AppColors.AccentBlue.copy(alpha = 0.9f)
+                        ) {
+                            Text(
+                                text = item.type.split(",").firstOrNull()?.trim() ?: "매물",
+                                color = AppColors.WHITE,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                            )
+                        }
+                        VerticalSpacer(8.dp)
+                        Text(
+                            text = item.address,
+                            color = AppColors.WHITE,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            lineHeight = 18.sp
+                        )
+                        VerticalSpacer(4.dp)
+                        Text(
+                            text = PRICE_FORMAT.format(item.appraisalValue),
+                            color = AppColors.WHITE.copy(alpha = 0.85f),
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
                 }
             }
         }
-        VerticalSpacer(5.dp)
+        
+        // Page indicators
+        VerticalSpacer(16.dp)
         Row(
             Modifier
                 .wrapContentHeight()
-                .fillMaxWidth()
-                .padding(bottom = 8.dp),
+                .fillMaxWidth(),
             horizontalArrangement = Arrangement.Center
         ) {
             repeat(pagerState.pageCount) { iteration ->
-                val color = if (pagerState.currentPage == iteration) AppColors.Gray500 else AppColors.Gray300
-                HorizontalSpacer(5.dp)
+                val isSelected = pagerState.currentPage == iteration
+                val width by animateFloatAsState(
+                    targetValue = if (isSelected) 24f else 8f,
+                    animationSpec = tween(300),
+                    label = "indicatorWidth"
+                )
+                val color by animateColorAsState(
+                    targetValue = if (isSelected) AppColors.AccentBlue else AppColors.DividerColor,
+                    animationSpec = tween(300),
+                    label = "indicatorColor"
+                )
                 Box(
                     modifier = Modifier
-                        .padding(2.dp)
-                        .clip(CircleShape)
+                        .padding(horizontal = 3.dp)
+                        .height(8.dp)
+                        .width(width.dp)
+                        .clip(RoundedCornerShape(4.dp))
                         .background(color)
-                        .size(5.dp)
                 )
             }
         }
@@ -726,77 +796,174 @@ private fun FrequencyAskComponent() {
     Column(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = 30.dp)
+            .padding(horizontal = 20.dp)
     ) {
-        Text(
-            "많이 물어보는 질문", fontSize = 18.sp, color = AppColors.BLACK, fontWeight = FontWeight.ExtraBold
-        )
-        VerticalSpacer(15.dp)
-        QnAComponent(
-            title = "Q. 요즘 뜨는 매물의 기준은 무엇인가요?", description = """
-            "요즘 뜨는 매물"은 내 관심 위치 주위에서 가장 많은 조회수를 가진
-            아직 성사되지 않은 매물을 기준으로 선정됩니다.
-            요즘 뜨는 매물은 이 계약이 반드시 성사되는 것은 아니며,
-            단순히 많은 관심을 받고 있는 매물을 의미합니다.
-        """
-        )
-        QnAComponent(
-            title = "Q. 중개사가 되려면 어떻게 해야하나요?", description = """
-            Estrader에서, 중개사는 공인 인증을 통해 검증된 중개사를 의미합니다.
-            중개사 자격을 얻고 싶으시다면, 공인중개사 자격증과 사업자 등록증을 준비하시고,
-            support@estrader.com으로 문의해주세요.
-        """
-        )
-        QnAComponent(
-            title = "Q. 계약이 성사되었지만, 취소하고 싶어요.", description = """
-            이미 성사된 계약은 Estrader을 넘어 중개 사무소와 법적 효력이 있는 계약이 맺어진 상태를 의미합니다.
-            따라서, 계약이 성사된 이후에는 중개사무소와 상의하셔야 합니다.
-            Estrader은 계약 성사 이후, 중개사무소와의 계약에 대한 책임을 지지 않습니다.
-            계약 전 중개사무소와의 충분한 상담을 통해 계약을 성사하시기 바랍니다.
-        """
-        )
-        QnAComponent(
-            title = "Q. 상대방이 계약을 어기면 어떻게 해야하나요?", description = """
-            중개 계약은 법적인 효력을 가집니다.
-            상대방이 계약을 어기는 경우, 법적 절차를 통해 소송을 제기하실 수 있습니다.
-        """
-        )
+        // Section Header
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .width(4.dp)
+                    .height(24.dp)
+                    .clip(RoundedCornerShape(2.dp))
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(AppColors.AccentBlue, AppColors.AccentPurple)
+                        )
+                    )
+            )
+            HorizontalSpacer(12.dp)
+            Text(
+                "자주 묻는 질문",
+                fontSize = 20.sp,
+                color = AppColors.TextPrimary,
+                fontWeight = FontWeight.Bold
+            )
+        }
+        VerticalSpacer(16.dp)
+        
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .shadow(
+                    elevation = 4.dp,
+                    shape = RoundedCornerShape(16.dp),
+                    spotColor = AppColors.ShadowColor
+                ),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = AppColors.WHITE)
+        ) {
+            Column(
+                modifier = Modifier.padding(8.dp)
+            ) {
+                QnAComponent(
+                    title = "요즘 뜨는 매물의 기준은 무엇인가요?",
+                    description = """
+                        "요즘 뜨는 매물"은 내 관심 위치 주위에서 가장 많은 조회수를 가진
+                        아직 성사되지 않은 매물을 기준으로 선정됩니다.
+                        요즘 뜨는 매물은 이 계약이 반드시 성사되는 것은 아니며,
+                        단순히 많은 관심을 받고 있는 매물을 의미합니다.
+                    """.trimIndent()
+                )
+                QnAComponent(
+                    title = "중개사가 되려면 어떻게 해야하나요?",
+                    description = """
+                        Estrader에서, 중개사는 공인 인증을 통해 검증된 중개사를 의미합니다.
+                        중개사 자격을 얻고 싶으시다면, 공인중개사 자격증과 사업자 등록증을 준비하시고,
+                        support@estrader.com으로 문의해주세요.
+                    """.trimIndent()
+                )
+                QnAComponent(
+                    title = "계약이 성사되었지만, 취소하고 싶어요.",
+                    description = """
+                        이미 성사된 계약은 Estrader을 넘어 중개 사무소와 법적 효력이 있는 계약이 맺어진 상태를 의미합니다.
+                        따라서, 계약이 성사된 이후에는 중개사무소와 상의하셔야 합니다.
+                        Estrader은 계약 성사 이후, 중개사무소와의 계약에 대한 책임을 지지 않습니다.
+                        계약 전 중개사무소와의 충분한 상담을 통해 계약을 성사하시기 바랍니다.
+                    """.trimIndent()
+                )
+                QnAComponent(
+                    title = "상대방이 계약을 어기면 어떻게 해야하나요?",
+                    description = """
+                        중개 계약은 법적인 효력을 가집니다.
+                        상대방이 계약을 어기는 경우, 법적 절차를 통해 소송을 제기하실 수 있습니다.
+                    """.trimIndent(),
+                    isLast = true
+                )
+            }
+        }
     }
 }
 
 @Composable
-private fun QnAComponent(title: String, description: String) {
+private fun QnAComponent(title: String, description: String, isLast: Boolean = false) {
     var display by remember { mutableStateOf(false) }
+    val rotationAngle by animateFloatAsState(
+        targetValue = if (display) 180f else 0f,
+        animationSpec = tween(300),
+        label = "rotation"
+    )
 
-    HorizontalDivider(color = AppColors.Gray300)
-    VerticalSpacer(10.dp)
-    Box(
-        Modifier
+    Column(
+        modifier = Modifier
             .fillMaxWidth()
-            .clickable(remember {
-                MutableInteractionSource()
-            }, null) { display = !display }) {
-        Text(
-            text = title, fontSize = 12.sp, color = AppColors.BLACK, fontWeight = FontWeight.Bold
-        )
-        IconButton(
-            onClick = { }, modifier = Modifier
-                .size(16.dp)
-                .align(Alignment.CenterEnd)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null
+            ) { display = !display }
+            .padding(horizontal = 12.dp, vertical = 14.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Icon(Icons.Default.KeyboardArrowDown, "Forward")
+            Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(24.dp)
+                        .clip(CircleShape)
+                        .background(AppColors.SoftBlue),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        "Q",
+                        color = AppColors.AccentBlue,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+                HorizontalSpacer(12.dp)
+                Text(
+                    text = title,
+                    fontSize = 14.sp,
+                    color = AppColors.TextPrimary,
+                    fontWeight = FontWeight.Medium
+                )
+            }
+            Icon(
+                Icons.Default.KeyboardArrowDown,
+                "Expand",
+                modifier = Modifier
+                    .size(20.dp)
+                    .rotate(rotationAngle),
+                tint = AppColors.TextSecondary
+            )
+        }
+        
+        AnimatedVisibility(
+            visible = display,
+            enter = expandVertically(animationSpec = tween(300)),
+            exit = shrinkVertically(animationSpec = tween(300))
+        ) {
+            Column {
+                VerticalSpacer(12.dp)
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    color = AppColors.SoftBackground
+                ) {
+                    Text(
+                        text = description,
+                        fontSize = 13.sp,
+                        color = AppColors.TextSecondary,
+                        lineHeight = 20.sp,
+                        modifier = Modifier.padding(14.dp)
+                    )
+                }
+            }
         }
     }
-    AnimatedVisibility(
-        visible = display, enter = expandVertically(), exit = shrinkVertically()
-    ) {
-        VerticalSpacer(5.dp)
-        Text(
-            text = description.trimIndent(),
-            fontSize = 10.sp,
-            color = AppColors.Gray700,
-            modifier = Modifier.padding(start = 20.dp)
+    
+    if (!isLast) {
+        HorizontalDivider(
+            color = AppColors.DividerColor,
+            modifier = Modifier.padding(horizontal = 12.dp)
         )
     }
-    VerticalSpacer(10.dp)
 }

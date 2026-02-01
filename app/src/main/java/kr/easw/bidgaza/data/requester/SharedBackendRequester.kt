@@ -31,7 +31,6 @@ class SharedBackendRequester (
                 RecruitmentDataRequest,
                 authenticator
             ).onLeft {
-                onComplete(it.wrapHttpStatus().left())
                 taskManager.runAtUI {
                     onComplete(it.wrapHttpStatus().left())
                 }
